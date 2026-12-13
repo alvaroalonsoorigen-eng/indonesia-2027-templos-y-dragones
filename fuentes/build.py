@@ -1886,6 +1886,15 @@ table.clean-table th {{
   }}
 }}
 
+.day-gallery {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; padding: 10px 12px 0; }}
+.day-gal-item {{ margin: 0; cursor: zoom-in; }}
+.day-gal-item img {{ width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; display: block; }}
+@media (max-width: 600px) {{ .day-gallery {{ grid-template-columns: repeat(3, 1fr); gap: 6px; }} .day-gal-item figcaption {{ font-size: 0.66rem; }} }}
+.day-gal-item figcaption {{ font-size: 0.72rem; line-height: 1.3; color: var(--text-muted, #64748b); margin-top: 4px; }}
+#visorFoto {{ position: fixed; inset: 0; background: rgba(255,255,255,0.96); z-index: 9999; display: none; align-items: center; justify-content: center; flex-direction: column; padding: 24px; cursor: zoom-out; }}
+#visorFoto.abierto {{ display: flex; }}
+#visorFoto img {{ max-width: 94vw; max-height: 82vh; border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,0.25); }}
+#visorFoto p {{ margin-top: 12px; color: #1f2937; font-size: 0.95rem; text-align: center; }}
 .day-photo-wrap {{
   position: relative;
   background: var(--c-sand);
@@ -3836,26 +3845,29 @@ footer.clean-footer {{
           </article>
           <article class="day-card-single" id="dia-c-3" data-dia="3" data-title="Borobudur y Prambanan">
             <div class="day-photo-wrap"><img src="{get_img("borobudur_setumbu")}" alt="Borobudur y Prambanan" loading="lazy"><span class="day-place-tag pl-java"><span class="place-dot"></span>Java</span></div>
+            <div class="day-gallery"><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("borobudur_relief")}" alt="Relieve tallado en piedra de Borobudur" loading="lazy"><figcaption>Relieve tallado en piedra de Borobudur</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("prambanan")}" alt="Prambanan, templo hinduista (Java)" loading="lazy"><figcaption>Prambanan, templo hinduista (Java)</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("ramayana_ballet")}" alt="Ballet Ramayana (en la foto, el de Prambanan)" loading="lazy"><figcaption>Ballet Ramayana (en la foto, el de Prambanan)</figcaption></figure></div>
             <div class="day-content-wrap"><div>
               <div class="day-meta-top"><span class="day-date-title">Día 3 · Miércoles 28 de abril</span></div>
               <h3 class="day-headline">Amanecer sobre Borobudur y atardecer en Prambanan</h3>
-              <div class="day-chip-row"><span class="day-chip">Borobudur</span><span class="day-chip">Prambanan</span><span class="day-chip">Ballet Ramayana</span></div>
-              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Madrugada</span><p class="slot-text">Amanecer desde la colina de Setumbu con Borobudur entre la niebla, y visita del templo budista más grande del mundo.</p></div><div class="day-slot-box"><span class="slot-time">Tarde y noche</span><p class="slot-text">Prambanan, el gran conjunto hinduista del siglo IX, y ballet Ramayana al aire libre con los templos iluminados.</p></div></div>
+              <div class="day-chip-row"><span class="day-chip">Borobudur</span><span class="day-chip">Prambanan</span><span class="day-chip">Ramayana en Purawisata</span></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Madrugada</span><p class="slot-text">Amanecer desde la colina de Setumbu con Borobudur entre la niebla, y visita del templo budista más grande del mundo.</p></div><div class="day-slot-box"><span class="slot-time">Tarde y noche</span><p class="slot-text">Prambanan, el gran conjunto hinduista del siglo IX, al atardecer. Por la noche, ballet Ramayana en el teatro Purawisata de Yogyakarta, que lo representa todas las noches a las 20:00.</p></div></div>
             </div>
-            <div class="day-info-grid"><div class="info-item"><strong>Entradas:</strong><span>Borobudur funciona con cupo y horario reservado: comprar con antelación.</span></div><div class="info-item"><strong>Desfase:</strong><span>Con el madrugón del amanecer el desfase horario se lleva mejor.</span></div></div></div>
+            <div class="day-info-grid"><div class="info-item"><strong>Entradas:</strong><span>Borobudur funciona con cupo y horario reservado: comprar con antelación.</span></div><div class="info-item"><strong>Ramayana:</strong><span>En abril el de Prambanan solo se hace los sábados; el escenario al aire libre abre en mayo.</span></div><div class="info-item"><strong>Desfase:</strong><span>Con el madrugón del amanecer el desfase horario se lleva mejor.</span></div></div></div>
           </article>
           <article class="day-card-single" id="dia-c-4" data-dia="4" data-title="Merapi y Yogyakarta">
             <div class="day-photo-wrap"><img src="{get_img("merapi")}" alt="Merapi y Yogyakarta" loading="lazy"><span class="day-place-tag pl-java"><span class="place-dot"></span>Java</span></div>
+            <div class="day-gallery"><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("yogya_kraton")}" alt="Pabellón ceremonial del Kraton de Yogyakarta" loading="lazy"><figcaption>Pabellón ceremonial del Kraton de Yogyakarta</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("yogya_tamansari")}" alt="Taman Sari, el antiguo castillo de agua del sultán" loading="lazy"><figcaption>Taman Sari, el antiguo castillo de agua del sultán</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("gudeg")}" alt="Gudeg, el plato tradicional de Yogyakarta" loading="lazy"><figcaption>Gudeg, el plato tradicional de Yogyakarta</figcaption></figure></div>
             <div class="day-content-wrap"><div>
               <div class="day-meta-top"><span class="day-date-title">Día 4 · Jueves 29 de abril</span></div>
               <h3 class="day-headline">Jeep en el volcán Merapi y Yogyakarta real</h3>
               <div class="day-chip-row"><span class="day-chip">Jeep en el Merapi</span><span class="day-chip">Kraton</span><span class="day-chip">Taman Sari</span></div>
-              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Mañana</span><p class="slot-text">Ruta en todoterreno por las coladas de lava del Merapi, el volcán más activo de Java.</p></div><div class="day-slot-box"><span class="slot-time">Tarde</span><p class="slot-text">Palacio del sultán (Kraton) y antiguo palacio de agua de Taman Sari en Yogyakarta. Cena de gudeg.</p></div></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Mañana</span><p class="slot-text">Salida hacia las 5:00 y ruta en todoterreno por las coladas de lava del Merapi, el volcán más activo de Java, con la luz de primera hora y el cono despejado.</p></div><div class="day-slot-box"><span class="slot-time">Mediodía y tarde</span><p class="slot-text">Palacio del sultán (Kraton), que cierra hacia las 14:00, y antiguo palacio de agua de Taman Sari (hasta las 15:00). Cena de gudeg en Yogyakarta.</p></div></div>
             </div>
             <div class="day-info-grid"><div class="info-item"><strong>Noche:</strong><span>Última noche en Borobudur.</span></div><div class="info-item"><strong>Mañana:</strong><span>Al día siguiente el tren sale muy temprano: dejar la maleta hecha.</span></div></div></div>
           </article>
           <article class="day-card-single" id="dia-c-5" data-dia="5" data-title="Tren al Bromo">
             <div class="day-photo-wrap"><img src="{get_img("bromo_caldera")}" alt="Tren al Bromo" loading="lazy"><span class="day-place-tag pl-java"><span class="place-dot"></span>Java</span></div>
+            <div class="day-gallery"><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_bromo_caballos")}" alt="Caballos cruzando el mar de arena hacia el Batok" loading="lazy"><figcaption>Caballos cruzando el mar de arena hacia el Batok</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_poten")}" alt="Templo Pura Luhur Poten en el mar de arena" loading="lazy"><figcaption>Templo Pura Luhur Poten en el mar de arena</figcaption></figure></div>
             <div class="day-content-wrap"><div>
               <div class="day-meta-top"><span class="day-date-title">Día 5 · Viernes 30 de abril</span></div>
               <h3 class="day-headline">Tren por Java oriental hasta el Bromo</h3>
@@ -3866,6 +3878,7 @@ footer.clean-footer {{
           </article>
           <article class="day-card-single" id="dia-c-6" data-dia="6" data-title="Amanecer en el Bromo">
             <div class="day-photo-wrap"><img src="{get_img("bromo_amanecer")}" alt="Amanecer en el Bromo" loading="lazy"><span class="day-place-tag pl-java"><span class="place-dot"></span>Java</span></div>
+            <div class="day-gallery"><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_penanjakan")}" alt="El Bromo desde el mirador de Penanjakan" loading="lazy"><figcaption>El Bromo desde el mirador de Penanjakan</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_penanjakan_gente")}" alt="El mirador de Penanjakan lleno al amanecer" loading="lazy"><figcaption>El mirador de Penanjakan lleno al amanecer</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_bromo_crater")}" alt="Fumarola del cráter del Bromo vista desde el borde" loading="lazy"><figcaption>Fumarola del cráter del Bromo vista desde el borde</figcaption></figure></div>
             <div class="day-content-wrap"><div>
               <div class="day-meta-top"><span class="day-date-title">Día 6 · Sábado 1 de mayo</span></div>
               <h3 class="day-headline">Amanecer sobre el Bromo y bajada hacia el Ijen</h3>
@@ -3876,16 +3889,18 @@ footer.clean-footer {{
           </article>
           <article class="day-card-single" id="dia-c-7" data-dia="7" data-title="Ijen y ferry a Bali">
             <div class="day-photo-wrap"><img src="{get_img("ijen_lago")}" alt="Ijen y ferry a Bali" loading="lazy"><span class="day-place-tag pl-java"><span class="place-dot"></span>Java</span></div>
+            <div class="day-gallery"><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_fuego_azul")}" alt="Fuego azul del Ijen: azufre ardiendo de noche" loading="lazy"><figcaption>Fuego azul del Ijen: azufre ardiendo de noche</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_ijen_minero")}" alt="Minero del Ijen cargando bloques de azufre" loading="lazy"><figcaption>Minero del Ijen cargando bloques de azufre</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_ijen_borde")}" alt="Sendero por el borde del cráter del Ijen" loading="lazy"><figcaption>Sendero por el borde del cráter del Ijen</figcaption></figure></div>
             <div class="day-content-wrap"><div>
               <div class="day-meta-top"><span class="day-date-title">Día 7 · Domingo 2 de mayo</span></div>
               <h3 class="day-headline">Cráter del Ijen de madrugada y ferry a Bali</h3>
               <div class="day-chip-row"><span class="day-chip">Cráter del Ijen</span><span class="day-chip">Ferry a Gilimanuk</span><span class="day-chip">Pemuteran</span></div>
-              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Madrugada</span><p class="slot-text">Salida hacia la 1:00 y subida de unas 2 horas al cráter: lago turquesa ácido y mineros de azufre. El fuego azul solo se ve antes del amanecer y con máscara de gas.</p></div><div class="day-slot-box"><span class="slot-time">Tarde</span><p class="slot-text">Ferry de 45 minutos de Ketapang a Gilimanuk (Bali) y 30 minutos hasta Pemuteran. Siesta y playa.</p></div></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Madrugada</span><p class="slot-text">Salida hacia la 1:00 y subida de unas 2 horas al cráter: lago turquesa ácido y mineros de azufre. El fuego azul se ve solo de noche y, desde 2025, bajar al fondo del cráter depende del permiso diario del servicio de vulcanología (PVMBG); si no lo dan, se ve de lejos desde el borde. Máscara de gas obligatoria.</p></div><div class="day-slot-box"><span class="slot-time">Tarde</span><p class="slot-text">Ferry de 45 minutos de Ketapang a Gilimanuk (Bali) y 30 minutos hasta Pemuteran. Siesta y playa.</p></div></div>
             </div>
-            <div class="day-info-grid"><div class="info-item"><strong>Alojamiento:</strong><span>Taman Sari Bali Resort, en primera línea de playa en Pemuteran, 2 noches.</span></div><div class="info-item"><strong>Cierre:</strong><span>El Ijen puede cerrar por gases: el operador confirma la víspera.</span></div></div></div>
+            <div class="day-info-grid"><div class="info-item"><strong>Alojamiento:</strong><span>Taman Sari Bali Resort, en primera línea de playa en Pemuteran, 2 noches.</span></div><div class="info-item"><strong>Cierre:</strong><span>El parque cierra un viernes al mes para limpieza (el domingo 2 no coincide) y puede cerrar por gases o incendios: el operador lo confirma la víspera.</span></div></div></div>
           </article>
           <article class="day-card-single" id="dia-c-8" data-dia="8" data-title="Snorkel en Menjangan">
             <div class="day-photo-wrap"><img src="{get_img("menjangan_reef")}" alt="Snorkel en Menjangan" loading="lazy"><span class="day-place-tag pl-bali"><span class="place-dot"></span>Bali</span></div>
+            <div class="day-gallery"><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_pemuteran_pez")}" alt="Pez mariposa en el arrecife de Pemuteran" loading="lazy"><figcaption>Pez mariposa en el arrecife de Pemuteran</figcaption></figure></div>
             <div class="day-content-wrap"><div>
               <div class="day-meta-top"><span class="day-date-title">Día 8 · Lunes 3 de mayo</span></div>
               <h3 class="day-headline">Snorkel en las paredes de coral de Menjangan</h3>
@@ -3896,6 +3911,7 @@ footer.clean-footer {{
           </article>
           <article class="day-card-single" id="dia-c-9" data-dia="9" data-title="Munduk y Banyumala">
             <div class="day-photo-wrap"><img src="{get_img("banyumala")}" alt="Munduk y Banyumala" loading="lazy"><span class="day-place-tag pl-bali"><span class="place-dot"></span>Bali</span></div>
+            <div class="day-gallery"><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("munduk")}" alt="El pueblo de montaña de Munduk entre colinas verdes" loading="lazy"><figcaption>El pueblo de montaña de Munduk entre colinas verdes</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("tamblingan")}" alt="Lago Tamblingan en canoa tradicional" loading="lazy"><figcaption>Lago Tamblingan en canoa tradicional</figcaption></figure></div>
             <div class="day-content-wrap"><div>
               <div class="day-meta-top"><span class="day-date-title">Día 9 · Martes 4 de mayo</span></div>
               <h3 class="day-headline">Munduk, cascadas de Banyumala y lago Tamblingan</h3>
@@ -3906,6 +3922,7 @@ footer.clean-footer {{
           </article>
           <article class="day-card-single" id="dia-c-10" data-dia="10" data-title="Sekumpul y Sidemen">
             <div class="day-photo-wrap"><img src="{get_img("tirta_empul")}" alt="Sekumpul y Sidemen" loading="lazy"><span class="day-place-tag pl-bali"><span class="place-dot"></span>Bali</span></div>
+            <div class="day-gallery"><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_sekumpul")}" alt="Cascadas de Sekumpul" loading="lazy"><figcaption>Cascadas de Sekumpul</figcaption></figure></div>
             <div class="day-content-wrap"><div>
               <div class="day-meta-top"><span class="day-date-title">Día 10 · Miércoles 5 de mayo</span></div>
               <h3 class="day-headline">Sekumpul, Tirta Empul y llegada a Sidemen</h3>
@@ -3916,6 +3933,7 @@ footer.clean-footer {{
           </article>
           <article class="day-card-single" id="dia-c-11" data-dia="11" data-title="Sidemen y pecio del Liberty">
             <div class="day-photo-wrap"><img src="{get_img("sidemen_rice")}" alt="Sidemen y pecio del Liberty" loading="lazy"><span class="day-place-tag pl-bali"><span class="place-dot"></span>Bali</span></div>
+            <div class="day-gallery"><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_liberty")}" alt="El pecio del USAT Liberty bajo el agua en Tulamben" loading="lazy"><figcaption>El pecio del USAT Liberty bajo el agua en Tulamben</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_tirtagangga")}" alt="Estanques con pasaderas de Tirta Gangga" loading="lazy"><figcaption>Estanques con pasaderas de Tirta Gangga</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("agung")}" alt="El monte Agung reflejado en los arrozales" loading="lazy"><figcaption>El monte Agung reflejado en los arrozales</figcaption></figure></div>
             <div class="day-content-wrap"><div>
               <div class="day-meta-top"><span class="day-date-title">Día 11 · Jueves 6 de mayo</span></div>
               <h3 class="day-headline">Arrozales de Sidemen y pecio del Liberty</h3>
@@ -3936,6 +3954,7 @@ footer.clean-footer {{
           </article>
           <article class="day-card-single" id="dia-c-13" data-dia="13" data-title="Mantas en Manta Bay">
             <div class="day-photo-wrap"><img src="{get_img("manta_ray")}" alt="Mantas en Manta Bay" loading="lazy"><span class="day-place-tag pl-bali"><span class="place-dot"></span>Nusa Penida</span></div>
+            <div class="day-gallery"><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_crystal")}" alt="Crystal Bay y el islote de Batumejinong" loading="lazy"><figcaption>Crystal Bay y el islote de Batumejinong</figcaption></figure></div>
             <div class="day-content-wrap"><div>
               <div class="day-meta-top"><span class="day-date-title">Día 13 · Sábado 8 de mayo</span></div>
               <h3 class="day-headline">Nadar con mantas en Manta Bay y Crystal Bay</h3>
@@ -3946,6 +3965,7 @@ footer.clean-footer {{
           </article>
           <article class="day-card-single" id="dia-c-14" data-dia="14" data-title="Gunung Kawi y vuelo de regreso">
             <div class="day-photo-wrap"><img src="{get_img("gunung_kawi")}" alt="Gunung Kawi y vuelo de regreso" loading="lazy"><span class="day-place-tag pl-bali"><span class="place-dot"></span>Bali</span></div>
+            <div class="day-gallery"><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("canang_sari")}" alt="Ofrenda diaria canang sari" loading="lazy"><figcaption>Ofrenda diaria canang sari</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("babi_guling")}" alt="Babi guling, el cerdo asado ceremonial balinés" loading="lazy"><figcaption>Babi guling, el cerdo asado ceremonial balinés</figcaption></figure></div>
             <div class="day-content-wrap"><div>
               <div class="day-meta-top"><span class="day-date-title">Día 14 · Domingo 9 de mayo</span></div>
               <h3 class="day-headline">Vuelta a Bali, Gunung Kawi y vuelo de madrugada</h3>
@@ -3989,7 +4009,7 @@ footer.clean-footer {{
 
           <!-- SVG -->
           <div class="svg-map-wrapper">
-            <svg id="mapSvg" viewBox="0 0 1000 420" xmlns="http://www.w3.org/2000/svg">
+            <svg id="mapSvg" viewBox="0 20 800 400" xmlns="http://www.w3.org/2000/svg">
               <text x="260" y="70" class="map-watermark">MAR DE JAVA</text>
               
               <text x="480" y="405" class="map-watermark">OCÉANO ÍNDICO</text>
@@ -3998,10 +4018,10 @@ footer.clean-footer {{
               <path class="map-land" d="{svg_land_path}" />
 
               <!-- Recuadro origen España / Zaragoza -->
-              <g transform="translate(15, 15)">
-                <rect width="130" height="48" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
-                <text x="12" y="22" font-family="'Plus Jakarta Sans',sans-serif" font-size="10" font-weight="800" fill="var(--c-teal)">ORIGEN / DESTINO</text>
-                <text x="12" y="38" font-family="'Plus Jakarta Sans',sans-serif" font-size="11" font-weight="700" fill="var(--text-title)">Zaragoza (AVE)</text>
+              <g transform="translate(15, 24)">
+                <rect width="150" height="48" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+                <text x="32" y="22" font-family="'Plus Jakarta Sans',sans-serif" font-size="10" font-weight="800" fill="var(--c-teal)">ORIGEN / DESTINO</text>
+                <text x="32" y="38" font-family="'Plus Jakarta Sans',sans-serif" font-size="11" font-weight="700" fill="var(--text-title)">Zaragoza y Madrid</text>
               </g>
 
               <!-- Tramos de la ruta (inyectados dinámicamente) -->
@@ -4692,7 +4712,7 @@ footer.clean-footer {{
           <p><strong>Cajeros:</strong> es habitual pagar doble comisión (la del cajero indonesio más la del banco español). Conviene rechazar siempre la conversión a la moneda de origen (DCC) en el cajero, ya que aplica un recargo de entre el 3 y el 7%. BCA y Mandiri son las redes de cajeros más fiables. Los cajeros suelen entregar billetes de 100.000 IDR, que conviene cambiar por billetes pequeños en tiendas Indomaret o Alfamart.</p>
           <p><strong>Tarjetas:</strong> la aceptación crece en zonas turísticas pero el efectivo sigue siendo imprescindible en warungs, transporte local y pequeños vendedores. La normativa del Banco de Indonesia prohíbe a los comercios cobrar un recargo por pagar con tarjeta, así que se puede rechazar un intento de recargo del 2 o 3%. Conviene llevar siempre billetes pequeños (10.000, 20.000 y 50.000 IDR).</p>
           <p><strong>Propinas:</strong> no son obligatorias pero cada vez se esperan más en zonas turísticas. Muchos restaurantes ya incluyen un cargo de servicio del 10% (formato "++": precio más impuesto más servicio, conviene revisar la cuenta antes de añadir propina extra). Para un guía o conductor privado de día completo, 50.000 a 100.000 IDR se considera generoso; para un masajista, 20.000 a 50.000 IDR. En las cafeterías no suele haber cargo de servicio y la propina es informal.</p>
-          <p><strong>Presupuesto:</strong> para una pareja, con un nivel medio-alto (buenas comidas, conductor privado, actividades diarias), la estimación es de 100 a 200 USD al día, sin contar alojamiento de gama alta, vuelos domésticos ni actividades caras concretas como los liveaboards o el buceo en Komodo.</p>
+          <p><strong>Presupuesto:</strong> para una pareja, con un nivel medio-alto (buenas comidas, conductor privado, actividades diarias), la estimación es de 100 a 200 USD al día, sin contar alojamiento de gama alta, vuelos domésticos ni actividades concretas como el operador del Bromo y el Ijen o las barcas de snorkel.</p>
         </div>
 
         <div class="clean-panel guide-card">
@@ -4832,7 +4852,7 @@ footer.clean-footer {{
 </nav>
 
 <footer class="clean-footer">
-  Indonesia 2027 · Documento de decisión interactivo · Viaje en pareja de Álvaro (Zaragoza) · 26 de abril al 10 de mayo de 2027<br>
+  Indonesia 2027 · Cuaderno del viaje · Viaje en pareja de Álvaro (Zaragoza) · 26 de abril al 10 de mayo de 2027<br>
   Diseño claro costero · Paleta oficial Sarah Renae Clark · Mapa sincronizado con scroll · Modo app móvil nativo · Cero dependencias externas
 </footer>
 
@@ -4842,19 +4862,19 @@ footer.clean-footer {{
 // ==========================================
 const MAP_CONFIG = {{
   nodes: {{
-    es:      {{ name: "Zaragoza / Madrid", x: 80,  y: 40,   labelPos: "right" }},
-    cgk:     {{ name: "Yakarta",          x: 116, y: 82,   labelPos: "top" }},
+    es:      {{ name: "", x: 33,  y: 48,   labelPos: "right" }},
+    cgk:     {{ name: "Yakarta",          x: 116, y: 82,   labelPos: "right" }},
     yia:     {{ name: "Borobudur / Yogya",x: 339, y: 267,  labelPos: "bottom" }},
     dps:     {{ name: "Bali (Denpasar)",  x: 643, y: 378,  labelPos: "bottom" }},
     sidemen: {{ name: "Valle de Sidemen", x: 661, y: 348,  labelPos: "right" }},
-    munduk:  {{ name: "Munduk (Montaña)", x: 636, y: 323,  labelPos: "left" }},
+    munduk:  {{ name: "Munduk", x: 636, y: 323,  labelPos: "right" }},
     lbj:     {{ name: "Labuan Bajo",      x: 942, y: 349,  labelPos: "right" }},
     komodo:  {{ name: "Komodo / Padar",   x: 922, y: 368,  labelPos: "bottom" }},
     resort:  {{ name: "Resort Espigón",   x: 931, y: 352,  labelPos: "top" }},
-    bromo:   {{ name: "Volcán Bromo",     x: 500, y: 300,  labelPos: "bottom" }},
-    ijen:    {{ name: "Cráter del Ijen",  x: 575, y: 318,  labelPos: "bottom" }},
-    pemuteran: {{ name: "Pemuteran / Menjangan", x: 604, y: 318, labelPos: "left" }},
-    penida:  {{ name: "Nusa Penida",      x: 672, y: 394,  labelPos: "right" }}
+    bromo:   {{ name: "Volcán Bromo",     x: 503, y: 282,  labelPos: "top" }},
+    ijen:    {{ name: "Ijen",  x: 585, y: 293,  labelPos: "bottom" }},
+    pemuteran: {{ name: "Pemuteran", x: 611, y: 302, labelPos: "top" }},
+    penida:  {{ name: "Nusa Penida",      x: 666, y: 371,  labelPos: "right" }}
   }},
   rutas: {{
     'opcion-a': {{
@@ -4921,7 +4941,7 @@ const MAP_CONFIG = {{
       ]
     }},
     'opcion-c': {{
-      nombre: "Ruta C: Sin Komodo",
+      nombre: "Java y Bali",
       dias: [
         {{ d: 1, node: "es", desc: "AVE a Madrid y vuelo a Doha", legIdx: 0 }},
         {{ d: 2, node: "yia", desc: "Llegada a Yakarta y Yogyakarta", legIdx: 1 }},
@@ -4940,21 +4960,29 @@ const MAP_CONFIG = {{
         {{ d: 15, node: "es", desc: "Llegada a Zaragoza", legIdx: 9 }}
       ],
       legs: [
-        {{ id: "l-c-1", from: "es", to: "cgk", tipo: "avion", d: "M 80 40 Q 95 60 116 82" }},
+        {{ id: "l-c-1", from: "es", to: "cgk", tipo: "avion", d: "M 165 60 Q 150 70 116 82" }},
         {{ id: "l-c-2", from: "cgk", to: "yia", tipo: "avion", d: "M 116 82 Q 220 170 339 267" }},
-        {{ id: "l-c-3", from: "yia", to: "bromo", tipo: "tierra", d: "M 339 267 Q 420 270 500 300" }},
-        {{ id: "l-c-3b", from: "bromo", to: "ijen", tipo: "tierra", d: "M 500 300 Q 540 300 575 318" }},
-        {{ id: "l-c-3c", from: "ijen", to: "pemuteran", tipo: "barco", d: "M 575 318 Q 590 312 604 318" }},
-        {{ id: "l-c-4", from: "pemuteran", to: "munduk", tipo: "tierra", d: "M 604 318 Q 620 312 636 323" }},
+        {{ id: "l-c-3", from: "yia", to: "bromo", tipo: "tierra", d: "M 339 267 Q 420 262 503 282" }},
+        {{ id: "l-c-3b", from: "bromo", to: "ijen", tipo: "tierra", d: "M 503 282 Q 545 280 585 293" }},
+        {{ id: "l-c-3c", from: "ijen", to: "pemuteran", tipo: "barco", d: "M 585 293 Q 598 292 611 302" }},
+        {{ id: "l-c-4", from: "pemuteran", to: "munduk", tipo: "tierra", d: "M 611 302 Q 625 308 636 323" }},
         {{ id: "l-c-5", from: "munduk", to: "sidemen", tipo: "tierra", d: "M 636 323 Q 652 330 661 348" }},
-        {{ id: "l-c-6", from: "sidemen", to: "penida", tipo: "barco", d: "M 661 348 Q 676 370 672 394" }},
-        {{ id: "l-c-7", from: "penida", to: "dps", tipo: "barco", d: "M 672 394 Q 655 392 643 378" }},
-        {{ id: "l-c-8", from: "dps", to: "es", tipo: "avion", d: "M 643 378 Q 360 140 80 40" }}
+        {{ id: "l-c-6", from: "sidemen", to: "penida", tipo: "barco", d: "M 661 348 Q 672 360 666 371" }},
+        {{ id: "l-c-7", from: "penida", to: "dps", tipo: "barco", d: "M 666 371 Q 655 380 643 378" }},
+        {{ id: "l-c-8", from: "dps", to: "es", tipo: "avion", d: "M 643 378 Q 400 120 165 55" }}
       ]
     }}
   }}
 }};
 
+function abrirFoto(fig) {{
+  const v = document.getElementById('visorFoto');
+  const img = fig.querySelector('img');
+  v.querySelector('img').src = img.src;
+  v.querySelector('p').textContent = img.alt;
+  v.classList.add('abierto');
+}}
+document.addEventListener('keydown', e => {{ if (e.key === 'Escape') document.getElementById('visorFoto').classList.remove('abierto'); }});
 let rutaActiva = 'opcion-c';
 let diaSeleccionado = 1;
 let modoManual = false;
@@ -5368,6 +5396,7 @@ window.addEventListener('DOMContentLoaded', () => {{
 {SCROLL_JS}
 </script>
 
+<div id="visorFoto" onclick="this.classList.remove('abierto')"><img alt=""><p></p></div>
 </body>
 </html>
 """
