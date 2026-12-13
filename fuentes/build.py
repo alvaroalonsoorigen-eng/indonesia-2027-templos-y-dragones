@@ -42,8 +42,10 @@ FONT_JAKARTA_VARIABLE = font_b64("plus_jakarta_sans_variable.woff2")
 # --- Video de fondo del hero -------------------------------------------------
 # Montaje propio a partir de las fotos verificadas del banco. Si el fichero no
 # existe, el hero cae limpiamente en una foto fija (mismo encuadre y velo).
-HERO_VIDEO_FILE = os.path.join(BASE, "hero_loop.mp4")
-HERO_POSTER_KEY = "padar"
+# El vídeo hero_loop.mp4 era de Komodo (Padar): la ruta elegida no pasa por allí,
+# así que la portada usa la foto fija del amanecer en el Bromo.
+HERO_VIDEO_FILE = os.path.join(BASE, "hero_loop_ruta_c.mp4")
+HERO_POSTER_KEY = "hero_bromo"
 
 if os.path.exists(HERO_VIDEO_FILE):
     with open(HERO_VIDEO_FILE, "rb") as f:
@@ -74,7 +76,6 @@ ERAS_HISTORIA = {
     3: {"name": "Encuentro con Europa", "color": "var(--c-indigo)"},
     4: {"name": "Descubrimientos y despertar nacional", "color": "var(--c-coral)"},
     5: {"name": "Independencia e Indonesia moderna", "color": "var(--c-teal)"},
-    6: {"name": "Komodo y la actualidad", "color": "var(--c-cyan)"},
 }
 
 MILESTONES_HISTORIA = [
@@ -206,6 +207,10 @@ def render_historia_filters():
     return "".join(buttons)
 
 
+_FUERA = {2, 3, 12, 16, 24, 25, 27, 28, 29, 30}  # hitos de Flores y Komodo, fuera de la ruta elegida
+MILESTONES_HISTORIA = [m for m in MILESTONES_HISTORIA if m["n"] not in _FUERA]
+for _i, _m in enumerate(MILESTONES_HISTORIA, 1):
+    _m["n"] = _i
 n_hitos = len(MILESTONES_HISTORIA)
 filtros_historia = render_historia_filters()
 timeline_historia = render_historia_timeline()
@@ -444,7 +449,7 @@ html = f"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Indonesia 2027: Entre templos y dragones</title>
+<title>Indonesia 2027: Java y Bali, entre templos y volcanes</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230f766e%22%2F%3E%3Cpath%20d%3D%22M13%2040c3-1%205-4%209-4%203%200%205%202%208%202s5-3%209-3c3%200%205%202%207%204-2%201-4%201-6%201%201%202%200%204-2%205-1-2-3-2-4-1-2%201-5%201-7%200-2-1-4-1-6%200-2%201-4%201-6%200-1-1-2-2-2-4z%22%20fill%3D%22%23fdf6f2%22%2F%3E%3Cpath%20d%3D%22M40%2035c2-3%205-5%209-5%203%200%205%201%206%203-2%200-4%201-5%202-2%202-5%203-8%203z%22%20fill%3D%22%23f0a48f%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2233%22%20r%3D%221.6%22%20fill%3D%22%230f766e%22%2F%3E%3Cpath%20d%3D%22M20%2044l-3%205m8-4l-2%205m9-5l-1%205m9-6l1%205%22%20stroke%3D%22%23fdf6f2%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E">
 
 <!-- Fuentes tipograficas con inspiracion costera y de viaje de lujo, autoalojadas en base64 (sin dependencia de red externa) -->
@@ -1446,10 +1451,14 @@ main.container {{
 }}
 
 /* CAJA DE SELECCION DE RUTAS */
+#selector-de-ruta, .ruta-comparativa, #block-opcion-a, #block-opcion-b,
+#seccion-fechas, #seccion-vuelos, #app-view-criterio, #bn-criterio, .nav-oculto,
+#seccion-hoteles .filter-button-bar, .hotel-oculto, .guia-oculta {{ display: none !important; }}
+#block-opcion-c {{ display: block !important; }}
 .route-selector-container {{
   margin: 30px 0 35px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr 1fr;
   gap: 16px;
 }}
 
@@ -2751,19 +2760,20 @@ footer.clean-footer {{
 
 <!-- BARRA DE NAVEGACION FLOTANTE (fuera del hero para quedar siempre encima) -->
 <div class="hero-top-bar" id="siteTopBar">
-    <div class="hero-meta-badge">Zaragoza · 21 abr al 4 may 2027</div>
+    <div class="hero-meta-badge">Zaragoza · 26 abr al 10 may 2027</div>
 
     <nav class="hero-nav-pill-group">
-      <button class="nav-pill-link active" onclick="switchRoute('opcion-a')">Ruta A: Con Java</button>
-      <button class="nav-pill-link" onclick="switchRoute('opcion-b')">Ruta B: Sin Java</button>
-      <button class="nav-pill-link" onclick="showAppScreen('app-view-hoteles')">10 Alojamientos</button>
+      <button class="nav-pill-link active" onclick="document.getElementById('block-opcion-c').scrollIntoView({{behavior:'smooth'}})">El viaje</button>
+      
+      
+      <button class="nav-pill-link" onclick="showAppScreen('app-view-hoteles')">Alojamientos</button>
       <button class="nav-pill-link" onclick="showAppScreen('app-view-vuelos')">Vuelos</button>
-      <button class="nav-pill-link" onclick="showAppScreen('app-view-criterio')">Criterio</button>
+      
       <button class="nav-pill-link" onclick="showAppScreen('app-view-historia')">Historia</button>
       <button class="nav-pill-link" onclick="showAppScreen('app-view-guia')">Antes de viajar</button>
     </nav>
     
-  <div class="hero-meta-badge badge-coral">14 días · 11 noches</div>
+  <div class="hero-meta-badge badge-coral">15 días · 12 noches</div>
 </div>
 
 <!-- HERO CINEMATICO CON VIDEO DE FONDO -->
@@ -2772,18 +2782,18 @@ footer.clean-footer {{
   <div class="hero-scrim"></div>
 
   <div class="hero-main-content" id="heroMainContent">
-    <span class="hero-kicker">Documento de decisión · Expedición en pareja</span>
-    <h1>Indonesia entre templos<span class="highlight">&amp; dragones salvajes</span></h1>
+    <span class="hero-kicker">Java y Bali · Expedición en pareja</span>
+    <h1>Indonesia entre templos<span class="highlight">&amp; volcanes</span></h1>
     <p class="hero-lead-text">
-      Planificación técnica para dos viajeros activos de 32 años. Snorkel con mantarrayas gigantes, templos milenarios budistas e hinduistas, arrozales sagrados y estancias en resorts con espigón sobre el arrecife y descanso garantizado en colchones de gama superior.
+      Java de oeste a este y Bali de norte a sur, del 26 de abril al 10 de mayo de 2027. Amanecer sobre Borobudur, los volcanes Merapi, Bromo e Ijen, snorkel en Menjangan y el pecio del Liberty, cascadas de Munduk, arrozales de Sidemen y mantas en Nusa Penida.
     </p>
 
     <div class="hero-stats-deck">
-      <div class="stat-chip">Salida: <strong>21 abril 2027</strong></div>
-      <div class="stat-chip">Regreso a Zaragoza: <strong>4 mayo 2027</strong></div>
-      <div class="stat-chip">Temporada: <strong>Inicio estación seca (óptima)</strong></div>
+      <div class="stat-chip">Ida: <strong>lunes 26 abril, Madrid 15:55</strong></div>
+      <div class="stat-chip">Vuelta: <strong>lunes 10 mayo, Madrid 14:15</strong></div>
+      <div class="stat-chip">Temporada: <strong>Inicio de la estación seca</strong></div>
     </div>
-    <a class="hero-route-link" href="#selector-de-ruta">Ver las rutas directamente <span aria-hidden="true">&nbsp;↗</span></a>
+    <a class="hero-route-link" href="#block-opcion-c">Ver el viaje día a día <span aria-hidden="true">&nbsp;↗</span></a>
   </div>
 
   <div class="hero-scroll-cue" aria-hidden="true">
@@ -2815,10 +2825,16 @@ footer.clean-footer {{
         <h3 class="toggle-title">Sin Java: Bali sagrado, Komodo y Munduk</h3>
         <p class="toggle-desc">1 solo vuelo doméstico (Bali a Komodo ida y vuelta). 4 noches en Sidemen con el pecio del Liberty, 3 noches de goleta con los dragones incluidos, 1 noche en resort con espigón y 3 noches en Munduk con Sekumpul.</p>
       </div>
+
+      <div class="route-card-toggle" id="card-toggle-c" onclick="switchRoute('opcion-c')">
+        <span class="toggle-tag">Opción C · Sin Komodo</span>
+        <h3 class="toggle-title">Java volcánica y Bali marino</h3>
+        <p class="toggle-desc">14 días, del 27 de abril al 10 de mayo. Java de punta a punta: Borobudur, Merapi, Bromo e Ijen, ferry a Bali, Menjangan, Munduk, Sidemen y mantas en Nusa Penida. Un solo vuelo interno.</p>
+      </div>
     </section>
 
     <!-- Tabla comparativa rapida -->
-    <section class="section" style="margin-bottom:40px;">
+    <section class="section ruta-comparativa" style="margin-bottom:40px;">
       <div class="table-wrap">
         <table class="clean-table">
           <thead>
@@ -2826,6 +2842,7 @@ footer.clean-footer {{
               <th>Criterio</th>
               <th style="color:var(--c-teal);">Ruta A: Con Java (Templos imperiales)</th>
               <th style="color:var(--c-coral-dark);">Ruta B: Sin Java (Ritmo equilibrado)</th>
+              <th>Ruta C: Sin Komodo</th>
             </tr>
           </thead>
           <tbody>
@@ -2833,21 +2850,25 @@ footer.clean-footer {{
               <td><strong>Templos y patrimonio</strong></td>
               <td>Máxima escala monumental: Borobudur (budista, siglo IX) y Prambanan (hinduista, siglo IX).</td>
               <td>Templos milenarios de Bali: santuarios de roca de Gunung Kawi, Pura Kehen y manantiales sagrados.</td>
+              <td>Borobudur, Prambanan y Yogyakarta, más los volcanes Merapi, Bromo e Ijen, y Tirta Empul y Gunung Kawi en Bali.</td>
             </tr>
             <tr>
               <td><strong>Vida marina y snorkel</strong></td>
               <td>Komodo completo: mantarrayas gigantes en Manta Point, tortugas en Siaba Besar y Pink Beach.</td>
               <td>Komodo completo + opción de snorkel en paredes de coral del Parque Nacional de Menjangan en Bali.</td>
+              <td>Sin Komodo ni dragones. Paredes de coral de Menjangan, pecio del Liberty y mantas en Manta Bay (Nusa Penida).</td>
             </tr>
             <tr>
               <td><strong>Vuelos internos</strong></td>
               <td>3 vuelos domésticos: Yakarta a Yogyakarta, Yogyakarta a Bali y Bali a Labuan Bajo.</td>
               <td>1 único trayecto aéreo interno ida y vuelta: Bali a Labuan Bajo (1 h 10 min).</td>
+              <td>1 vuelo doméstico (Yakarta a Yogyakarta). Tren, coche y ferry por Java oriental hasta Bali; barco a Penida.</td>
             </tr>
             <tr>
               <td><strong>Ritmo de viaje</strong></td>
               <td>Activo y dinámico, aprovechando madrugones para ver amaneceres inolvidables.</td>
               <td>Pausado, con 4 noches seguidas en Sidemen, 3 en la goleta, 1 en el resort con espigón y 3 en Munduk.</td>
+              <td>El más intenso: del día 4 al 6, tres madrugones seguidos en Java oriental (Bromo e Ijen), y luego Bali más tranquila. 11 noches, como A y B.</td>
             </tr>
           </tbody>
         </table>
@@ -3787,6 +3808,164 @@ footer.clean-footer {{
           </article>
         </div>
 
+        <div class="route-block" id="block-opcion-c" style="display:none;">
+          <div class="section-head">
+            <span class="section-tag">Itinerario día a día</span>
+            <h2>El viaje día a día</h2>
+            <p>Del 26 de abril al 10 de mayo: 15 días de puerta a puerta y 12 noches en Indonesia. Java de oeste a este por tierra (Borobudur, Merapi, Bromo e Ijen) y ferry a Bali, que se recorre de norte a sur hasta las mantas de Nusa Penida. Un solo vuelo interno.</p>
+          </div>
+          <article class="day-card-single" id="dia-c-1" data-dia="1" data-title="AVE a Madrid y vuelo a Doha">
+            <div class="day-photo-wrap"><img src="{get_img("zaragoza_delicias")}" alt="AVE a Madrid y vuelo a Doha" loading="lazy"><span class="day-place-tag pl-espana"><span class="place-dot"></span>España</span></div>
+            <div class="day-content-wrap"><div>
+              <div class="day-meta-top"><span class="day-date-title">Día 1 · Lunes 26 de abril</span></div>
+              <h3 class="day-headline">AVE a Madrid y despegue hacia Doha</h3>
+              <div class="day-chip-row"><span class="day-chip">AVE a Madrid</span><span class="day-chip">IB391 Madrid a Doha</span></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Mañana</span><p class="slot-text">AVE de Zaragoza Delicias a Madrid Atocha (1 h 15 min) y Cercanías a Barajas T4. Estar en el aeropuerto hacia las 13:00.</p></div><div class="day-slot-box"><span class="slot-time">Tarde y noche</span><p class="slot-text">Vuelo IB391 de Iberia a las 15:55, llegada a Doha a las 23:55. En Doha hay que recoger las maletas y volver a facturarlas para el vuelo de Qatar.</p></div></div>
+            </div>
+            <div class="day-info-grid"><div class="info-item"><strong>Billete:</strong><span>Trip.com, 2 adultos, 1.744 euros en total con maleta facturada incluida.</span></div><div class="info-item"><strong>Doha:</strong><span>3 horas de escala con recogida de equipaje: no entretenerse.</span></div></div></div>
+          </article>
+          <article class="day-card-single" id="dia-c-2" data-dia="2" data-title="Llegada a Yakarta y Yogyakarta">
+            <div class="day-photo-wrap"><img src="{get_img("borobudur")}" alt="Llegada a Yakarta y Yogyakarta" loading="lazy"><span class="day-place-tag pl-java"><span class="place-dot"></span>Java</span></div>
+            <div class="day-content-wrap"><div>
+              <div class="day-meta-top"><span class="day-date-title">Día 2 · Martes 27 de abril</span></div>
+              <h3 class="day-headline">Doha, Yakarta y salto a Yogyakarta</h3>
+              <div class="day-chip-row"><span class="day-chip">QR956 Doha a Yakarta</span><span class="day-chip">Yakarta a Yogyakarta</span><span class="day-chip">Plataran Borobudur</span></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Madrugada</span><p class="slot-text">Vuelo QR956 de Qatar Airways a las 2:55 desde Doha. Llegada a Yakarta (terminal 3) a las 15:35.</p></div><div class="day-slot-box"><span class="slot-time">Tarde y noche</span><p class="slot-text">Inmigración y vuelo interno de unos 1 h 20 min a Yogyakarta (aeropuerto YIA) a primera hora de la noche. Chófer a Borobudur (1 hora) y a dormir.</p></div></div>
+            </div>
+            <div class="day-info-grid"><div class="info-item"><strong>Vuelo interno:</strong><span>Reservar uno que salga a partir de las 18:30 para tener margen; hay entre 16 y 19 al día.</span></div><div class="info-item"><strong>Alojamiento:</strong><span>Plataran Heritage Borobudur, 3 noches.</span></div></div></div>
+          </article>
+          <article class="day-card-single" id="dia-c-3" data-dia="3" data-title="Borobudur y Prambanan">
+            <div class="day-photo-wrap"><img src="{get_img("borobudur_setumbu")}" alt="Borobudur y Prambanan" loading="lazy"><span class="day-place-tag pl-java"><span class="place-dot"></span>Java</span></div>
+            <div class="day-content-wrap"><div>
+              <div class="day-meta-top"><span class="day-date-title">Día 3 · Miércoles 28 de abril</span></div>
+              <h3 class="day-headline">Amanecer sobre Borobudur y atardecer en Prambanan</h3>
+              <div class="day-chip-row"><span class="day-chip">Borobudur</span><span class="day-chip">Prambanan</span><span class="day-chip">Ballet Ramayana</span></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Madrugada</span><p class="slot-text">Amanecer desde la colina de Setumbu con Borobudur entre la niebla, y visita del templo budista más grande del mundo.</p></div><div class="day-slot-box"><span class="slot-time">Tarde y noche</span><p class="slot-text">Prambanan, el gran conjunto hinduista del siglo IX, y ballet Ramayana al aire libre con los templos iluminados.</p></div></div>
+            </div>
+            <div class="day-info-grid"><div class="info-item"><strong>Entradas:</strong><span>Borobudur funciona con cupo y horario reservado: comprar con antelación.</span></div><div class="info-item"><strong>Desfase:</strong><span>Con el madrugón del amanecer el desfase horario se lleva mejor.</span></div></div></div>
+          </article>
+          <article class="day-card-single" id="dia-c-4" data-dia="4" data-title="Merapi y Yogyakarta">
+            <div class="day-photo-wrap"><img src="{get_img("merapi")}" alt="Merapi y Yogyakarta" loading="lazy"><span class="day-place-tag pl-java"><span class="place-dot"></span>Java</span></div>
+            <div class="day-content-wrap"><div>
+              <div class="day-meta-top"><span class="day-date-title">Día 4 · Jueves 29 de abril</span></div>
+              <h3 class="day-headline">Jeep en el volcán Merapi y Yogyakarta real</h3>
+              <div class="day-chip-row"><span class="day-chip">Jeep en el Merapi</span><span class="day-chip">Kraton</span><span class="day-chip">Taman Sari</span></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Mañana</span><p class="slot-text">Ruta en todoterreno por las coladas de lava del Merapi, el volcán más activo de Java.</p></div><div class="day-slot-box"><span class="slot-time">Tarde</span><p class="slot-text">Palacio del sultán (Kraton) y antiguo palacio de agua de Taman Sari en Yogyakarta. Cena de gudeg.</p></div></div>
+            </div>
+            <div class="day-info-grid"><div class="info-item"><strong>Noche:</strong><span>Última noche en Borobudur.</span></div><div class="info-item"><strong>Mañana:</strong><span>Al día siguiente el tren sale muy temprano: dejar la maleta hecha.</span></div></div></div>
+          </article>
+          <article class="day-card-single" id="dia-c-5" data-dia="5" data-title="Tren al Bromo">
+            <div class="day-photo-wrap"><img src="{get_img("bromo_caldera")}" alt="Tren al Bromo" loading="lazy"><span class="day-place-tag pl-java"><span class="place-dot"></span>Java</span></div>
+            <div class="day-content-wrap"><div>
+              <div class="day-meta-top"><span class="day-date-title">Día 5 · Viernes 30 de abril</span></div>
+              <h3 class="day-headline">Tren por Java oriental hasta el Bromo</h3>
+              <div class="day-chip-row"><span class="day-chip">Tren Sancaka a Surabaya</span><span class="day-chip">Coche al Bromo</span><span class="day-chip">Jiwa Jawa Resort Bromo</span></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Mañana</span><p class="slot-text">Tren Sancaka de la mañana de Yogyakarta a Surabaya Gubeng, unas 4 horas entre arrozales y volcanes.</p></div><div class="day-slot-box"><span class="slot-time">Tarde</span><p class="slot-text">Coche de unas 3 horas hasta la montaña del Tengger. Llegada al hotel con tiempo para cenar y acostarse pronto.</p></div></div>
+            </div>
+            <div class="day-info-grid"><div class="info-item"><strong>Alojamiento:</strong><span>Jiwa Jawa Resort Bromo, 1 noche. A 2.000 metros: unos 10 grados de noche.</span></div><div class="info-item"><strong>Tren:</strong><span>Horarios por la app KAI Access: cambian con el calendario ferroviario de 2026.</span></div></div></div>
+          </article>
+          <article class="day-card-single" id="dia-c-6" data-dia="6" data-title="Amanecer en el Bromo">
+            <div class="day-photo-wrap"><img src="{get_img("bromo_amanecer")}" alt="Amanecer en el Bromo" loading="lazy"><span class="day-place-tag pl-java"><span class="place-dot"></span>Java</span></div>
+            <div class="day-content-wrap"><div>
+              <div class="day-meta-top"><span class="day-date-title">Día 6 · Sábado 1 de mayo</span></div>
+              <h3 class="day-headline">Amanecer sobre el Bromo y bajada hacia el Ijen</h3>
+              <div class="day-chip-row"><span class="day-chip">Mirador de Penanjakan</span><span class="day-chip">Mar de arena</span><span class="day-chip">Traslado al Ijen</span></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Madrugada</span><p class="slot-text">Todoterreno al mirador para ver amanecer sobre el Bromo humeante con el Semeru detrás. Bajada al mar de arena y subida al borde del cráter.</p></div><div class="day-slot-box"><span class="slot-time">Tarde</span><p class="slot-text">Traslado de unas 5 a 6 horas hacia el Ijen. Cena pronto y a dormir.</p></div></div>
+            </div>
+            <div class="day-info-grid"><div class="info-item"><strong>Alojamiento:</strong><span>Ijen Resort and Villas, 1 noche, entre arrozales en terraza al pie del parque.</span></div><div class="info-item"><strong>Festivo:</strong><span>1 de mayo: el Bromo se llena de turismo local; operador reservado de antemano.</span></div></div></div>
+          </article>
+          <article class="day-card-single" id="dia-c-7" data-dia="7" data-title="Ijen y ferry a Bali">
+            <div class="day-photo-wrap"><img src="{get_img("ijen_lago")}" alt="Ijen y ferry a Bali" loading="lazy"><span class="day-place-tag pl-java"><span class="place-dot"></span>Java</span></div>
+            <div class="day-content-wrap"><div>
+              <div class="day-meta-top"><span class="day-date-title">Día 7 · Domingo 2 de mayo</span></div>
+              <h3 class="day-headline">Cráter del Ijen de madrugada y ferry a Bali</h3>
+              <div class="day-chip-row"><span class="day-chip">Cráter del Ijen</span><span class="day-chip">Ferry a Gilimanuk</span><span class="day-chip">Pemuteran</span></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Madrugada</span><p class="slot-text">Salida hacia la 1:00 y subida de unas 2 horas al cráter: lago turquesa ácido y mineros de azufre. El fuego azul solo se ve antes del amanecer y con máscara de gas.</p></div><div class="day-slot-box"><span class="slot-time">Tarde</span><p class="slot-text">Ferry de 45 minutos de Ketapang a Gilimanuk (Bali) y 30 minutos hasta Pemuteran. Siesta y playa.</p></div></div>
+            </div>
+            <div class="day-info-grid"><div class="info-item"><strong>Alojamiento:</strong><span>Taman Sari Bali Resort, en primera línea de playa en Pemuteran, 2 noches.</span></div><div class="info-item"><strong>Cierre:</strong><span>El Ijen puede cerrar por gases: el operador confirma la víspera.</span></div></div></div>
+          </article>
+          <article class="day-card-single" id="dia-c-8" data-dia="8" data-title="Snorkel en Menjangan">
+            <div class="day-photo-wrap"><img src="{get_img("menjangan_reef")}" alt="Snorkel en Menjangan" loading="lazy"><span class="day-place-tag pl-bali"><span class="place-dot"></span>Bali</span></div>
+            <div class="day-content-wrap"><div>
+              <div class="day-meta-top"><span class="day-date-title">Día 8 · Lunes 3 de mayo</span></div>
+              <h3 class="day-headline">Snorkel en las paredes de coral de Menjangan</h3>
+              <div class="day-chip-row"><span class="day-chip">Isla de Menjangan</span><span class="day-chip">Paredes de coral</span><span class="day-chip">Biorock</span></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Mañana</span><p class="slot-text">Barca de 30 minutos a Menjangan, en el Parque Nacional de Bali Occidental: paredes de coral que caen en vertical a pocos metros de la orilla.</p></div><div class="day-slot-box"><span class="slot-time">Tarde</span><p class="slot-text">Snorkel frente al hotel sobre el arrecife artificial de Biorock y descanso, después de tres madrugones seguidos.</p></div></div>
+            </div>
+            <div class="day-info-grid"><div class="info-item"><strong>Excursión:</strong><span>El hotel organiza la barca a Menjangan.</span></div><div class="info-item"><strong>Ritmo:</strong><span>Primer día sin madrugón desde la llegada.</span></div></div></div>
+          </article>
+          <article class="day-card-single" id="dia-c-9" data-dia="9" data-title="Munduk y Banyumala">
+            <div class="day-photo-wrap"><img src="{get_img("banyumala")}" alt="Munduk y Banyumala" loading="lazy"><span class="day-place-tag pl-bali"><span class="place-dot"></span>Bali</span></div>
+            <div class="day-content-wrap"><div>
+              <div class="day-meta-top"><span class="day-date-title">Día 9 · Martes 4 de mayo</span></div>
+              <h3 class="day-headline">Munduk, cascadas de Banyumala y lago Tamblingan</h3>
+              <div class="day-chip-row"><span class="day-chip">Munduk</span><span class="day-chip">Banyumala</span><span class="day-chip">Lago Tamblingan</span></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Mañana</span><p class="slot-text">Traslado de 1 h 30 min a Munduk, entre selva, cafetales y niebla. Baño en las cascadas gemelas de Banyumala.</p></div><div class="day-slot-box"><span class="slot-time">Tarde</span><p class="slot-text">Canoa tradicional en el lago Tamblingan.</p></div></div>
+            </div>
+            <div class="day-info-grid"><div class="info-item"><strong>Alojamiento:</strong><span>Munduk Moding Plantation, 1 noche.</span></div><div class="info-item"><strong>Clima:</strong><span>Fresco por la noche: llevar una capa.</span></div></div></div>
+          </article>
+          <article class="day-card-single" id="dia-c-10" data-dia="10" data-title="Sekumpul y Sidemen">
+            <div class="day-photo-wrap"><img src="{get_img("tirta_empul")}" alt="Sekumpul y Sidemen" loading="lazy"><span class="day-place-tag pl-bali"><span class="place-dot"></span>Bali</span></div>
+            <div class="day-content-wrap"><div>
+              <div class="day-meta-top"><span class="day-date-title">Día 10 · Miércoles 5 de mayo</span></div>
+              <h3 class="day-headline">Sekumpul, Tirta Empul y llegada a Sidemen</h3>
+              <div class="day-chip-row"><span class="day-chip">Cascadas de Sekumpul</span><span class="day-chip">Tirta Empul</span><span class="day-chip">Sidemen</span></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Mañana</span><p class="slot-text">Trek a las cascadas de Sekumpul, las más espectaculares de Bali.</p></div><div class="day-slot-box"><span class="slot-time">Tarde</span><p class="slot-text">Baño ritual en los manantiales de Tirta Empul y llegada al valle de Sidemen.</p></div></div>
+            </div>
+            <div class="day-info-grid"><div class="info-item"><strong>Alojamiento:</strong><span>Wapa di Ume Sidemen, 2 noches.</span></div><div class="info-item"><strong>Ropa:</strong><span>Sarong en los templos: se presta en la entrada.</span></div></div></div>
+          </article>
+          <article class="day-card-single" id="dia-c-11" data-dia="11" data-title="Sidemen y pecio del Liberty">
+            <div class="day-photo-wrap"><img src="{get_img("sidemen_rice")}" alt="Sidemen y pecio del Liberty" loading="lazy"><span class="day-place-tag pl-bali"><span class="place-dot"></span>Bali</span></div>
+            <div class="day-content-wrap"><div>
+              <div class="day-meta-top"><span class="day-date-title">Día 11 · Jueves 6 de mayo</span></div>
+              <h3 class="day-headline">Arrozales de Sidemen y pecio del Liberty</h3>
+              <div class="day-chip-row"><span class="day-chip">Arrozales</span><span class="day-chip">Pecio del Liberty</span><span class="day-chip">Tirta Gangga</span></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Madrugada</span><p class="slot-text">Paseo entre arrozales con el volcán Agung de fondo.</p></div><div class="day-slot-box"><span class="slot-time">Mañana y tarde</span><p class="slot-text">Snorkel en Tulamben sobre el pecio del USAT Liberty, a pocos metros de la orilla, y Tirta Gangga de vuelta.</p></div></div>
+            </div>
+            <div class="day-info-grid"><div class="info-item"><strong>Snorkel:</strong><span>El pecio se ve desde la superficie.</span></div><div class="info-item"><strong>Festivo:</strong><span>6 de mayo es festivo en Indonesia.</span></div></div></div>
+          </article>
+          <article class="day-card-single" id="dia-c-12" data-dia="12" data-title="Nusa Penida">
+            <div class="day-photo-wrap"><img src="{get_img("kelingking")}" alt="Nusa Penida" loading="lazy"><span class="day-place-tag pl-bali"><span class="place-dot"></span>Nusa Penida</span></div>
+            <div class="day-content-wrap"><div>
+              <div class="day-meta-top"><span class="day-date-title">Día 12 · Viernes 7 de mayo</span></div>
+              <h3 class="day-headline">Barco a Nusa Penida y acantilado de Kelingking</h3>
+              <div class="day-chip-row"><span class="day-chip">Barco desde Sanur</span><span class="day-chip">Kelingking</span></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Mañana</span><p class="slot-text">Coche a Sanur (1 hora) y barco rápido de unos 40 minutos a Nusa Penida.</p></div><div class="day-slot-box"><span class="slot-time">Tarde</span><p class="slot-text">Mirador de Kelingking a la luz de la tarde.</p></div></div>
+            </div>
+            <div class="day-info-grid"><div class="info-item"><strong>Alojamiento:</strong><span>Blue Harbor Beachfront Villas, en primera línea en Ped, 2 noches.</span></div><div class="info-item"><strong>Carreteras:</strong><span>Pistas malas: mejor con conductor.</span></div></div></div>
+          </article>
+          <article class="day-card-single" id="dia-c-13" data-dia="13" data-title="Mantas en Manta Bay">
+            <div class="day-photo-wrap"><img src="{get_img("manta_ray")}" alt="Mantas en Manta Bay" loading="lazy"><span class="day-place-tag pl-bali"><span class="place-dot"></span>Nusa Penida</span></div>
+            <div class="day-content-wrap"><div>
+              <div class="day-meta-top"><span class="day-date-title">Día 13 · Sábado 8 de mayo</span></div>
+              <h3 class="day-headline">Nadar con mantas en Manta Bay y Crystal Bay</h3>
+              <div class="day-chip-row"><span class="day-chip">Manta Bay</span><span class="day-chip">Crystal Bay</span></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Mañana</span><p class="slot-text">Barca a Manta Bay: las mantas se limpian cerca de la superficie y se nada junto a ellas.</p></div><div class="day-slot-box"><span class="slot-time">Tarde</span><p class="slot-text">Snorkel en Crystal Bay y atardecer.</p></div></div>
+            </div>
+            <div class="day-info-grid"><div class="info-item"><strong>Mar:</strong><span>Corrientes fuertes: siempre con barquero y guía locales.</span></div><div class="info-item"><strong>Margen:</strong><span>Si el mar no deja salir, se intenta al día siguiente a primera hora.</span></div></div></div>
+          </article>
+          <article class="day-card-single" id="dia-c-14" data-dia="14" data-title="Gunung Kawi y vuelo de regreso">
+            <div class="day-photo-wrap"><img src="{get_img("gunung_kawi")}" alt="Gunung Kawi y vuelo de regreso" loading="lazy"><span class="day-place-tag pl-bali"><span class="place-dot"></span>Bali</span></div>
+            <div class="day-content-wrap"><div>
+              <div class="day-meta-top"><span class="day-date-title">Día 14 · Domingo 9 de mayo</span></div>
+              <h3 class="day-headline">Vuelta a Bali, Gunung Kawi y vuelo de madrugada</h3>
+              <div class="day-chip-row"><span class="day-chip">Barco a Sanur</span><span class="day-chip">Gunung Kawi</span><span class="day-chip">QR961 Bali a Doha</span></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Mañana</span><p class="slot-text">Barco de vuelta a Sanur.</p></div><div class="day-slot-box"><span class="slot-time">Tarde y noche</span><p class="slot-text">Santuarios excavados en la roca de Gunung Kawi, cena de despedida y aeropuerto hacia las 21:30. El vuelo QR961 sale a las 0:35, ya del 10 de mayo.</p></div></div>
+            </div>
+            <div class="day-info-grid"><div class="info-item"><strong>Ojo con la fecha:</strong><span>El billete dice 10 de mayo, pero hay que estar en el aeropuerto la noche del domingo 9.</span></div><div class="info-item"><strong>Habitación:</strong><span>Reservar una habitación de día cerca del aeropuerto para ducharse.</span></div></div></div>
+          </article>
+          <article class="day-card-single" id="dia-c-15" data-dia="15" data-title="Llegada a Zaragoza">
+            <div class="day-photo-wrap"><img src="{get_img("zaragoza_delicias")}" alt="Llegada a Zaragoza" loading="lazy"><span class="day-place-tag pl-espana"><span class="place-dot"></span>España</span></div>
+            <div class="day-content-wrap"><div>
+              <div class="day-meta-top"><span class="day-date-title">Día 15 · Lunes 10 de mayo</span></div>
+              <h3 class="day-headline">Doha, Madrid y AVE a Zaragoza</h3>
+              <div class="day-chip-row"><span class="day-chip">QR149 Doha a Madrid</span><span class="day-chip">AVE a Zaragoza</span></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Mañana</span><p class="slot-text">Llegada a Doha a las 4:45 y vuelo QR149 a las 8:05. Esta vez la maleta va facturada hasta Madrid.</p></div><div class="day-slot-box"><span class="slot-time">Tarde</span><p class="slot-text">Llegada a Madrid Barajas T4S a las 14:15 y AVE a Zaragoza.</p></div></div>
+            </div>
+            <div class="day-info-grid"><div class="info-item"><strong>En casa:</strong><span>Noche del 10 de mayo en Zaragoza.</span></div><div class="info-item"><strong>Balance:</strong><span>Java de oeste a este, Bali de norte a sur y mantas en Nusa Penida.</span></div></div></div>
+          </article>
+        </div>
+
       </div>
 
       <!-- COLUMNA 2: MAPA INTERACTIVO STICKY (EN ESCRITORIO SE QUEDA FIJO Y SE MUEVE AL HACER SCROLL) -->
@@ -3812,7 +3991,7 @@ footer.clean-footer {{
           <div class="svg-map-wrapper">
             <svg id="mapSvg" viewBox="0 0 1000 420" xmlns="http://www.w3.org/2000/svg">
               <text x="260" y="70" class="map-watermark">MAR DE JAVA</text>
-              <text x="820" y="240" class="map-watermark">MAR DE FLORES</text>
+              
               <text x="480" y="405" class="map-watermark">OCÉANO ÍNDICO</text>
               
               <!-- Tierras de Java, Bali, Lombok, Sumbawa y Flores -->
@@ -3869,12 +4048,9 @@ footer.clean-footer {{
   <div class="app-screen-view" id="app-view-hoteles">
     <section class="section" id="seccion-hoteles">
       <div class="section-head">
-        <span class="section-tag">Descanso premium garantizado</span>
-        <h2>Colección de los 10 alojamientos especiales</h2>
-        <p>
-          Los 10 alojamientos de esta colección están todos en el recorrido de la Ruta B (sin Java): el valle de Sidemen, el archipiélago de Komodo y las montañas de Munduk. Sustituido el glamping básico de Le Pirate por <strong>Komodo Resort Sebayur</strong>, con bungalows a pie de playa virgen y muy buena valoración de sueño en reseñas independientes (nota: la marca de colchón "King Koil" que anunciaba una versión anterior de esta web no ha podido confirmarse en ninguna fuente independiente ni en el marketing oficial del hotel, así que se ha retirado esa mención concreta).
-          Todas las fotos se muestran <strong>100% limpias y sin carteles que tapen la imagen</strong>. Cada ficha incluye botones directos a su web oficial y Booking.com (o Tripadvisor cuando no hay ficha de Booking.com verificada).
-        </p>
+        <span class="section-tag">Dónde dormir</span>
+        <h2>Los 7 alojamientos del viaje</h2>
+        <p>Uno por etapa, en el orden del recorrido: 12 noches en total. Comprobados uno a uno en diciembre de 2026 (existencia, ubicación y valoraciones). En los hoteles sin foto propia verificada se muestra el lugar donde están, y se indica. Los precios y la disponibilidad hay que confirmarlos al reservar.</p>
       </div>
 
       <!-- Barra de filtros -->
@@ -3886,8 +4062,64 @@ footer.clean-footer {{
       </div>
 
       <div class="hotel-grid-cards">
+        <div class="hotel-card-item" style="order:1">
+          <div class="hotel-photo-holder"><img src="{get_img("borobudur")}" alt="Borobudur, junto al hotel (foto del lugar)" loading="lazy"></div>
+          <div class="hotel-card-body">
+            <div class="hotel-tags-line"><span class="tag-label">Junto a Borobudur</span><span class="tag-label">Foto del lugar</span></div>
+            <h3 class="hotel-name-title">Plataran Heritage Borobudur</h3>
+            <div class="hotel-place">Kretek · Magelang, a los pies de Borobudur</div>
+            <p class="hotel-short-desc">Hotel de estilo colonial con piscina, spa y bicicletas, con el templo a la puerta y las colinas de Menoreh detrás. Ideal para el amanecer en Setumbu sin carretera.</p>
+            <div class="sleep-comfort-box"><strong>En el viaje:</strong><p>3 noches: 27, 28 y 29 de abril.</p></div>
+            <div class="hotel-action-links"><a href="https://www.plataran.com/hotels-resorts/heritage-borobudur" target="_blank" rel="noopener" class="action-btn btn-official-web">Web oficial</a><a href="https://www.booking.com/searchresults.es.html?ss=Plataran+Heritage+Borobudur" target="_blank" rel="noopener" class="action-btn btn-booking-com">Booking.com</a></div>
+          </div>
+        </div>
+        <div class="hotel-card-item" style="order:2">
+          <div class="hotel-photo-holder"><img src="{get_img("bromo_caldera")}" alt="Caldera del Bromo, junto al hotel (foto del lugar)" loading="lazy"></div>
+          <div class="hotel-card-body">
+            <div class="hotel-tags-line"><span class="tag-label">A 2.000 metros</span><span class="tag-label">Foto del lugar</span></div>
+            <h3 class="hotel-name-title">Jiwa Jawa Resort Bromo</h3>
+            <div class="hotel-place">Wonotoro · Montañas del Tengger</div>
+            <p class="hotel-short-desc">Lodge de 30 habitaciones al este del Bromo, con habitaciones con vistas a la montaña y restaurante. La opción cómoda frente a los alojamientos básicos de Cemoro Lawang.</p>
+            <div class="sleep-comfort-box"><strong>En el viaje:</strong><p>1 noche: 30 de abril. Salida al mirador hacia las 3:30.</p></div>
+            <div class="hotel-action-links"><a href="https://www.booking.com/searchresults.es.html?ss=Jiwa+Jawa+Resort+Bromo" target="_blank" rel="noopener" class="action-btn btn-booking-com">Booking.com</a></div>
+          </div>
+        </div>
+        <div class="hotel-card-item" style="order:3">
+          <div class="hotel-photo-holder"><img src="{get_img("ijen_lago")}" alt="Cráter del Ijen (foto del lugar)" loading="lazy"></div>
+          <div class="hotel-card-body">
+            <div class="hotel-tags-line"><span class="tag-label">Arrozales en terraza</span><span class="tag-label">Foto del lugar</span></div>
+            <h3 class="hotel-name-title">Ijen Resort and Villas</h3>
+            <div class="hotel-place">Banyuwangi · Borde del parque del Ijen</div>
+            <p class="hotel-short-desc">Hotel de 45 habitaciones a unos 600 metros de altitud, sobre arrozales en terraza y volcanes, con piscina y spa. Organiza la subida al cráter.</p>
+            <div class="sleep-comfort-box"><strong>En el viaje:</strong><p>1 noche: 1 de mayo. Salida al cráter hacia la 1:00.</p></div>
+            <div class="hotel-action-links"><a href="https://www.booking.com/searchresults.es.html?ss=Ijen+Resort+and+Villas" target="_blank" rel="noopener" class="action-btn btn-booking-com">Booking.com</a></div>
+          </div>
+        </div>
+        <div class="hotel-card-item" style="order:4">
+          <div class="hotel-photo-holder"><img src="{get_img("menjangan_reef")}" alt="Arrecife de Menjangan (foto del lugar)" loading="lazy"></div>
+          <div class="hotel-card-body">
+            <div class="hotel-tags-line"><span class="tag-label">Primera línea de playa</span><span class="tag-label">Foto del lugar</span></div>
+            <h3 class="hotel-name-title">Taman Sari Bali Resort</h3>
+            <div class="hotel-place">Pemuteran · Noroeste de Bali</div>
+            <p class="hotel-short-desc">Resort en la playa de Pemuteran, junto al arrecife artificial de Biorock, con snorkel desde la orilla. Organiza la barca a la isla de Menjangan.</p>
+            <div class="sleep-comfort-box"><strong>En el viaje:</strong><p>2 noches: 2 y 3 de mayo.</p></div>
+            <div class="hotel-action-links"><a href="https://www.booking.com/searchresults.es.html?ss=Taman+Sari+Bali+Resort+Pemuteran" target="_blank" rel="noopener" class="action-btn btn-booking-com">Booking.com</a></div>
+          </div>
+        </div>
+        <div class="hotel-card-item" style="order:7">
+          <div class="hotel-photo-holder"><img src="{get_img("kelingking")}" alt="Costa de Nusa Penida (foto del lugar)" loading="lazy"></div>
+          <div class="hotel-card-body">
+            <div class="hotel-tags-line"><span class="tag-label">Primera línea de playa</span><span class="tag-label">Foto del lugar</span></div>
+            <h3 class="hotel-name-title">Blue Harbor Beachfront Villas</h3>
+            <div class="hotel-place">Ped · Nusa Penida</div>
+            <p class="hotel-short-desc">Villas de pocas habitaciones en primera línea, con dos piscinas y restaurante, y nota de 9 sobre 10 en más de 1.300 opiniones. Cerca del puerto donde llegan los barcos de Sanur.</p>
+            <div class="sleep-comfort-box"><strong>En el viaje:</strong><p>2 noches: 7 y 8 de mayo.</p></div>
+            <div class="hotel-action-links"><a href="https://www.booking.com/searchresults.es.html?ss=Blue+Harbor+Beachfront+Villas+Nusa+Penida" target="_blank" rel="noopener" class="action-btn btn-booking-com">Booking.com</a></div>
+          </div>
+        </div>
+
         <!-- 1. TA'AKTANA -->
-        <div class="hotel-card-item" id="hotel-taaktana" data-category="espigon">
+        <div class="hotel-card-item hotel-oculto" id="hotel-taaktana" data-category="espigon">
           <div class="hotel-photo-holder"><img src="{get_img("hotel_taaktana")}" alt="TA'AKTANA Luxury Collection"></div>
           <div class="hotel-card-body">
             <div class="hotel-tags-line"><span class="tag-label espigon">Espigón curvado</span><span class="tag-label">Villas sobre el mar</span></div>
@@ -3906,7 +4138,7 @@ footer.clean-footer {{
         </div>
 
         <!-- 2. AYANA Komodo -->
-        <div class="hotel-card-item" id="hotel-ayana" data-category="espigon playa">
+        <div class="hotel-card-item hotel-oculto" id="hotel-ayana" data-category="espigon playa">
           <div class="hotel-photo-holder"><img src="{get_img("hotel_ayana")}" alt="AYANA Komodo Waecicu Beach"></div>
           <div class="hotel-card-body">
             <div class="hotel-tags-line"><span class="tag-label espigon">Espigón de 250 m</span><span class="tag-label playa">Playa dorada</span></div>
@@ -3925,7 +4157,7 @@ footer.clean-footer {{
         </div>
 
         <!-- 3. Sudamala Resort Seraya -->
-        <div class="hotel-card-item" id="hotel-sudamala" data-category="espigon playa">
+        <div class="hotel-card-item hotel-oculto" id="hotel-sudamala" data-category="espigon playa">
           <div class="hotel-photo-holder"><img src="{get_img("hotel_sudamala")}" alt="Sudamala Resort Seraya"></div>
           <div class="hotel-card-body">
             <div class="hotel-tags-line"><span class="tag-label playa">Isla privada</span><span class="tag-label espigon">Espigón sobre arrecife</span></div>
@@ -3944,7 +4176,7 @@ footer.clean-footer {{
         </div>
 
         <!-- 4. Komodo Resort Sebayur -->
-        <div class="hotel-card-item" id="hotel-komodo-resort" data-category="espigon playa">
+        <div class="hotel-card-item hotel-oculto" id="hotel-komodo-resort" data-category="espigon playa">
           <div class="hotel-photo-holder"><img src="{get_img("hotel_komodo_resort")}" alt="Komodo Resort Sebayur"></div>
           <div class="hotel-card-body">
             <div class="hotel-tags-line"><span class="tag-label playa">Isla Sebayur</span><span class="tag-label espigon">Muelle privado</span></div>
@@ -3963,7 +4195,7 @@ footer.clean-footer {{
         </div>
 
         <!-- 5. Plataran Komodo -->
-        <div class="hotel-card-item" id="hotel-plataran" data-category="playa">
+        <div class="hotel-card-item hotel-oculto" id="hotel-plataran" data-category="playa">
           <div class="hotel-photo-holder"><img src="{get_img("hotel_plataran")}" alt="Plataran Komodo Resort"></div>
           <div class="hotel-card-body">
             <div class="hotel-tags-line"><span class="tag-label playa">Cala privada</span><span class="tag-label">Villas Joglo</span></div>
@@ -3982,7 +4214,7 @@ footer.clean-footer {{
         </div>
 
         <!-- 6. Wapa di Ume Sidemen -->
-        <div class="hotel-card-item" id="hotel-wapa-diume" data-category="bambu">
+        <div class="hotel-card-item" style="order:6" id="hotel-wapa-diume" data-category="bambu">
           <div class="hotel-photo-holder"><img src="{get_img("hotel_wapa_diume")}" alt="Wapa di Ume Sidemen"></div>
           <div class="hotel-card-body">
             <div class="hotel-tags-line"><span class="tag-label">Vistas al Agung</span><span class="tag-label">Piscina privada</span></div>
@@ -4001,7 +4233,7 @@ footer.clean-footer {{
         </div>
 
         <!-- 7. Samanvaya Resort -->
-        <div class="hotel-card-item" id="hotel-samanvaya" data-category="bambu">
+        <div class="hotel-card-item hotel-oculto" id="hotel-samanvaya" data-category="bambu">
           <div class="hotel-photo-holder"><img src="{get_img("hotel_samanvaya")}" alt="Samanvaya Resort Sidemen"></div>
           <div class="hotel-card-body">
             <div class="hotel-tags-line"><span class="tag-label">Solo adultos</span><span class="tag-label">Arrozales en terraza</span></div>
@@ -4020,7 +4252,7 @@ footer.clean-footer {{
         </div>
 
         <!-- 8. Hideout / Camaya Bali -->
-        <div class="hotel-card-item" id="hotel-camaya" data-category="bambu">
+        <div class="hotel-card-item hotel-oculto" id="hotel-camaya" data-category="bambu">
           <div class="hotel-photo-holder"><img src="{get_img("hotel_camaya_hideout")}" alt="Hideout Bali"></div>
           <div class="hotel-card-body">
             <div class="hotel-tags-line"><span class="tag-label">Bambú en arrozales</span><span class="tag-label">Volcán Agung</span></div>
@@ -4039,7 +4271,7 @@ footer.clean-footer {{
         </div>
 
         <!-- 9. Munduk Moding Plantation -->
-        <div class="hotel-card-item" id="hotel-munduk-moding" data-category="bambu">
+        <div class="hotel-card-item" style="order:5" id="hotel-munduk-moding" data-category="bambu">
           <div class="hotel-photo-holder"><img src="{get_img("hotel_munduk_moding")}" alt="Munduk Moding Plantation"></div>
           <div class="hotel-card-body">
             <div class="hotel-tags-line"><span class="tag-label">Piscina en las nubes</span><span class="tag-label">Finca de café</span></div>
@@ -4058,7 +4290,7 @@ footer.clean-footer {{
         </div>
 
         <!-- 10. Sanak Retreat Bali -->
-        <div class="hotel-card-item" id="hotel-sanak" data-category="bambu">
+        <div class="hotel-card-item hotel-oculto" id="hotel-sanak" data-category="bambu">
           <div class="hotel-photo-holder"><img src="{get_img("hotel_sanak_retreat")}" alt="Sanak Retreat Bali"></div>
           <div class="hotel-card-body">
             <div class="hotel-tags-line"><span class="tag-label">Desconexión digital</span><span class="tag-label">A 5 min de Munduk</span></div>
@@ -4077,7 +4309,7 @@ footer.clean-footer {{
         </div>
       </div>
 
-      <div class="clean-panel panel-recommended" style="margin-top:24px;">
+      <div class="clean-panel panel-recommended guia-oculta" style="margin-top:24px;">
         <h3 class="panel-header-title">Avisos de actualidad 2026 antes de confirmar reserva</h3>
         <ul>
           <li><strong>Terremoto del 15 de agosto de 2026</strong> en la región de Labuan Bajo/Komodo: tanto Komodo Resort &amp; Diving Club como Meruorah Komodo Labuan Bajo confirmaron en sus canales oficiales seguir operando con normalidad, sin daños relevantes. Se recomienda reconfirmar el estado de la zona pocos meses antes de viajar.</li>
@@ -4086,7 +4318,7 @@ footer.clean-footer {{
         </ul>
       </div>
 
-      <div class="clean-panel nota-descartado">
+      <div class="guia-oculta clean-panel nota-descartado">
         <span class="tag-label">Mirado y descartado</span>
         <h3 class="panel-header-title">Buahan, A Banyan Tree Escape</h3>
         <p>Es el resort más comentado del centro de Bali y Condé Nast Traveler le dedicó una reseña amplia: dieciséis pabellones de madera <strong>sin una sola pared exterior ni puerta</strong>, solo cortinas y persianas de bambú, cada uno con piscina privada suspendida sobre el valle del Ayung. Solo adultos, cocina vegetal con producto de una hora a la redonda y spa en pabellones abiertos.</p>
@@ -4102,6 +4334,88 @@ footer.clean-footer {{
        PANTALLA 4: ANALISIS DE VUELOS
        ======================================================= -->
   <div class="app-screen-view" id="app-view-vuelos">
+    <section class="section" id="seccion-vuelo-elegido">
+      <div class="section-head">
+        <span class="section-tag">Vuelos y traslados</span>
+        <h2>El vuelo elegido y cómo se enlaza todo</h2>
+        <p>Billete multidestino en Trip.com para 2 adultos: <strong>1.744 euros en total</strong> (872 por persona), con equipaje de mano y maleta facturada incluidos.</p>
+      </div>
+      <div class="guide-grid">
+        <div class="clean-panel guide-card">
+          <div class="guide-card-head"><h3 class="panel-header-title">Ida: lunes 26 de abril</h3></div>
+          <p><strong>IB391 Iberia</strong>, Airbus A321neo: Madrid T4S 15:55, Doha 23:55 (7 h).</p>
+          <p><strong>Escala de 3 h en Doha</strong>: hay que recoger las maletas y volver a facturarlas. Son dos billetes unidos por Trip.com, así que en Doha se pasa control, se recoge el equipaje y se factura de nuevo en el mostrador de Qatar.</p>
+          <p><strong>QR956 Qatar Airways</strong>, Airbus A350: Doha 2:55, Yakarta T3 15:35 del martes 27 (8 h 40 min).</p>
+        </div>
+        <div class="clean-panel guide-card">
+          <div class="guide-card-head"><h3 class="panel-header-title">Vuelta: noche del domingo 9 al lunes 10 de mayo</h3></div>
+          <p><strong>QR961 Qatar Airways</strong>, Boeing 777: Bali 0:35 del lunes 10, Doha 4:45 (9 h 10 min).</p>
+          <p><strong>Escala de 3 h 20 min en Doha</strong>, sin recoger equipaje: la maleta va facturada hasta Madrid.</p>
+          <p><strong>QR149 Qatar Airways</strong>, Boeing 787: Doha 8:05, Madrid T4S 14:15.</p>
+          <p><strong>Ojo con la fecha:</strong> el billete dice 10 de mayo, pero hay que estar en el aeropuerto de Bali la noche del domingo 9.</p>
+        </div>
+        <div class="clean-panel guide-card">
+          <div class="guide-card-head"><h3 class="panel-header-title">Traslados dentro de Indonesia</h3></div>
+          <p><strong>27 abril, Yakarta a Yogyakarta:</strong> vuelo interno de 1 h 20 min. Hay entre 16 y 19 al día; reservar uno a partir de las 18:30 por si el de Qatar llega tarde.</p>
+          <p><strong>30 abril, Yogyakarta a Surabaya:</strong> tren Sancaka de la mañana, unas 4 horas, por la app KAI Access. Después, coche al Bromo.</p>
+          <p><strong>1 y 2 de mayo:</strong> coche Bromo e Ijen, y ferry de Ketapang a Gilimanuk (45 minutos). Lo normal es contratar un único operador para Bromo, Ijen y el cruce a Bali.</p>
+          <p><strong>Bali:</strong> conductor por días. <strong>7 y 9 de mayo:</strong> barco rápido Sanur a Nusa Penida (unos 40 minutos).</p>
+        </div>
+        <div class="clean-panel guide-card">
+          <div class="guide-card-head"><h3 class="panel-header-title">Desde Zaragoza</h3></div>
+          <p><strong>Ida:</strong> AVE la mañana del 26 a Madrid Atocha (1 h 15 min) y Cercanías a Barajas T4. Conviene estar en el aeropuerto hacia las 13:00.</p>
+          <p><strong>Vuelta:</strong> llegada a Barajas a las 14:15 del 10 de mayo y AVE a Zaragoza por la tarde. Comprar el AVE con margen por si hay retraso.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="seccion-fechas">
+      <div class="section-head">
+        <span class="section-tag">Decisión de fechas</span>
+        <h2>Marzo o finales de abril: qué franja elegir</h2>
+        <p>Revisión del 13 de diciembre de 2026. Las dos franjas en estudio son del 1 al 16 de marzo y del 26 de abril al 11 de mayo de 2027, unos 15 días puerta a puerta. Los festivos indonesios salen del decreto oficial de 2027 (publicado el 15 de septiembre de 2026); las fechas de Lebaran pueden moverse un día según la luna.</p>
+      </div>
+
+      <div class="clean-panel guide-card">
+        <div class="guide-card-head"><h3 class="panel-header-title">Franja 1 a 16 de marzo: desaconsejada</h3></div>
+        <p><strong>Nyepi, lunes 8 de marzo:</strong> el Año Nuevo hindú de Bali. Durante 24 horas, desde las 6:00, la isla entera se apaga, incluido el aeropuerto de Denpasar: no se vuela, no se sale del hotel y no hay luz en la calle. La víspera (domingo 7) hay desfiles de Ogoh-Ogoh, que son espectaculares, pero el día se pierde.</p>
+        <p><strong>Lebaran (fin del Ramadán), 10 y 11 de marzo:</strong> con los días puente oficiales, Indonesia encadena 10 días festivos seguidos, del sábado 6 al lunes 15 de marzo. Es la mayor migración interna del país: vuelos domésticos llenos y caros, Yogyakarta y Bali a tope de turismo nacional. Además, hasta el día 9 es Ramadán, y en Java muchos locales de comida cierran de día.</p>
+        <p><strong>Clima:</strong> en Komodo marzo es la cola de la temporada de lluvias, con mar más picado en los sitios del norte; en Java y Bali aún llueve a menudo. A favor: es temporada fuerte de mantas.</p>
+        <p><strong>Si aun así fuese marzo:</strong> la única combinación que se sostiene es salir el lunes 1 y volver el martes 16 de marzo, con Komodo en los días centrales (6 al 10) para estar fuera de Bali en Nyepi y no depender de vuelos domésticos durante el puente. Java, por el Ramadán y el éxodo, mejor quitarla: Ruta B.</p>
+      </div>
+
+      <div class="clean-panel guide-card">
+        <div class="guide-card-head"><h3 class="panel-header-title">Franja 26 de abril a 11 de mayo: recomendada</h3></div>
+        <p><strong>Clima:</strong> arranque de la temporada seca. En Komodo, abril y mayo son de las mejores épocas del año para el snorkel (agua a 28 o 29°C, buena visibilidad, todavía mantas). Java y Bali, ya con poca lluvia.</p>
+        <p><strong>Festivos indonesios dentro de la franja:</strong> sábado 1 de mayo (día del trabajo) y jueves 6 de mayo (Ascensión), que genera puente del 6 al 9 con algo más de turismo nacional. Nada comparable a marzo. El gran puente de mayo (Idul Adha y Waisak, 15 al 23 de mayo) queda fuera.</p>
+        <p><strong>Waisak en Borobudur:</strong> el jueves 20 de mayo, fuera de la franja. Mejor así: ese día Borobudur se llena y se restringe el acceso.</p>
+      </div>
+
+      <div class="clean-panel guide-card">
+        <div class="guide-card-head"><h3 class="panel-header-title">Tres propuestas de días concretos</h3></div>
+        <p><strong>Propuesta 1, la completa (Ruta A, con Java):</strong> sale el lunes 26 de abril desde Madrid o Barcelona; llegada a Yakarta el martes 27 y vuelo a Yogyakarta. Vuelta desde Bali la noche del domingo 9 o lunes 10 de mayo; en Zaragoza el martes 11. Unas 12 noches en destino, una más que el plan actual. Billete multidestino: entrada por Yakarta (CGK) y salida por Bali (DPS).</p>
+        <p><strong>Propuesta 2, la más barata en vuelos:</strong> sale el martes 27 de abril y vuelve con llegada el lunes 10 de mayo. Martes y miércoles suelen ser los días más baratos para volar largo. 11 noches en destino, igual que el plan actual.</p>
+        <p><strong>Propuesta 3, sin Java (Ruta B):</strong> ida y vuelta a Bali (DPS), del lunes 26 de abril al martes 11 de mayo. Billete de ida y vuelta, normalmente algo más barato que el multidestino, y sin el vuelo interno a Yogyakarta.</p>
+      </div>
+
+      <div class="clean-panel guide-card">
+        <div class="guide-card-head"><h3 class="panel-header-title">Yakarta ida y vuelta o aeropuertos distintos</h3></div>
+        <p><strong>No conviene ida y vuelta desde Yakarta.</strong> Obligaría a volver desde Bali a Yakarta el último día (casi 2 horas de vuelo más una conexión) solo para coger el largo. Con la Ruta A lo lógico es multidestino: llegar a Yakarta y volver desde Bali. Con la Ruta B, ida y vuelta a Bali. En las aerolíneas del Golfo y Turkish el multidestino suele costar casi lo mismo que la ida y vuelta.</p>
+        <p><strong>Madrid o Barcelona:</strong> desde las dos hay escala única con Qatar (Doha), Emirates (Dubái), Turkish (Estambul) y Etihad (Abu Dabi), y combinaciones vía Singapur. No hay vuelo directo España a Indonesia. Compensa mirar las dos: a veces una sale bastante más barata.</p>
+        <p><strong>Desde Zaragoza:</strong> no hay chárter ni ruta a Asia. Las rutas internacionales previstas para 2027 son europeas (Londres, Bérgamo, Milán, Roma, Budapest, entre otras) y encadenar una de ellas con un largo en billetes separados es arriesgado: si se retrasa, se pierde el largo. Lo sensato sigue siendo el AVE a Madrid o Barcelona.</p>
+      </div>
+      <div class="clean-panel guide-card">
+        <div class="guide-card-head"><h3 class="panel-header-title">Precios consultados el 13 de diciembre de 2026</h3></div>
+        <p>Precio por persona, ida y vuelta, clase turista, con impuestos. Cambian a diario: sirven para comparar fechas, no como precio cerrado.</p>
+        <p><strong>Trip.com, Madrid a Bali, vuelta el 10 de mayo:</strong> salida el 25 de abril 651 euros, el 26 de abril 672, el 27 de abril 662. El de 672 es Qatar con 8 horas de escala en Doha; con la escala corta (1 h 50 min) sube a 723.</p>
+        <p><strong>Trip.com, Barcelona a Bali, 26 de abril a 10 de mayo:</strong> 681 euros con Qatar, escala de 2 h 20 min en Doha. La mejor relación precio y horario encontrada.</p>
+        <p><strong>Google Vuelos, misma búsqueda:</strong> entre 852 y 889 euros. Trip.com sale unos 200 euros más barato por persona.</p>
+        <p><strong>Multidestino con Java (llegar a Yakarta, volver desde Bali), Skyscanner:</strong> desde Madrid, 822 euros saliendo el 26 de abril, 835 el 25 y 837 el 27, con vuelta el 10 de mayo; volviendo el 9 de mayo, 851. Desde Barcelona, 901 el 25 de abril. En Trip.com la diferencia con ir y volver a Bali se queda en unos 130 euros por persona, a lo que hay que sumar el vuelo interno de Yakarta a Yogyakarta.</p>
+        <p><strong>Multidestino con Java en Trip.com, Barcelona a Yakarta y Bali a Barcelona:</strong> salida el 26 o el 27 de abril con vuelta el 10 de mayo, 809 euros; salida el 25, 840; volviendo el 9 de mayo, 829. El más barato es Iberia operado por Qatar, escala de 2 h 35 min en Doha, llegada a Yakarta a las 7:30. Trip.com no encontró combinaciones de varias aerolíneas más baratas: las de Skyscanner (793 a 805 euros) llevan dos escalas y hasta 37 horas de viaje.</p>
+        <p><strong>Conclusión:</strong> mover las fechas un día arriba o abajo apenas cambia el precio, menos de 30 euros. Lo que de verdad cambia el precio es el buscador (Trip.com) y la ruta: ida y vuelta a Bali es la opción más barata.</p>
+      </div>
+    </section>
+
     <section class="section" id="seccion-vuelos">
       <div class="section-head">
         <span class="section-tag">Logística</span>
@@ -4280,7 +4594,7 @@ footer.clean-footer {{
         <span class="section-tag">Contexto para entender lo que se ve</span>
         <h2>Historia de Indonesia en {n_hitos} hitos</h2>
         <p>
-          De los primeros homínidos de Java al Parque Nacional de Komodo, contado para que cada templo, cada ofrenda y cada isla del itinerario se entiendan en su contexto. Cada hito indica su base documental, y los que siguen en discusión entre especialistas llevan un aviso: aquí no se presenta como cerrado lo que la investigación mantiene abierto.
+          De los primeros homínidos de Java a la Indonesia de hoy, contado para que cada templo, cada ofrenda y cada volcán del itinerario se entiendan en su contexto. Cada hito indica su base documental, y los que siguen en discusión entre especialistas llevan un aviso: aquí no se presenta como cerrado lo que la investigación mantiene abierto.
         </p>
       </div>
 
@@ -4299,7 +4613,7 @@ footer.clean-footer {{
       </div>
 
       <div class="guide-grid">
-        <div class="clean-panel guide-card">
+        <div class="clean-panel guide-card guia-oculta">
           <div class="guide-card-head">
             <span class="guide-card-icon"><svg viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></span>
             <h3 class="panel-header-title">Terremoto de Flores: qué comprobar antes de salir</h3>
@@ -4337,7 +4651,7 @@ footer.clean-footer {{
           <p><strong>Tarjeta electrónica de llegada (App All Indonesia):</strong> la Dirección General de Inmigración exige a todos los viajeros que accedan por Bali (Ngurah Rai · DPS), Yakarta (Soekarno-Hatta · CGK), Surabaya (Juanda) o el puerto de Batam completar la declaración unificada mediante la aplicación oficial gratuita <strong>All Indonesia</strong> (disponible en Google Play Store para Android y App Store para iPhone) o en el portal oficial <code>allindonesia.imigrasi.go.id</code>. Tal como destaca Condé Nast Traveler, este nuevo trámite digital unifica en un solo formulario y código QR inmigración, aduana electrónica (antiguo formulario ECD), sanidad y cuarentena. Se puede cumplimentar como máximo dentro de los <strong>3 días previos al vuelo</strong>. Aviso de fraude: utilizar únicamente dominios oficiales terminados en <code>.go.id</code>; existen plataformas comerciales fraudulentas que cobran por este trámite gratuito.</p>
           <p><strong>Tasa turística y directrices de civismo en Bali:</strong> 150.000 IDR (unos 8 a 9 euros) por persona, pago único oficial en el portal <code>lovebali.baliprov.go.id</code> (tarjeta o QRIS, guardando el comprobante digital). Condé Nast Traveler recuerda además que el gobierno provincial de Bali ha endurecido las directrices para visitantes internacionales: es obligatorio vestir con decoro y respeto (sarong cubriendo hombros y rodillas en templos y recintos sagrados), contratar guías con licencia oficial para excursiones naturales o culturales y respetar escrupulosamente las ceremonias religiosas y ofrendas cotidianas.</p>
           <p><strong>Overstay (exceder la estancia permitida):</strong> la multa es de 1.000.000 IDR por día y por persona, hasta un máximo de 60 días; superado ese margen ya no es una multa administrativa sino deportación y una posible prohibición de reentrada. Conviene llevar la cuenta exacta de los 30 días desde el sello de entrada, sobre todo teniendo en cuenta que el itinerario cruza varias veces de isla y de aeropuerto.</p>
-          <p><strong>Aeropuerto de Komodo (Labuan Bajo):</strong> el aeropuerto Komodo (LBJ) opera solo vuelos domésticos, así que el e-VOA no se sella ahí. El trámite de entrada (e-VOA y el escaneo del pasaporte) se hace en el primer aeropuerto internacional de llegada a Indonesia (Yakarta, Denpasar/Bali u otro punto de entrada internacional), y el vuelo a Labuan Bajo se toma después como vuelo interno, ya con el visado en regla.</p>
+          
         </div>
 
         <div class="clean-panel guide-card">
@@ -4355,15 +4669,11 @@ footer.clean-footer {{
           <p><strong>Recomendadas por zona:</strong></p>
           <p><strong>Java:</strong> riesgo de malaria bajo en las zonas urbanas y de templos que visitará la pareja (Yogyakarta, Borobudur, Prambanan); la encefalitis japonesa está presente en todo el país pero el riesgo práctico es bajo para una visita corta y urbana, por lo que no suele recomendarse la vacuna salvo estancia rural prolongada.</p>
           <p><strong>Bali (Sidemen y Munduk):</strong> riesgo de malaria bajo, similar a Java. La encefalitis japonesa sí conviene "considerarla" para quien pernocta en zonas rurales de arrozales como Sidemen o Munduk, sobre todo llegando en la cola de la temporada de lluvias.</p>
-          <p><strong>Komodo y Flores:</strong> es la zona con más matices, ver el recuadro de discrepancia de fuentes sobre malaria más abajo. Además, el CDC emitió el 7 de agosto de 2026 una alerta de nivel 2 sobre Zika para quienes regresan de Bali, relevante porque el itinerario pasa por Bali antes de llegar a Komodo.</p>
-          <div class="discrepancy-box">
-            <span class="dx-label">Fuentes en desacuerdo</span>
-            <p>El CDC estadounidense (actualizado el 23 de abril de 2025) clasifica explícitamente "todas las zonas del este de Indonesia, incluyendo Labuan Bajo y las islas Komodo" como zona de riesgo de malaria (60% P. falciparum, 40% P. vivax) y recomienda profilaxis con medicación. Las fuentes europeas, incluyendo TravelHealthPro y las suizas, describen el riesgo en esta ruta (Bali, Lombok, Flores) como raro pero presente, sin recomendar profilaxis más allá de la protección frente a picaduras, y las fuentes turísticas locales sitúan el riesgo en el pueblo de Labuan Bajo y en la propia isla de Komodo como bajo (clima semiárido, pocos mosquitos), aumentando en el interior rural y boscoso de Flores. Recomendación: no elegir de forma arbitraria una postura, consultar en persona en un centro de vacunación internacional antes del viaje.</p>
-          </div>
-          <p><strong>Rabia:</strong> Indonesia tiene presencia de rabia y, en zonas remotas como Flores y el entorno de Komodo, el suero antirrábico (inmunoglobulina, RIG) puede escasear o no estar disponible en el hospital más cercano. Por eso varias fuentes, sobre todo las suizas, recomiendan de forma más amplia la vacunación previa (pre-exposición) para quien vaya a estar en zonas rurales o alejadas de un hospital grande, que es justamente el caso de Komodo y Flores en este itinerario; evita depender de encontrar RIG en caso de mordedura o arañazo de un animal.</p>
+          <p><strong>Java oriental (Bromo e Ijen) y Nusa Penida:</strong> riesgo de malaria bajo, como en el resto de la ruta; basta con protegerse de las picaduras. El CDC emitió el 7 de agosto de 2026 una alerta de nivel 2 sobre Zika para quienes regresan de Bali. Para la subida al Ijen hace falta máscara de gas: los operadores la prestan.</p>
+          <p><strong>Rabia:</strong> Indonesia tiene presencia de rabia, incluida Bali, con muchos perros y monos sueltos. En zonas rurales (Bromo, Ijen, Pemuteran, Nusa Penida) el suero antirrábico puede no estar en el hospital más cercano. Valorar la vacuna previa en el centro de vacunación internacional y no acercarse a animales.</p>
           <p><strong>Dengue:</strong> riesgo real y activo en toda Indonesia en 2026, incluyendo Bali y Java, con un repunte en el sur de Bali (Canggu, Legian, Sanur) entre mayo y junio de 2026. No hay vacuna recomendada para viajeros ocasionales, la prevención pasa por repelente con DEET, picaridina, IR3535 o eucalipto de limón.</p>
           <p><strong>Agua:</strong> el agua del grifo no es segura en ningún punto de la ruta. El agua embotellada es barata y está disponible en todas partes (3.000 a 5.000 IDR, 0,20 a 0,35 USD, por 600 ml); conviene revisar el precinto para evitar botellas rellenadas de forma fraudulenta.</p>
-          <p><strong>Seguro de viaje:</strong> dado que el itinerario incluye senderismo en Padar y muy probablemente snorkel o buceo en Komodo, conviene un seguro con cobertura de deportes de aventura hasta 40 metros. El producto "IATI Mochilero" aparece citado repetidamente como un buen encaje. Criterios mínimos: gastos médicos de 80.000 a 100.000 euros o más, repatriación o evacuación médica garantizada, asistencia sin pago adelantado, y teléfono 24 horas en español. Indonesia no exige seguro de viaje obligatorio a los turistas.</p>
+          <p><strong>Seguro de viaje:</strong> dado que el itinerario incluye subidas a volcanes activos (Bromo e Ijen) y snorkel en mar abierto con corrientes (Nusa Penida), conviene un seguro con cobertura de deportes de aventura. El producto "IATI Mochilero" aparece citado repetidamente como un buen encaje. Criterios mínimos: gastos médicos de 80.000 a 100.000 euros o más, repatriación o evacuación médica garantizada, asistencia sin pago adelantado, y teléfono 24 horas en español. Indonesia no exige seguro de viaje obligatorio a los turistas.</p>
           <p><strong>Hospitales de referencia:</strong> en Bali, BIMC Kuta, BIMC Nusa Dua y el Siloam Hospital de Bali/Denpasar (único con acreditación JCI en la isla), además de Bali International Hospital, Kasih Ibu, Prima Medika, Surya Husadha y el hospital público Sanglah/Ngoerah. En Yakarta, la red Siloam Hospitals e International SOS Yakarta. Número general de ambulancias: 118. Bali no es un centro médico de referencia como Bangkok o Singapur, los casos complejos se evacúan a Singapur.</p>
         </div>
 
@@ -4393,9 +4703,9 @@ footer.clean-footer {{
           <div class="guide-fact-row">
             <span class="tag-label espigon">eSIM con red Telkomsel</span>
           </div>
-          <p>La red Telkomsel ofrece de forma consistente la mejor cobertura fuera de las zonas turísticas principales, incluyendo Komodo, Flores, Lombok, Sumba y Raja Ampat. Las eSIM tipo Airalo que solo usan las redes Hutchison, Indosat o Tri tienen cobertura débil en Lombok, Flores, Sumba, Sumatra y Sulawesi, por lo que no se recomiendan para un itinerario con tanto peso en Komodo.</p>
+          <p>La red Telkomsel ofrece de forma consistente la mejor cobertura fuera de las zonas turísticas principales, incluidas las montañas del Bromo y el Ijen y Nusa Penida. Las eSIM que solo usan las redes Hutchison, Indosat o Tri flojean fuera de las ciudades.</p>
           <p>Alternativas recomendadas que sí usan la red Telkomsel: "Nomad eSIM" (válida hasta 45 días) y "voilà", citada específicamente para el salto entre islas porque Telkomsel capta señal donde otras fallan; "Jetpac" también aparece conectada a Telkomsel. Holafly ofrece datos "ilimitados" pero con un límite práctico en torno a 90 GB al mes y un precio más alto (unos 4 USD al día), solo interesante con un consumo de datos muy alto.</p>
-          <p>Alternativa local: comprar una SIM o eSIM física de Telkomsel, XL Axiata o Indosat directamente en las tiendas oficiales del aeropuerto. Recomendación concreta para este viaje, dado el peso de Komodo: priorizar una eSIM con red Telkomsel (Nomad eSIM o similar) frente a una Airalo pura.</p>
+          <p>Alternativa local: comprar una SIM o eSIM física de Telkomsel, XL Axiata o Indosat directamente en las tiendas oficiales del aeropuerto. Recomendación para este viaje, con tantos días en montaña y fuera de las ciudades: priorizar una eSIM con red Telkomsel (Nomad eSIM o similar) frente a una Airalo pura.</p>
         </div>
 
         <div class="clean-panel guide-card">
@@ -4404,12 +4714,12 @@ footer.clean-footer {{
             <h3 class="panel-header-title">Clima en las fechas del viaje</h3>
           </div>
           <div class="guide-fact-row">
-            <span class="tag-label espigon">21 abril a 4 mayo 2027</span>
+            <span class="tag-label espigon">26 abril a 10 mayo 2027</span>
           </div>
-          <p><strong>Java:</strong> temperaturas estables todo el año (máximas de 29 a 32°C, mínimas de 22 a 24°C). Abril es todavía la cola de la temporada de lluvias (cálido, húmedo, con lluvia relativamente frecuente); mayo marca la transición clara hacia la temporada seca, aunque la humedad relativa se mantiene alta. Para las fechas del viaje: cola de la fase húmeda transicionando a la seca, con probabilidad de lluvia decreciente pero no nula, y calor húmedo constante.</p>
-          <p><strong>Bali:</strong> un patrón de transición muy similar al de Java.</p>
-          <p><strong>Komodo y Flores:</strong> clima semiárido, distinto del resto de Indonesia, influido por los vientos secos australianos. En abril la temporada seca ya está avanzada (cielos despejados, media de 27 a 28°C, máximas de 31 a 32°C no son raras); mayo sigue seco y soleado, el agua alcanza unos 29°C (excelente visibilidad para buceo y snorkel), con 8 o 9 horas de sol al día de media.</p>
-          <p><strong>Conclusión:</strong> finales de abril y principios de mayo de 2027 es una muy buena época para este viaje, con la temporada seca ya establecida o casi, calor constante, buena visibilidad para el buceo y menos aglomeración que en la temporada alta de julio y agosto.</p>
+          <p><strong>Java y Bali:</strong> máximas de 29 a 32 grados y mínimas de 22 a 24 en la costa y las llanuras. Finales de abril es la cola de la estación de lluvias y mayo ya es la transición a la seca: algún chaparrón por la tarde, pero cada vez menos.</p>
+          <p><strong>Montaña:</strong> en el borde del Bromo (2.000 metros) y en la subida al Ijen de madrugada se baja a unos 5 a 10 grados. Hace falta forro polar, gorro y guantes ligeros. En Munduk las noches son frescas.</p>
+          <p><strong>Mar:</strong> agua a unos 28 grados en Menjangan y Tulamben. En Nusa Penida el agua es más fría (puede bajar de 24 grados) y hay corrientes fuertes.</p>
+          <p><strong>Conclusión:</strong> buena época, con la estación seca entrando y sin la gente de julio y agosto.</p>
         </div>
 
         <div class="clean-panel guide-card">
@@ -4419,10 +4729,10 @@ footer.clean-footer {{
           </div>
           <div class="guide-fact-row">
             <span class="tag-label">Protector solar reef-safe</span>
-            <span class="tag-label espigon">Calzado cerrado para Padar</span>
+            <span class="tag-label espigon">Calzado cerrado para los volcanes</span>
           </div>
           <p><strong>Snorkel:</strong> no hay un veredicto definitivo entre traer o alquilar máscara y tubo, pero la práctica habitual en foros de buceo recomienda traer máscara y tubo propios por higiene y ajuste, ya que el estado del material de alquiler varía mucho en liveaboards y excursiones de un día. Las aletas sí se pueden alquilar sin problema para ahorrar peso.</p>
-          <p><strong>Calzado:</strong> en Padar (subida corta pero empinada, terreno irregular y rocoso, resbaladizo si ha llovido por la mañana) se recomienda calzado cerrado de trekking o trail running, nunca chanclas ni sandalias planas. En Rinca (terreno más llano y ondulado) el reto principal es el calor y el sol, no la dificultad técnica. El mejor momento para ambas es el amanecer: más fresco, mejor luz y menos gente.</p>
+          <p><strong>Calzado:</strong> zapatilla de trekking o trail cerrada para el Bromo (arena volcánica suelta) y sobre todo para el Ijen (2 horas de subida de noche, y bajada al cráter por piedra suelta). Nunca chanclas. Para Sekumpul, calzado que se pueda mojar.</p>
           <p><strong>Sol y mosquitos:</strong> protector solar reef-safe (mineral, con óxido de zinc o dióxido de titanio, factor 50+) obligatorio para el snorkel, ya que el protector químico daña el coral; sombrero de ala ancha con cinta de sujeción para el viento en barco; repelente con DEET o picaridina para el dengue y, según la fuente, también para el riesgo de malaria en Flores.</p>
           <p><strong>Vestimenta en templos:</strong> Borobudur aplica el código de vestimenta de forma más estricta (hay que cubrir hombros y rodillas, se pueden alquilar sarongs en el propio recinto por 10.000 a 20.000 IDR); Prambanan es más relajado, solo recomienda una vestimenta discreta sin exigirla de forma estricta.</p>
           <p><strong>General:</strong> ropa ligera y transpirable de manga larga (protege del sol y de los mosquitos a la vez), una toalla pequeña o pañuelo para el sudor y el cuello, y una botella de agua reutilizable para rellenar con agua embotellada o filtrada y reducir el plástico.</p>
@@ -4522,7 +4832,7 @@ footer.clean-footer {{
 </nav>
 
 <footer class="clean-footer">
-  Indonesia 2027 · Documento de decisión interactivo · Viaje en pareja de Álvaro (Zaragoza) · 21 de abril al 4 de mayo<br>
+  Indonesia 2027 · Documento de decisión interactivo · Viaje en pareja de Álvaro (Zaragoza) · 26 de abril al 10 de mayo de 2027<br>
   Diseño claro costero · Paleta oficial Sarah Renae Clark · Mapa sincronizado con scroll · Modo app móvil nativo · Cero dependencias externas
 </footer>
 
@@ -4540,7 +4850,11 @@ const MAP_CONFIG = {{
     munduk:  {{ name: "Munduk (Montaña)", x: 636, y: 323,  labelPos: "left" }},
     lbj:     {{ name: "Labuan Bajo",      x: 942, y: 349,  labelPos: "right" }},
     komodo:  {{ name: "Komodo / Padar",   x: 922, y: 368,  labelPos: "bottom" }},
-    resort:  {{ name: "Resort Espigón",   x: 931, y: 352,  labelPos: "top" }}
+    resort:  {{ name: "Resort Espigón",   x: 931, y: 352,  labelPos: "top" }},
+    bromo:   {{ name: "Volcán Bromo",     x: 500, y: 300,  labelPos: "bottom" }},
+    ijen:    {{ name: "Cráter del Ijen",  x: 575, y: 318,  labelPos: "bottom" }},
+    pemuteran: {{ name: "Pemuteran / Menjangan", x: 604, y: 318, labelPos: "left" }},
+    penida:  {{ name: "Nusa Penida",      x: 672, y: 394,  labelPos: "right" }}
   }},
   rutas: {{
     'opcion-a': {{
@@ -4605,11 +4919,43 @@ const MAP_CONFIG = {{
         {{ id: "l-b-9", from: "munduk",  to: "dps",     tipo: "tierra", d: "M 636 323 Q 640 350 643 378" }},
         {{ id: "l-b-10",from: "dps",     to: "es",      tipo: "avion",  d: "M 643 378 Q 360 140 80 40" }}
       ]
+    }},
+    'opcion-c': {{
+      nombre: "Ruta C: Sin Komodo",
+      dias: [
+        {{ d: 1, node: "es", desc: "AVE a Madrid y vuelo a Doha", legIdx: 0 }},
+        {{ d: 2, node: "yia", desc: "Llegada a Yakarta y Yogyakarta", legIdx: 1 }},
+        {{ d: 3, node: "yia", desc: "Borobudur y Prambanan", legIdx: 1 }},
+        {{ d: 4, node: "yia", desc: "Merapi y Yogyakarta", legIdx: 1 }},
+        {{ d: 5, node: "bromo", desc: "Tren al Bromo", legIdx: 2 }},
+        {{ d: 6, node: "ijen", desc: "Amanecer en el Bromo", legIdx: 3 }},
+        {{ d: 7, node: "pemuteran", desc: "Ijen y ferry a Bali", legIdx: 4 }},
+        {{ d: 8, node: "pemuteran", desc: "Snorkel en Menjangan", legIdx: 4 }},
+        {{ d: 9, node: "munduk", desc: "Munduk y Banyumala", legIdx: 5 }},
+        {{ d: 10, node: "sidemen", desc: "Sekumpul y Sidemen", legIdx: 6 }},
+        {{ d: 11, node: "sidemen", desc: "Sidemen y pecio del Liberty", legIdx: 6 }},
+        {{ d: 12, node: "penida", desc: "Nusa Penida", legIdx: 7 }},
+        {{ d: 13, node: "penida", desc: "Mantas en Manta Bay", legIdx: 7 }},
+        {{ d: 14, node: "dps", desc: "Gunung Kawi y vuelo de regreso", legIdx: 8 }},
+        {{ d: 15, node: "es", desc: "Llegada a Zaragoza", legIdx: 9 }}
+      ],
+      legs: [
+        {{ id: "l-c-1", from: "es", to: "cgk", tipo: "avion", d: "M 80 40 Q 95 60 116 82" }},
+        {{ id: "l-c-2", from: "cgk", to: "yia", tipo: "avion", d: "M 116 82 Q 220 170 339 267" }},
+        {{ id: "l-c-3", from: "yia", to: "bromo", tipo: "tierra", d: "M 339 267 Q 420 270 500 300" }},
+        {{ id: "l-c-3b", from: "bromo", to: "ijen", tipo: "tierra", d: "M 500 300 Q 540 300 575 318" }},
+        {{ id: "l-c-3c", from: "ijen", to: "pemuteran", tipo: "barco", d: "M 575 318 Q 590 312 604 318" }},
+        {{ id: "l-c-4", from: "pemuteran", to: "munduk", tipo: "tierra", d: "M 604 318 Q 620 312 636 323" }},
+        {{ id: "l-c-5", from: "munduk", to: "sidemen", tipo: "tierra", d: "M 636 323 Q 652 330 661 348" }},
+        {{ id: "l-c-6", from: "sidemen", to: "penida", tipo: "barco", d: "M 661 348 Q 676 370 672 394" }},
+        {{ id: "l-c-7", from: "penida", to: "dps", tipo: "barco", d: "M 672 394 Q 655 392 643 378" }},
+        {{ id: "l-c-8", from: "dps", to: "es", tipo: "avion", d: "M 643 378 Q 360 140 80 40" }}
+      ]
     }}
   }}
 }};
 
-let rutaActiva = 'opcion-a';
+let rutaActiva = 'opcion-c';
 let diaSeleccionado = 1;
 let modoManual = false;
 let timeoutManual = null;
@@ -4663,7 +5009,8 @@ function renderMapRoute() {{
   }});
 
   // Dibujar nodos
-  Object.keys(MAP_CONFIG.nodes).forEach(nodeKey => {{
+  const usados = new Set(ruta.legs.flatMap(l => [l.from, l.to]));
+  Object.keys(MAP_CONFIG.nodes).filter(k => usados.has(k)).forEach(nodeKey => {{
     const node = MAP_CONFIG.nodes[nodeKey];
     const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     g.setAttribute('class', 'map-node');
@@ -4834,17 +5181,13 @@ function switchRoute(routeId) {{
   const cardB = document.getElementById('card-toggle-b');
   const navBtns = document.querySelectorAll('.hero-nav-pill-group .nav-pill-link');
 
-  if (routeId === 'opcion-a') {{
-    cardA.classList.add('active');
-    cardB.classList.remove('active', 'coral-active');
-    if (navBtns[0]) navBtns[0].classList.add('active');
-    if (navBtns[1]) navBtns[1].classList.remove('active');
-  }} else {{
-    cardB.classList.add('active', 'coral-active');
-    cardA.classList.remove('active');
-    if (navBtns[1]) navBtns[1].classList.add('active');
-    if (navBtns[0]) navBtns[0].classList.remove('active');
-  }}
+  const ids = ['opcion-c'];
+  ids.forEach((id, i) => {{
+    const card = document.getElementById('card-toggle-' + id.slice(-1));
+    if (card) card.classList.toggle('active', id === routeId);
+    if (card) card.classList.toggle('coral-active', id === routeId && id !== 'opcion-a');
+    if (navBtns[i]) navBtns[i].classList.toggle('active', id === routeId);
+  }});
 
   renderDayScrubber();
   renderMapRoute();

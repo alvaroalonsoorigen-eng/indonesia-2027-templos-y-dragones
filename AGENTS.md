@@ -14,6 +14,8 @@ Compara dos rutas para las fechas exactas del 21 de abril al 4 de mayo (11 noche
 
 El entregable es **un único `index.html` autónomo de unos 8 MB que funciona 100% sin conexión**: fotos reales verificadas a ojo (destinos y 10 alojamientos), vídeo de portada y tipografías van incrustados en base64. Cada foto se incrusta una sola vez aunque se repita en varios días. Sin CDN, sin librerías externas que requieran internet, sin llamadas a red.
 
+> **Decisión tomada (13 de diciembre de 2026):** se elige la **Ruta C, sin Komodo** (Java de oeste a este por tierra y Bali de norte a sur), del 26 de abril al 10 de mayo de 2027, con el vuelo multidestino de Trip.com: IB391 Madrid a Doha 15:55 y QR956 a Yakarta (27 abril 15:35); vuelta QR961 Bali 0:35 del 10 de mayo y QR149 a Madrid 14:15. 1.744 euros los dos. Las rutas A y B, la comparativa de fechas, los vuelos alternativos, el criterio y los hoteles de Komodo **siguen en `build.py` pero ocultos por CSS** (clases `hotel-oculto`, `guia-oculta` y la regla al principio de `.route-selector-container`). La ruta C se genera en el bloque `block-opcion-c`. La portada usa la foto fija `hero_bromo` porque el vídeo `hero_loop.mp4` es de Komodo.
+
 ---
 
 ## 2. Reglas obligatorias de Álvaro
