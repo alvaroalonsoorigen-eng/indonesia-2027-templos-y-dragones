@@ -2202,6 +2202,28 @@ a.day-chip:hover::after, a.day-chip:focus-visible::after {{ opacity: 1; }}
   border-color: var(--c-teal);
 }}
 
+.alt-wrap {{ margin-top: 56px; }}
+.alt-head {{ max-width: 760px; margin-bottom: 22px; }}
+.alt-head h3 {{ font-size: 1.7rem; color: var(--text-title); margin: 6px 0 8px; }}
+.alt-head p {{ font-size: 0.92rem; color: var(--text-body); line-height: 1.55; }}
+.alt-stop {{ margin-bottom: 28px; }}
+.alt-stop-head {{ display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--border-light); padding-bottom: 8px; margin-bottom: 14px; }}
+.alt-stop-head strong {{ font-size: 1.12rem; color: var(--text-title); }}
+.alt-stop-head span {{ font-size: 0.8rem; color: var(--text-muted); }}
+.alt-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }}
+.alt-card {{ display: flex; flex-direction: column; background: #ffffff; border: 1px solid var(--border-light); border-radius: 14px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: var(--shadow-card); transition: transform .2s ease, box-shadow .2s ease; }}
+.alt-card:hover {{ transform: translateY(-3px); box-shadow: var(--shadow-hover); }}
+.alt-photo {{ position: relative; aspect-ratio: 3 / 2; background: var(--c-sand); }}
+.alt-photo img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
+.alt-score {{ position: absolute; top: 10px; left: 10px; background: #0f3b6e; color: #ffffff; font-weight: 800; font-size: 0.82rem; padding: 3px 8px; border-radius: 8px 8px 8px 0; }}
+.alt-body {{ padding: 13px 15px 15px; display: flex; flex-direction: column; gap: 4px; flex-grow: 1; }}
+.alt-body h4 {{ font-size: 1.02rem; color: var(--text-title); line-height: 1.25; margin: 0; }}
+.alt-place {{ font-size: 0.78rem; font-weight: 600; color: var(--c-teal); margin: 0; }}
+.alt-price {{ font-size: 0.86rem; font-weight: 700; color: var(--c-coral-dark, #c2410c); margin: 2px 0; }}
+.alt-why {{ font-size: 0.84rem; color: var(--text-body); line-height: 1.45; margin: 0; flex-grow: 1; }}
+.alt-aviso {{ font-size: 0.78rem; color: #92400e; background: #fffbeb; border-left: 3px solid #f59e0b; padding: 6px 8px; border-radius: 0 6px 6px 0; margin: 6px 0 0; line-height: 1.4; }}
+.alt-meta {{ font-size: 0.72rem; color: var(--text-muted); margin-top: 6px; }}
+
 .hotel-grid-cards {{
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
@@ -4251,7 +4273,7 @@ footer.clean-footer {{
       <div class="section-head">
         <span class="section-tag">Dónde dormir</span>
         <h2>Dónde dormimos</h2>
-        <p>Uno por etapa, en el orden del recorrido: 12 noches en total. Las dos opciones comparten seis hoteles; la opción 1 añade el Hai Tide en la playa de Lembongan y la opción 2, el Ijen Resort. Fotos reales de cada hotel, tomadas de su ficha en Booking, y notas consultadas el 13 de diciembre de 2026. Precios y disponibilidad, a confirmar al reservar.</p>
+        <p>Uno por etapa, en el orden del recorrido: 12 noches en total. Las dos opciones comparten seis hoteles; la opción 1 añade el Hai Tide en la playa de Lembongan y la opción 2, el Ijen Resort. Fotos reales de cada hotel, tomadas de su ficha en Booking, y notas consultadas el 13 de diciembre de 2026. Precios y disponibilidad, a confirmar al reservar. Debajo, <a href="#alternativas">alternativas bonitas y más baratas</a> para cada parada.</p>
       </div>
 
       <!-- Barra de filtros -->
@@ -4521,6 +4543,118 @@ footer.clean-footer {{
             </div>
           </div>
         </div>
+      </div>
+
+      <div class="alt-wrap" id="alternativas">
+        <div class="alt-head">
+          <span class="section-tag">Plan B para ahorrar</span>
+          <h3>Alternativas bonitas y más baratas</h3>
+          <p>Dos o tres por parada, todas con nota alta en Booking y muchos comentarios. El precio es el total para los dos que mostraba Booking el 14 de diciembre de 2026 para vuestras fechas, y la cifra por noche sale de dividirlo. Puede no incluir impuestos y cambiará: confirmadlo al reservar. Fotos reales de su ficha en Booking. En Lembongan ninguna está en Mushroom Bay, a unos 10 minutos en moto.</p>
+        </div>
+        <div class="alt-stop"><div class="alt-stop-head"><strong>Borobudur</strong><span>27, 28 y 29 de abril · 3 noches · las dos opciones</span></div><div class="alt-grid">
+          <a class="alt-card" href="https://www.booking.com/hotel/id/bhumi-kasuryan.es.html" target="_blank" rel="noopener">
+            <div class="alt-photo"><img src="{get_img("alt_bhumi")}" alt="Bhumi Kasuryan Borobudur" loading="lazy"><span class="alt-score">9,3</span></div>
+            <div class="alt-body"><h4>Bhumi Kasuryan Borobudur</h4><p class="alt-place">Wanurejo · a menos de 1 km del templo</p><p class="alt-price">103 € en total · unos 34 € la noche</p><p class="alt-why">Casas javanesas de madera entre arrozales, con jardín y restaurante. Su ubicación tiene un 9,7: al templo se va andando.</p><span class="alt-meta">294 comentarios en Booking</span></div>
+          </a>
+          <a class="alt-card" href="https://www.booking.com/hotel/id/janur-bungalow.es.html" target="_blank" rel="noopener">
+            <div class="alt-photo"><img src="{get_img("alt_janur")}" alt="Janur Bungalow" loading="lazy"><span class="alt-score">9,4</span></div>
+            <div class="alt-body"><h4>Janur Bungalow</h4><p class="alt-place">Karanganyar · a 5 minutos en coche del templo</p><p class="alt-price">106 € en total · unos 35 € la noche</p><p class="alt-why">Bungalows con camas con dosel y una piscina rodeada de cenadores de tela, en un pueblo entre arrozales.</p><span class="alt-meta">188 comentarios en Booking</span></div>
+          </a>
+          <a class="alt-card" href="https://www.booking.com/hotel/id/amata-borobudur-resort.es.html" target="_blank" rel="noopener">
+            <div class="alt-photo"><img src="{get_img("alt_amata")}" alt="Amata Borobudur Resort" loading="lazy"><span class="alt-score">9,5</span></div>
+            <div class="alt-body"><h4>Amata Borobudur Resort</h4><p class="alt-place">Mendut · a 2,5 km del templo</p><p class="alt-price">150 € en total · unos 50 € la noche</p><p class="alt-why">Casas de madera de estilo javanés con estanque de lotos y restaurante indonesio. La más cara de las tres, con aire de pequeño resort.</p><span class="alt-meta">115 comentarios en Booking</span></div>
+          </a>
+        </div></div>
+        <div class="alt-stop"><div class="alt-stop-head"><strong>Bromo</strong><span>30 de abril · 1 noche · las dos opciones</span></div><div class="alt-grid">
+          <a class="alt-card" href="https://www.booking.com/hotel/id/gubuk-ndeso-homestay-probolinggo.es.html" target="_blank" rel="noopener">
+            <div class="alt-photo"><img src="{get_img("alt_gubuk")}" alt="Gubuk Ndeso Bromo" loading="lazy"><span class="alt-score">8,3</span></div>
+            <div class="alt-body"><h4>Gubuk Ndeso Bromo</h4><p class="alt-place">Sapikerep, Sukapura · la misma subida que el Jiwa Jawa</p><p class="alt-price">28 € la noche</p><p class="alt-why">Bungalows de madera en ladera con vistas a la montaña. Nota algo más baja, pero en la misma carretera que el hotel principal.</p><span class="alt-meta">536 comentarios en Booking</span></div>
+          </a>
+          <a class="alt-card" href="https://www.booking.com/hotel/id/maison-manendra.es.html" target="_blank" rel="noopener">
+            <div class="alt-photo"><img src="{get_img("alt_manendra")}" alt="Maison Manendra" loading="lazy"><span class="alt-score">9,5</span></div>
+            <div class="alt-body"><h4>Maison Manendra</h4><p class="alt-place">Gubugklakah · cara oeste del Bromo</p><p class="alt-price">34 € la noche</p><p class="alt-why">Pensión con un comedor de madera abierto sobre el valle y balcones con vistas a la montaña.</p><p class="alt-aviso">Está en la cara de Malang: el jeep al mirador funciona igual, pero al día siguiente suma unas 2 horas de coche hacia el este.</p><span class="alt-meta">403 comentarios en Booking</span></div>
+          </a>
+        </div></div>
+        <div class="alt-stop"><div class="alt-stop-head"><strong>Ijen</strong><span>1 de mayo · 1 noche · solo opción 2</span></div><div class="alt-grid">
+          <a class="alt-card" href="https://www.booking.com/hotel/id/kunang-kunang-tent-resort.es.html" target="_blank" rel="noopener">
+            <div class="alt-photo"><img src="{get_img("alt_lintang")}" alt="Lintang Luku Tent Resort" loading="lazy"><span class="alt-score">9,5</span></div>
+            <div class="alt-body"><h4>Lintang Luku Tent Resort</h4><p class="alt-place">Licin · junto a un río</p><p class="alt-price">72 € la noche</p><p class="alt-why">Cúpulas de lona con la pared transparente en mitad de la selva, con piscina y bar. La más especial de toda la lista.</p><span class="alt-meta">249 comentarios en Booking</span></div>
+          </a>
+          <a class="alt-card" href="https://www.booking.com/hotel/id/mi-casa-guest-house.es.html" target="_blank" rel="noopener">
+            <div class="alt-photo"><img src="{get_img("alt_micasa")}" alt="Mi Casa, the gem of Ijen" loading="lazy"><span class="alt-score">9,4</span></div>
+            <div class="alt-body"><h4>Mi Casa, the gem of Ijen</h4><p class="alt-place">Banjar, Licin</p><p class="alt-price">34 € la noche</p><p class="alt-why">Pensión escondida en un jardín tropical con estanque, piscina y restaurante de cocina francesa.</p><span class="alt-meta">222 comentarios en Booking</span></div>
+          </a>
+          <a class="alt-card" href="https://www.booking.com/hotel/id/jen-cliff-resort.es.html" target="_blank" rel="noopener">
+            <div class="alt-photo"><img src="{get_img("alt_ijencliff")}" alt="Domisili Ijen Cliff" loading="lazy"><span class="alt-score">9,0</span></div>
+            <div class="alt-body"><h4>Domisili Ijen Cliff</h4><p class="alt-place">Jelun, Licin</p><p class="alt-price">37 € la noche</p><p class="alt-why">Piscina infinita entre palmeras y habitaciones con vistas a la montaña.</p><span class="alt-meta">109 comentarios en Booking</span></div>
+          </a>
+        </div></div>
+        <div class="alt-stop"><div class="alt-stop-head"><strong>Pemuteran</strong><span>2 noches · opción 1: 1 y 2 de mayo · opción 2: 2 y 3 de mayo</span></div><div class="alt-grid">
+          <a class="alt-card" href="https://www.booking.com/hotel/id/taruna-homestay.es.html" target="_blank" rel="noopener">
+            <div class="alt-photo"><img src="{get_img("alt_taruna")}" alt="Taruna Boutique Homestay" loading="lazy"><span class="alt-score">9,5</span></div>
+            <div class="alt-body"><h4>Taruna Boutique Homestay</h4><p class="alt-place">Palasari, Pemuteran</p><p class="alt-price">57 € en total · unos 28 € la noche</p><p class="alt-why">Jardín balinés con piscina, spa y las montañas del parque de Bali Occidental al fondo.</p><span class="alt-meta">466 comentarios en Booking</span></div>
+          </a>
+          <a class="alt-card" href="https://www.booking.com/hotel/id/kubu-padi-wooden-house.es.html" target="_blank" rel="noopener">
+            <div class="alt-photo"><img src="{get_img("alt_kubupadi")}" alt="Kubu Padi Wooden House" loading="lazy"><span class="alt-score">9,5</span></div>
+            <div class="alt-body"><h4>Kubu Padi Wooden House</h4><p class="alt-place">a 8 minutos a pie de la playa</p><p class="alt-price">47 € en total · unos 24 € la noche</p><p class="alt-why">Casitas de madera con tejado curvo alrededor de la piscina, con las montañas detrás.</p><span class="alt-meta">345 comentarios en Booking</span></div>
+          </a>
+          <a class="alt-card" href="https://www.booking.com/hotel/id/adi-assri-beach-cottage.es.html" target="_blank" rel="noopener">
+            <div class="alt-photo"><img src="{get_img("alt_adiassri")}" alt="Adi Assri Beach Resort" loading="lazy"><span class="alt-score">9,0</span></div>
+            <div class="alt-body"><h4>Adi Assri Beach Resort</h4><p class="alt-place">en la playa de Pemuteran</p><p class="alt-price">71 € en total · unos 36 € la noche</p><p class="alt-why">Resort en primera línea con piscina junto al mar, spa y restaurante. El único de los tres sobre la misma playa.</p><span class="alt-meta">482 comentarios en Booking</span></div>
+          </a>
+        </div></div>
+        <div class="alt-stop"><div class="alt-stop-head"><strong>Munduk</strong><span>1 noche · opción 1: 3 de mayo · opción 2: 4 de mayo</span></div><div class="alt-grid">
+          <a class="alt-card" href="https://www.booking.com/hotel/id/mayura-bali-villa.es.html" target="_blank" rel="noopener">
+            <div class="alt-photo"><img src="{get_img("alt_mayura")}" alt="Mayura Bali Villa" loading="lazy"><span class="alt-score">9,6</span></div>
+            <div class="alt-body"><h4>Mayura Bali Villa</h4><p class="alt-place">Kayuputih · a 2,7 km de Munduk</p><p class="alt-price">68 € la noche</p><p class="alt-why">Terraza de madera abierta al valle y piscina entre arrozales.</p><span class="alt-meta">573 comentarios en Booking</span></div>
+          </a>
+          <a class="alt-card" href="https://www.booking.com/hotel/id/bali-de-pardis-cottage.es.html" target="_blank" rel="noopener">
+            <div class="alt-photo"><img src="{get_img("alt_pardis")}" alt="Bali De Pardis Cottage" loading="lazy"><span class="alt-score">9,4</span></div>
+            <div class="alt-body"><h4>Bali De Pardis Cottage</h4><p class="alt-place">Banyuatis · a 4 km de Munduk</p><p class="alt-price">44 € la noche</p><p class="alt-why">Piscina infinita sobre los arrozales, con palmeras y un cenador para el atardecer.</p><span class="alt-meta">481 comentarios en Booking</span></div>
+          </a>
+          <a class="alt-card" href="https://www.booking.com/hotel/id/gumi-ayu.es.html" target="_blank" rel="noopener">
+            <div class="alt-photo"><img src="{get_img("alt_gumiayu")}" alt="Gumi Ayu EcoStay" loading="lazy"><span class="alt-score">9,1</span></div>
+            <div class="alt-body"><h4>Gumi Ayu EcoStay</h4><p class="alt-place">junto a la cascada de Tutub</p><p class="alt-price">47 € la noche</p><p class="alt-why">Cabañas de madera como casas del árbol, metidas en la selva al lado de una cascada.</p><span class="alt-meta">788 comentarios en Booking</span></div>
+          </a>
+        </div></div>
+        <div class="alt-stop"><div class="alt-stop-head"><strong>Sidemen</strong><span>2 noches · opción 1: 4 y 5 de mayo · opción 2: 5 y 6 de mayo</span></div><div class="alt-grid">
+          <a class="alt-card" href="https://www.booking.com/hotel/id/pondok-bukit-luah.es.html" target="_blank" rel="noopener">
+            <div class="alt-photo"><img src="{get_img("alt_bukitluah")}" alt="Bukit Luah Sidemen" loading="lazy"><span class="alt-score">9,5</span></div>
+            <div class="alt-body"><h4>Bukit Luah Sidemen</h4><p class="alt-place">Banjar Luah, Sidemen</p><p class="alt-price">57 € en total · unos 28 € la noche</p><p class="alt-why">Piscina infinita mirando al valle y casitas de madera con balcón a la montaña.</p><span class="alt-meta">643 comentarios en Booking</span></div>
+          </a>
+          <a class="alt-card" href="https://www.booking.com/hotel/id/sandag-hill.es.html" target="_blank" rel="noopener">
+            <div class="alt-photo"><img src="{get_img("alt_sandag")}" alt="Sandag Hill" loading="lazy"><span class="alt-score">9,1</span></div>
+            <div class="alt-body"><h4>Sandag Hill</h4><p class="alt-place">Sidemen</p><p class="alt-price">73 € en total · unos 36 € la noche</p><p class="alt-why">Villas de bambú con tejado curvo plantadas sobre los arrozales en terraza.</p><span class="alt-meta">709 comentarios en Booking</span></div>
+          </a>
+        </div></div>
+        <div class="alt-stop"><div class="alt-stop-head"><strong>Nusa Penida</strong><span>2 noches · opción 1: 6 y 7 de mayo · opción 2: 7 y 8 de mayo</span></div><div class="alt-grid">
+          <a class="alt-card" href="https://www.booking.com/hotel/id/udara-hideaway-villa-ped-nusa-penida.es.html" target="_blank" rel="noopener">
+            <div class="alt-photo"><img src="{get_img("alt_udara")}" alt="Udãra Hideaway Villa" loading="lazy"><span class="alt-score">9,5</span></div>
+            <div class="alt-body"><h4>Udãra Hideaway Villa</h4><p class="alt-place">Bodong, Ped · a 8 minutos a pie de Sun Sun Beach</p><p class="alt-price">81 € en total · unos 40 € la noche</p><p class="alt-why">Villas blancas abiertas a un jardín tropical, con piscina, en la misma zona que el Blue Harbor.</p><span class="alt-meta">132 comentarios en Booking</span></div>
+          </a>
+          <a class="alt-card" href="https://www.booking.com/hotel/id/penida-bambu-green.es.html" target="_blank" rel="noopener">
+            <div class="alt-photo"><img src="{get_img("alt_bambu")}" alt="Penida Bambu Green Villas" loading="lazy"><span class="alt-score">9,3</span></div>
+            <div class="alt-body"><h4>Penida Bambu Green Villas</h4><p class="alt-place">Ped</p><p class="alt-price">133 € en total · unos 66 € la noche</p><p class="alt-why">Villas de bambú con tejados en punta y vistas al mar. La más cara de las alternativas y la más espectacular.</p><span class="alt-meta">1.140 comentarios en Booking</span></div>
+          </a>
+          <a class="alt-card" href="https://www.booking.com/hotel/id/la-semaya-beach-villas.es.html" target="_blank" rel="noopener">
+            <div class="alt-photo"><img src="{get_img("alt_semaya")}" alt="La Semaya Beach Villas" loading="lazy"><span class="alt-score">9,5</span></div>
+            <div class="alt-body"><h4>La Semaya Beach Villas</h4><p class="alt-place">Semaya · costa este</p><p class="alt-price">44 € en total · unos 22 € la noche</p><p class="alt-why">Piscina y tumbonas sobre el mar, con el amanecer de frente.</p><p class="alt-aviso">Más apartada: queda en la costa este, lejos de Kelingking y de los barcos a Manta Bay.</p><span class="alt-meta">152 comentarios en Booking</span></div>
+          </a>
+        </div></div>
+        <div class="alt-stop"><div class="alt-stop-head"><strong>Nusa Lembongan</strong><span>8 de mayo · 1 noche · solo opción 1</span></div><div class="alt-grid">
+          <a class="alt-card" href="https://www.booking.com/hotel/id/water-blow-huts.es.html" target="_blank" rel="noopener">
+            <div class="alt-photo"><img src="{get_img("alt_waterblow")}" alt="Water Blow Huts" loading="lazy"><span class="alt-score">9,3</span></div>
+            <div class="alt-body"><h4>Water Blow Huts</h4><p class="alt-place">Dream Beach · a 500 m de Devil's Tear</p><p class="alt-price">51 € la noche</p><p class="alt-why">Cabañas con tejado de paja frente al mar y piscina con vistas.</p><span class="alt-meta">744 comentarios en Booking</span></div>
+          </a>
+          <a class="alt-card" href="https://www.booking.com/hotel/id/jenggala-hill.es.html" target="_blank" rel="noopener">
+            <div class="alt-photo"><img src="{get_img("alt_jenggala")}" alt="Jenggala Hill" loading="lazy"><span class="alt-score">9,2</span></div>
+            <div class="alt-body"><h4>Jenggala Hill</h4><p class="alt-place">a 5 minutos a pie de Jungutbatu</p><p class="alt-price">52 € la noche</p><p class="alt-why">Piscina infinita en alto sobre la bahía, con el mar y Bali enfrente.</p><span class="alt-meta">771 comentarios en Booking</span></div>
+          </a>
+          <a class="alt-card" href="https://www.booking.com/hotel/id/nusa-veranda-sunset-villas-amp-restaurant.es.html" target="_blank" rel="noopener">
+            <div class="alt-photo"><img src="{get_img("alt_veranda")}" alt="Nusa Veranda Sunset Villas" loading="lazy"><span class="alt-score">9,2</span></div>
+            <div class="alt-body"><h4>Nusa Veranda Sunset Villas</h4><p class="alt-place">Nusa Ceningan</p><p class="alt-price">29 € la noche</p><p class="alt-why">Piscina sobre el mar en Nusa Ceningan y balcón al mar en todas las habitaciones.</p><span class="alt-meta">759 comentarios en Booking</span></div>
+          </a>
+        </div></div>
       </div>
 
       <div class="clean-panel panel-recommended guia-oculta" style="margin-top:24px;">
