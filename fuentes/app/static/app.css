@@ -356,7 +356,8 @@ main{padding:6px 16px calc(96px + var(--safe-b));max-width:1180px;margin:0 auto;
 @media (min-width:900px){.topr .iconbtn{display:none}}
 .rrow{cursor:pointer;align-items:center}
 .rrow:hover{background:#fbfaf7}
-.rico{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid #cbd5e1;display:grid;place-items:center;font-weight:900;color:#fff;font-size:14px}
+.rrow.done strong{text-decoration:line-through;color:var(--soft)}
+.rico{cursor:pointer;position:relative;flex:none;width:28px;height:28px;border-radius:50%;border:2px solid #cbd5e1;display:grid;place-items:center;font-weight:900;color:#fff;font-size:14px}
 .rico.on{background:var(--teal);border-color:var(--teal)}
 select.field,textarea.field{appearance:auto;font:inherit}
 .taxi{text-align:center;padding:10px 0 16px}
@@ -368,3 +369,5 @@ select.field,textarea.field{appearance:auto;font:inherit}
 .bhit small{display:block;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--teal)}
 .offst{background:var(--sand);border-radius:10px;padding:8px 10px;margin:8px 0}
 .offst.ok{background:var(--tealbg);color:#115e57;font-weight:600}
+
+.rico::after{content:"";position:absolute;inset:-8px}

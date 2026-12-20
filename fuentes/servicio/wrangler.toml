@@ -1,0 +1,9 @@
+name = "indonesia27"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "indonesia27"
+database_id = "58d8088d-3726-4ea9-84d1-b8877862ed47"

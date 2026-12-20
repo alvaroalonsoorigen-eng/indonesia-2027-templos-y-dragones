@@ -16,7 +16,13 @@
   var DB = (function () {
     var REPO = 'alvaroalonsoorigen-eng/indonesia-2027-datos', RAMA = 'main';
     var API = 'https://api.github.com/repos/' + REPO + '/contents/estado.json';
-    var LS = { est: 'indo27-estado', cola: 'indo27-cola', tok: 'indo27-token', quien: 'indo27-quien' };
+    // Servicio propio en Cloudflare (plan gratuito). Si el dispositivo tiene código de viaje se usa
+    // este servicio; si solo tiene la clave antigua de GitHub, se sigue usando GitHub.
+    var SERVICIO = 'https://indonesia27.SUBDOMINIO.workers.dev';
+    var LS = { est: 'indo27-estado', cola: 'indo27-cola', tok: 'indo27-token', quien: 'indo27-quien', viaje: 'indo27-viaje' };
+    function viaje() { try { return localStorage.getItem(LS.viaje) || ''; } catch (e) { return ''; } }
+    function cf() { return !!viaje() && SERVICIO.indexOf('SUBDOMINIO') < 0; }
+    function conectado() { return cf() || !!tok(); }
     function lee(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
     function pon(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
     function tok() { try { return localStorage.getItem(LS.tok) || ''; } catch (e) { return ''; } }
@@ -40,21 +46,33 @@
     function avisa() { oyentes.forEach(function (f) { f(); }); }
     function marca(t, c) { st = { t: t, c: c }; $$('.synccorto').forEach(function (x) { x.textContent = c === 'ok' ? 'Guardado' : c === 'err' ? 'Error' : /Guardando/.test(t) ? 'Guardando' : /Pendiente/.test(t) ? 'Pendiente' : /Comprobando/.test(t) ? '…' : 'Sin conectar'; }); $$('.synctxt').forEach(function (x) { x.textContent = t; }); $$('.dot').forEach(function (d) { d.className = 'dot ' + (c || ''); }); }
     function resumen() {
-      if (!tok()) { marca(cola.length ? 'Sin conectar: ' + cola.length + ' cambios solo aquí' : 'Sin conectar: abrid el enlace de invitación', 'wait'); return; }
+      if (!conectado()) { marca(cola.length ? 'Sin conectar: ' + cola.length + ' cambios solo aquí' : 'Sin conectar: abrid el enlace de invitación', 'wait'); return; }
       if (cola.length) { marca('Pendiente de subir: ' + cola.length, 'wait'); return; }
       marca('Guardado para los dos' + (ultimo ? ' · ' + ultimo : ''), 'ok');
     }
     function cab() { var h = { 'Accept': 'application/vnd.github+json' }; if (tok()) h.Authorization = 'Bearer ' + tok(); return h; }
+    function cabCf() { return { 'Content-Type': 'application/json', 'X-Viaje': viaje() }; }
     function carga() {
+      if (cf()) return fetch(SERVICIO + '/estado', { headers: cabCf(), cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+        .then(function (j) { base = j.estado; pon(LS.est, base); ultimo = hora(); resumen(); avisa(); })
+        .catch(function (e) { if (e === 401) marca('El enlace del viaje no vale', 'err'); else resumen(); });
       return fetch(API + '?ref=' + RAMA + '&t=' + Date.now(), { headers: cab(), cache: 'no-store' })
         .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
         .then(function (j) { base = JSON.parse(dec(j.content)); pon(LS.est, base); ultimo = hora(); resumen(); avisa(); })
         .catch(function (e) { if (e === 401 || e === 403) marca('La clave no vale o ha caducado', 'err'); else resumen(); });
     }
     function sube(re) {
-      if (ocupado || !cola.length || !tok()) return resumen();
+      if (ocupado || !cola.length || !conectado()) return resumen();
       ocupado = true; marca('Guardando…', 'wait');
       var env = cola.slice();
+      if (cf()) {
+        fetch(SERVICIO + '/cambios', { method: 'POST', headers: cabCf(), body: JSON.stringify({ quien: quien(), ops: env }) })
+          .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+          .then(function (j) { base = j.estado; cola = cola.slice(env.length); pon(LS.est, base); pon(LS.cola, cola); ultimo = hora(); ocupado = false; resumen(); avisa(); if (cola.length) setTimeout(sube, 800); })
+          .catch(function (e) { ocupado = false; marca(e === 401 ? 'El enlace del viaje no vale' : e === 400 ? 'Cambio no válido' : 'Sin conexión: se subirá luego', 'err'); if (e === 400) { cola = cola.slice(env.length); pon(LS.cola, cola); } else setTimeout(sube, 30000); });
+        return;
+      }
       fetch(API + '?ref=' + RAMA + '&t=' + Date.now(), { headers: cab(), cache: 'no-store' })
         .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
         .then(function (j) {
@@ -75,7 +93,7 @@
     addEventListener('online', function () { sube(); });
     document.addEventListener('visibilitychange', function () { if (!document.hidden) carga().then(function () { sube(); }); });
     return {
-      estado: estado, op: op, carga: carga, sube: sube, resumen: resumen, tok: tok, quien: quien, st: function () { return st; },
+      estado: estado, op: op, carga: carga, sube: sube, resumen: resumen, tok: tok, viaje: viaje, cf: cf, conectado: conectado, quien: quien, st: function () { return st; },
       on: function (f) { oyentes.push(f); },
       guardaClave: function (t, q) { try { if (t) localStorage.setItem(LS.tok, t); if (q != null) localStorage.setItem(LS.quien, q); } catch (e) {} return carga().then(function () { sube(); }); },
       olvida: function () { try { localStorage.removeItem(LS.tok); } catch (e) {} resumen(); }
@@ -322,7 +340,7 @@
     Object.keys(grupos).forEach(function (g) {
       h += '<div class="groupt">' + g + '</div><div class="card"><ul class="tasks">' + grupos[g].map(function (x) {
         var y = res(x.id), e = aEuros(y);
-        return '<li class="task rrow" data-res="' + x.id + '"><span class="rico ' + (ESTADOS[y.estado || 'pendiente'][1] ? 'on' : '') + '">' + (y.estado === 'no' ? '×' : ESTADOS[y.estado || 'pendiente'][1] ? '✓' : '') + '</span><div class="task-b"><strong>' + esc(x.t) + '</strong><span class="who">' + esc(x.d) + '</span><div class="chips" style="margin-top:5px">' + chipRes(x.id) + (e ? '<span class="chip">' + eur(e) + '</span>' : '') + '</div></div><span class="gar">›</span></li>';
+        return '<li class="task rrow' + (ESTADOS[y.estado || 'pendiente'][1] || y.estado === 'no' ? ' done' : '') + '" data-res="' + x.id + '"><span class="rico ' + (ESTADOS[y.estado || 'pendiente'][1] ? 'on' : '') + '" role="button" tabindex="0" data-rq="' + x.id + '" aria-label="Marcar como hecho: ' + esc(x.t) + '">' + (y.estado === 'no' ? '×' : ESTADOS[y.estado || 'pendiente'][1] ? '✓' : '') + '</span><div class="task-b"><strong>' + esc(x.t) + '</strong><span class="who">' + esc(x.d) + '</span><div class="chips" style="margin-top:5px">' + chipRes(x.id) + (e ? '<span class="chip">' + eur(e) + '</span>' : '') + '</div></div><span class="gar">›</span></li>';
       }).join('') + '</ul></div>';
     });
     return h + '<p class="sm mute" style="margin:8px 2px 0">Tocad cada línea para apuntar el localizador y lo pagado. Las rupias se pasan a euros a 20.500 por euro.</p>';
@@ -371,13 +389,13 @@
   }
 
   /* ---------- hoja de ajustes ---------- */
-  function enlaceInv() { return location.origin + location.pathname + '?k=' + encodeURIComponent(DB.tok()); }
+  function enlaceInv() { return location.origin + location.pathname + (DB.cf() ? '?v=' + encodeURIComponent(DB.viaje()) : '?k=' + encodeURIComponent(DB.tok())); }
   function abreSync() {
-    var t = DB.tok();
+    var t = DB.conectado();
     var h = '<h2 id="sheetTitle">Guardar para los dos</h2><div class="status"><i class="dot"></i><span class="synctxt">' + esc(DB.st().t) + '</span></div>';
     if (t) {
       h += '<p class="sm">Este dispositivo está conectado: lo que marquéis o añadáis se guarda en la base de datos y el otro lo ve al abrir la app.</p>' +
-        '<div class="card pad" style="background:var(--tealbg);border-color:#b7e4dc;margin:12px 0"><b>Invitar a quien viaja contigo</b><p class="sm" style="margin:4px 0 10px">Mándale este enlace. Al abrirlo queda conectado, sin cuenta ni contraseña. Quien lo tenga puede escribir en la base de datos del viaje, así que compártelo solo con quien quieras.</p>' +
+        '<div class="card pad" style="background:var(--tealbg);border-color:#b7e4dc;margin:12px 0"><b>Invitar a quien viaja contigo</b><p class="sm" style="margin:4px 0 10px">Mándale este enlace. Al abrirlo queda conectado, sin cuenta ni contraseña. Podéis pasarlo a quien queráis: solo sirve para marcar y apuntar cosas del viaje, no puede tocar la app y cada cambio queda guardado.</p>' +
         '<div class="row"><button type="button" class="btn" id="invShare">Compartir enlace</button><button type="button" class="btn ghost" id="invCopy">Copiar</button></div></div>';
     } else {
       h += '<p class="sm">Para guardar juntos, abrid el <b>enlace de invitación</b> que os haya mandado quien organiza el viaje. Mientras tanto, todo funciona y los cambios se quedan en este dispositivo.</p>' +
@@ -424,6 +442,7 @@
   document.addEventListener('click', function (ev) {
     var t = ev.target;
     var go = t.closest('[data-go]'); if (go) { location.hash = go.getAttribute('data-go'); return; }
+    var rq = t.closest('[data-rq]'); if (rq) { var id = rq.getAttribute('data-rq'), y = Object.assign({}, res(id)), hecho = ESTADOS[y.estado || 'pendiente'][1]; y.estado = hecho ? 'pendiente' : 'reservado'; y.t = Date.now(); y.quien = DB.quien(); if (navigator.vibrate) navigator.vibrate(8); DB.op({ t: 'res', id: id, v: y }); return; }
     var ck = t.closest('.ck[data-k]'); if (ck) { var k = ck.getAttribute('data-k'), on = !DB.estado().checks[k]; if (navigator.vibrate) navigator.vibrate(8); DB.op({ t: 'check', k: k, v: on, quando: new Date().toISOString().slice(0, 10) }); return; }
     var dl = t.closest('[data-del]'); if (dl) { DB.op({ t: 'p-', id: dl.getAttribute('data-del') }); toast('Quitado de la lista'); return; }
     var op = t.closest('[data-opcion]'); if (op) { DB.op({ t: 'set', k: 'opcion', v: op.getAttribute('data-opcion') }); return; }
@@ -462,18 +481,19 @@
     // Enlace único: #invita=CLAVE (o ?k=CLAVE). Se guarda la clave y, en iPhone, se deja en la
     // dirección para que "Añadir a pantalla de inicio" la conserve (allí la app instalada no
     // comparte memoria con Safari). En Android y ordenador la memoria es compartida.
+    var mv = location.search.match(/[?&]v=([\w-]{24,})/) || location.hash.match(/viaje=([\w-]{24,})/);
     var m = location.hash.match(/invita=([^&]+)/) || location.search.match(/[?&]k=([^&]+)/);
     var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     var instalada = window.navigator.standalone || matchMedia('(display-mode: standalone)').matches;
-    if (m) {
-      var nueva = decodeURIComponent(m[1]), antes = null;
-      try { antes = localStorage.getItem('indo27-token'); localStorage.setItem('indo27-token', nueva); } catch (e) {}
-      var dest = location.pathname + (ios && !instalada ? '?k=' + encodeURIComponent(nueva) : '') + (/invita=/.test(location.hash) ? '#hoy' : (location.hash || '#hoy'));
+    if (mv || m) {
+      var lsk = mv ? 'indo27-viaje' : 'indo27-token', nueva = decodeURIComponent((mv || m)[1]), antes = null;
+      try { antes = localStorage.getItem(lsk); localStorage.setItem(lsk, nueva); } catch (e) {}
+      var dest = location.pathname + (ios && !instalada ? (mv ? '?v=' : '?k=') + encodeURIComponent(nueva) : '') + (/invita=|viaje=/.test(location.hash) ? '#hoy' : (location.hash || '#hoy'));
       history.replaceState(null, '', dest);
       if (antes !== nueva) setTimeout(function () { toast(ios && !instalada ? 'Conectado. Para tenerla como app: Compartir y "Añadir a pantalla de inicio"' : 'Conectado: ya guardáis juntos'); }, 600);
     }
     // En iPhone, sin el manifiesto la app instalada abre la dirección actual, con la clave dentro.
-    if (ios && !instalada && /[?&]k=/.test(location.search)) { var mf = document.querySelector('link[rel="manifest"]'); if (mf) mf.remove(); }
+    if (ios && !instalada && /[?&][kv]=/.test(location.search)) { var mf = document.querySelector('link[rel="manifest"]'); if (mf) mf.remove(); }
   })();
   fetch('viaje.json').then(function (r) { return r.json(); }).then(function (j) {
     V = j; try { ruta(); } catch (e) { console.error(e); }
