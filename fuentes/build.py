@@ -4689,13 +4689,15 @@ footer.clean-footer {{
         <p>Billete multidestino en Trip.com para 2 adultos: <strong>1.744 euros en total</strong> (872 por persona), con equipaje de mano y maleta facturada incluidos. Es el precio de cuando se miró, el 13 de diciembre de 2026: Trip.com no deja abrir esta búsqueda desde un enlace, así que hay que confirmarlo en su web.</p>
       </div>
       <div class="clean-panel" style="margin-bottom:24px;">
-        <h3 class="panel-header-title">Dos alternativas más baratas (Kayak, 19 de diciembre de 2026)</h3>
-        <p>Mismas fechas y mismos aeropuertos: Madrid a Yakarta el 26 de abril y Bali a Madrid el 10 de mayo, para 2 adultos. No hay vuelos directos de España a Indonesia: lo mínimo es una escala.</p>
+        <h3 class="panel-header-title">Vuelos con una escala: Turkish y alternativas (Kayak, 20 de diciembre de 2026)</h3>
+        <p>Entrada por Yakarta el 27 de abril y salida desde Bali la noche del 9 de mayo, para 2 adultos. No hay vuelos directos de España a Indonesia: todos llevan una escala. Precios totales para los dos, en un solo billete.</p>
         <ul>
-          <li><strong>Etihad, 1.561 euros los dos (781 por persona), unos 180 menos.</strong> Ida: Madrid 21:50, escala de 2 h 10 min en Abu Dabi, Yakarta 20:35 del día 27. Vuelta: Bali 1:30 del 10 de mayo, escala de 7 h 40 min, Madrid 19:40. Un solo billete, sin recoger maletas en la escala. Pega: se llega a Yakarta de noche y habría que dormir allí y volar a Yogyakarta el 28 por la mañana, perdiendo media jornada en Java. Tarifa básica: comprobar si incluye maleta facturada.</li>
-          <li><strong>China Eastern, 1.354 euros los dos (677 por persona), unos 390 menos.</strong> Escala en Shanghái de 11 h a la ida y casi 17 h a la vuelta: 30 y 38 horas de viaje. Ida Madrid 11:05, Yakarta 22:30 del 27. Vuelta Bali 0:55, Madrid 8:40 del 11 de mayo, un día más tarde.</li>
+          <li><strong>Turkish, por Estambul: 1.914 euros (957 por persona).</strong> Ida: Madrid 18:20 del 26, escala de 2 h 10 min en Estambul, Yakarta 17:30 del 27. Vuelta: Bali 20:35 del 9 de mayo, escala de 10 h 50 min en Estambul (da para salir a ver la ciudad), Madrid 18:55 del 10. Es la preferida y encaja con el plan, pero es la más cara. Si se vuelve un día después (Bali 21:20 del 10 de mayo), baja a 1.704 euros, a cambio de una noche más en Bali y llegar a Madrid el 11.</li>
+          <li><strong>Qatar, por Doha: 1.690 euros (845 por persona), la mejor relación precio y horario.</strong> Ida: Madrid 9:05, escala de 2 h 5 min, Yakarta 7:30 del 27: se gana casi un día entero en Java. Vuelta: Bali 19:20 del 9, escala de 8 h 35 min, Madrid 14:15 del 10.</li>
+          <li><strong>Iberia y Qatar, el mismo horario del billete elegido, ahora en un solo billete: 1.694 euros.</strong> Ida 15:55 por Doha y Yakarta 15:35, sin tener que recoger ni volver a facturar la maleta en Doha.</li>
+          <li><strong>Etihad, por Abu Dabi: 1.561 euros, la más barata con buen horario.</strong> Madrid 21:50, Yakarta 20:35 del 27 (se llega de noche); vuelta Bali 1:30 del 10 de mayo, Madrid 19:40. Tarifa básica: comprobar la maleta facturada.</li>
         </ul>
-        <p>Por horarios, el billete elegido sigue siendo el mejor: llega a Yakarta a media tarde y la vuelta tiene la escala más corta (3 h 20 min). Qatar en un solo billete sale por 802 euros por persona, pero con 16 horas de escala a la ida.</p>
+        <p>Los precios cambian a diario: confirmadlos antes de comprar.</p>
       </div>
       <div class="guide-grid">
         <div class="clean-panel guide-card">
