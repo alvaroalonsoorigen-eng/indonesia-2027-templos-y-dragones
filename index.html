@@ -1801,6 +1801,38 @@ a.day-chip:hover::after, a.day-chip:focus-visible::after { opacity: 1; }
 .fx-note { font-size: .78rem; color: var(--text-muted); margin: 0; }
 @media (max-width: 600px) { .fx-grid { grid-template-columns: 1fr; } .fx-leg { grid-template-columns: 1fr auto 1fr; } .fx-lbl { grid-column: 1 / -1; } .fx-esc span { max-width: 96px; } }
 
+.pl-sync { display:flex; align-items:center; gap:8px; font-size:.82rem; color:var(--text-muted); margin:-6px 0 16px; }
+.pl-sync i { width:9px; height:9px; border-radius:50%; background:#cbd5e1; display:inline-block; }
+.pl-sync i.ok { background:#10b981; } .pl-sync i.err { background:#ef4444; }
+.pl-prox { background:#f0fdfa; border:1px solid #ccfbf1; border-radius:14px; padding:14px 16px; margin-bottom:26px; }
+.pl-prox h4 { margin:0 0 8px; font-size:.95rem; color:var(--c-teal); }
+.pl-prox ul { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+.pl-prox li { display:flex; gap:12px; align-items:center; }
+.pl-prox .cd { min-width:58px; text-align:center; font-weight:800; font-size:1rem; color:var(--text-title); background:#fff; border-radius:10px; padding:5px 4px; line-height:1.1; }
+.pl-prox .cd small { display:block; font-size:.62rem; font-weight:600; color:var(--text-muted); }
+.pl-prox .cd.ya { color:#b91c1c; }
+.pl-prox b { display:block; font-size:.9rem; } .pl-prox span { font-size:.78rem; color:var(--text-muted); }
+.pl-h { font-size:1.3rem; color:var(--text-title); margin:30px 0 10px; }
+.pl-lede { font-size:.86rem; color:var(--text-muted); margin:0 0 10px; }
+.pl-check { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+.pl-check li { display:grid; grid-template-columns:34px 108px 1fr auto; gap:12px; align-items:start; background:#fff; border:1px solid var(--border-light); border-radius:12px; padding:12px 14px; }
+.pl-static li { grid-template-columns:108px 1fr; }
+.pl-check strong { font-size:.95rem; color:var(--text-title); }
+.pl-check p { margin:3px 0 0; font-size:.84rem; color:var(--text-body); line-height:1.45; }
+.pl-check .when { font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--c-coral-dark,#c2410c); padding-top:3px; }
+.pl-check .ck { width:30px; height:30px; border-radius:50%; border:2px solid #cbd5e1; background:#fff; color:transparent; font-weight:900; cursor:pointer; }
+.pl-check .ck.on { background:var(--c-teal); border-color:var(--c-teal); color:#fff; }
+.pl-check li.hecho { opacity:.55; } .pl-check li.hecho strong { text-decoration:line-through; }
+.pl-check .del { background:none; border:none; color:var(--text-muted); font-size:.75rem; cursor:pointer; text-decoration:underline; }
+#plist li { grid-template-columns:34px 1fr auto; }
+.pl-form, .pl-row { display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
+.pl-form input, .pl-row input { flex:1; min-width:180px; padding:10px 12px; border:1px solid var(--border-light); border-radius:10px; font:inherit; }
+.pl-form button, .pl-row button { background:var(--c-teal); color:#fff; border:none; border-radius:10px; padding:10px 16px; font:inherit; font-weight:700; cursor:pointer; }
+.pl-row button.ghost { background:#fff; color:var(--c-teal); border:1px solid var(--c-teal); }
+.pl-cfg { margin-top:30px; background:var(--c-sand); border-radius:12px; padding:12px 16px; font-size:.86rem; }
+.pl-cfg summary { cursor:pointer; font-weight:700; }
+@media (max-width:600px) { .pl-check li { grid-template-columns:34px 1fr auto; } .pl-check .when { grid-column:2; grid-row:1; } .pl-check li > div { grid-column:2; } .pl-static li { grid-template-columns:1fr; } .pl-static li > div { grid-column:1; } .pl-static .when { grid-column:1; } }
+
 .hotel-grid-cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
@@ -2453,6 +2485,7 @@ html, body { overflow-x: clip; }
       
       <button class="nav-pill-link" onclick="showAppScreen('app-view-historia')">Historia</button>
       <button class="nav-pill-link" onclick="showAppScreen('app-view-guia')">Antes de viajar</button>
+      <button class="nav-pill-link" onclick="showAppScreen('app-view-plan')">Plan</button>
     </nav>
     
   <div class="hero-meta-badge badge-coral">15 días · 12 noches</div>
@@ -4821,6 +4854,40 @@ html, body { overflow-x: clip; }
     </section>
   </div>
 
+  <div class="app-screen-view" id="app-view-plan">
+    <section class="section" id="plan">
+      <div class="section-head">
+        <span class="section-tag">Que no se nos olvide nada</span>
+        <h2>Plan: lo que hay que hacer y cuándo</h2>
+        <p>Marcad lo que vayáis haciendo. Los checks y vuestra lista se guardan en GitHub y los veis los dos, en el móvil y en el ordenador.</p>
+      </div>
+      <div class="pl-sync" id="sync"><i id="syncDot"></i><span id="syncTxt">Comprobando…</span></div>
+      <div class="pl-prox" id="prox"></div>
+      <h3 class="pl-h">Calendario de compra y trámites</h3>
+      <ul class="pl-check" id="checklist"><li><button type="button" class="ck" data-k="c:pasaporte-en-regla" aria-label="Marcar como hecho">✓</button><span class="when">Ya</span><div><strong>Pasaporte en regla</strong><p>Válido al menos 6 meses desde la llegada (hasta finales de octubre de 2027) y con dos páginas libres. Si alguno caduca antes, renovarlo ya.</p></div></li><li><button type="button" class="ck" data-k="c:comprar-el-vuelo-largo" aria-label="Marcar como hecho">✓</button><span class="when">Ya</span><div><strong>Comprar el vuelo largo</strong><p>Madrid a Yakarta y Bali a Madrid. Turkish, Qatar o Etihad: ver la sección de vuelos. Cuanto antes, más barato.</p></div></li><li><button type="button" class="ck" data-k="c:reservar-hoteles-con-cancelacion-gratuit" aria-label="Marcar como hecho">✓</button><span class="when">Ya</span><div><strong>Reservar hoteles con cancelación gratuita</strong><p>Los ocho de la opción elegida, con cancelación gratis, para bloquear precio. El puente del 1 de mayo llena el Bromo.</p></div></li><li><button type="button" class="ck" data-k="c:seguro-de-viaje" aria-label="Marcar como hecho">✓</button><span class="when">Ya</span><div><strong>Seguro de viaje</strong><p>Con asistencia médica y evacuación, y que cubra snorkel y senderismo en volcanes. Guardar el teléfono de asistencia en los dos móviles.</p></div></li><li><button type="button" class="ck" data-k="c:cita-en-vacunacion-internacional" aria-label="Marcar como hecho">✓</button><span class="when">15 de enero</span><div><strong>Cita en vacunación internacional</strong><p>En Sanidad Exterior de Zaragoza, de 4 a 8 semanas antes. Hepatitis A, tétanos y fiebre tifoidea; preguntar por la rabia por los monos de templos y bosques.</p></div></li><li><button type="button" class="ck" data-k="c:operador-para-bromo-y-cruce-a-bali" aria-label="Marcar como hecho">✓</button><span class="when">1 de febrero</span><div><strong>Operador para Bromo y cruce a Bali</strong><p>Un solo operador para el coche desde Surabaya, el jeep del amanecer y el traslado al ferry (y el Ijen en la opción 2). Reservar pronto por el festivo del 1 de mayo.</p></div></li><li><button type="button" class="ck" data-k="c:vuelo-interno-yakarta-a-yogyakarta" aria-label="Marcar como hecho">✓</button><span class="when">1 de febrero</span><div><strong>Vuelo interno Yakarta a Yogyakarta</strong><p>27 de abril, a partir de 2 horas después de la llegada del vuelo largo. Garuda, Batik o Citilink.</p></div></li><li><button type="button" class="ck" data-k="c:entradas-de-borobudur-con-subida-al-temp" aria-label="Marcar como hecho">✓</button><span class="when">1 de marzo</span><div><strong>Entradas de Borobudur con subida al templo</strong><p>La subida tiene cupo diario y se reserva en la web oficial de Borobudur. Incluye guía y sandalias upanat.</p></div></li><li><button type="button" class="ck" data-k="c:billetes-de-ave-zaragoza-a-madrid" aria-label="Marcar como hecho">✓</button><span class="when">1 de marzo</span><div><strong>Billetes de AVE Zaragoza a Madrid</strong><p>Ida el 26 de abril con margen de 3 horas sobre el vuelo y vuelta el 10 de mayo. Comprobar en Renfe cuándo abre la venta.</p></div></li><li><button type="button" class="ck" data-k="c:tren-sancaka-yogyakarta-a-surabaya" aria-label="Marcar como hecho">✓</button><span class="when">16 de marzo</span><div><strong>Tren Sancaka Yogyakarta a Surabaya</strong><p>30 de abril por la mañana. KAI abre la venta 45 días antes: el 16 de marzo, por la app KAI Access.</p></div></li><li><button type="button" class="ck" data-k="c:ballet-ramayana-del-28-de-abril" aria-label="Marcar como hecho">✓</button><span class="when">1 de abril</span><div><strong>Ballet Ramayana del 28 de abril</strong><p>En Purawisata (todas las noches a las 20:00). Reservar online.</p></div></li><li><button type="button" class="ck" data-k="c:barcos-rapidos-de-nusa-penida-y-lembonga" aria-label="Marcar como hecho">✓</button><span class="when">1 de abril</span><div><strong>Barcos rápidos de Nusa Penida y Lembongan</strong><p>Sanur a Penida, Penida a Lembongan y Lembongan a Sanur (opción 1). Con recogida en hotel si se puede.</p></div></li><li><button type="button" class="ck" data-k="c:habitacion-de-dia-del-9-de-mayo" aria-label="Marcar como hecho">✓</button><span class="when">1 de abril</span><div><strong>Habitación de día del 9 de mayo</strong><p>En Sanur o junto al aeropuerto, para ducharse antes del vuelo de la noche.</p></div></li><li><button type="button" class="ck" data-k="c:visado-a-la-llegada-electronico-e-voa" aria-label="Marcar como hecho">✓</button><span class="when">10 de abril</span><div><strong>Visado a la llegada electrónico (e-VOA)</strong><p>En la web oficial de inmigración de Indonesia (evisa.imigrasi.go.id), unos 500.000 rupias por persona, válido 30 días. Imprimirlo.</p></div></li><li><button type="button" class="ck" data-k="c:tasa-turistica-de-bali" aria-label="Marcar como hecho">✓</button><span class="when">10 de abril</span><div><strong>Tasa turística de Bali</strong><p>150.000 rupias por persona en la web oficial Love Bali. Se enseña el QR al llegar a Bali.</p></div></li><li><button type="button" class="ck" data-k="c:esim-y-apps" aria-label="Marcar como hecho">✓</button><span class="when">15 de abril</span><div><strong>eSIM y apps</strong><p>eSIM de Telkomsel (la de mejor cobertura en Java y las islas), Grab y Gojek para coches, mapas sin conexión de Java y Bali, y KAI Access.</p></div></li><li><button type="button" class="ck" data-k="c:dinero" aria-label="Marcar como hecho">✓</button><span class="when">15 de abril</span><div><strong>Dinero</strong><p>Tarjeta sin comisión de cambio para cada uno y otra de reserva. Avisar al banco de fechas y destino. Algo de efectivo en rupias para las islas.</p></div></li><li><button type="button" class="ck" data-k="c:declaracion-de-llegada-all-indonesia" aria-label="Marcar como hecho">✓</button><span class="when">24 de abril</span><div><strong>Declaración de llegada (All Indonesia)</strong><p>Formulario de aduanas y salud en la web o app oficial All Indonesia, en los 3 días antes de llegar. Guardar el QR.</p></div></li><li><button type="button" class="ck" data-k="c:papeles-en-el-movil-y-en-papel" aria-label="Marcar como hecho">✓</button><span class="when">Antes de salir</span><div><strong>Papeles en el móvil y en papel</strong><p>Pasaportes, e-VOA, seguro, vuelos, hoteles y tren. Copia en la nube y una impresa.</p></div></li><li><button type="button" class="ck" data-k="c:botiquin-y-equipo" aria-label="Marcar como hecho">✓</button><span class="when">Antes de salir</span><div><strong>Botiquín y equipo</strong><p>Repelente con DEET, crema solar respetuosa con el coral, antidiarreico, sales, frontal para el Bromo, chaqueta para los 2.000 metros y escarpines.</p></div></li></ul>
+      <h3 class="pl-h">Vuestra lista</h3>
+      <p class="pl-lede">Lo que se os ocurra y no esté arriba.</p>
+      <form class="pl-form" id="pform"><input id="ptexto" placeholder="Añadir algo por hacer" required><button type="submit">Añadir</button></form>
+      <ul class="pl-check" id="plist"></ul>
+      <h3 class="pl-h">Plan antijetlag</h3>
+      <ul class="pl-check pl-static">
+        <li><span class="when">Días antes</span><div><strong>Adelantar el reloj</strong><p>Java va 5 horas por delante de España en abril y Bali, 6. Acostarse y levantarse una hora antes cada día la última semana.</p></div></li>
+        <li><span class="when">Al embarcar</span><div><strong>Reloj y móvil en hora de Yakarta</strong><p>Dormir en el tramo largo que coincide con la noche de Indonesia y aguantar despiertos el resto.</p></div></li>
+        <li><span class="when">27 de abril</span><div><strong>Nada de siesta al llegar</strong><p>Luz de tarde en Yogyakarta y a la cama a una hora normal: el 28 toca madrugar para Borobudur.</p></div></li>
+        <li><span class="when">La vuelta</span><div><strong>Luz de tarde en Madrid</strong><p>Llegada el 10 de mayo por la tarde: aguantar hasta las 23:00 y despertador normal al día siguiente.</p></div></li>
+      </ul>
+      <details class="pl-cfg"><summary>Guardar para los dos (configurar una vez en cada móvil u ordenador)</summary>
+        <ol>
+          <li>En GitHub: Settings, Developer settings, Personal access tokens, Fine-grained tokens, Generate new token.</li>
+          <li>Repository access: Only select repositories, y elegid <b>indonesia-2027-templos-y-dragones</b>. Permissions: Contents, <b>Read and write</b>. Caducidad: hasta después del viaje.</li>
+          <li>Copiad la clave y pegadla aquí. Se queda solo en este dispositivo: no se publica ni se manda a nadie más que a GitHub.</li>
+        </ol>
+        <div class="pl-row"><input id="tokIn" type="password" placeholder="Clave de GitHub (github_pat_…)" autocomplete="off"><input id="quienIn" placeholder="Vuestro nombre (opcional)"></div>
+        <div class="pl-row"><button type="button" id="tokSave">Guardar clave</button><button type="button" class="ghost" id="tokDel">Olvidar clave</button></div>
+        <p class="pl-lede">Sin clave, todo funciona igual y los cambios se guardan solo en este dispositivo hasta que la pongáis.</p>
+      </details>
+    </section>
+  </div>
 </main>
 
 <!-- =======================================================
@@ -4860,6 +4927,11 @@ html, body { overflow-x: clip; }
   <button class="bn-item" id="bn-guia" onclick="switchMobileTab('app-view-guia', this)">
     <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
     <span>Guía</span>
+  </button>
+
+  <button class="bn-item" id="bn-plan" onclick="switchMobileTab('app-view-plan', this)">
+    <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+    <span>Plan</span>
   </button>
 </nav>
 
@@ -5329,7 +5401,8 @@ function showAppScreen(viewId) {
     'app-view-vuelos': 'bn-vuelos',
     'app-view-criterio': 'bn-criterio',
     'app-view-historia': 'bn-historia',
-    'app-view-guia': 'bn-guia'
+    'app-view-guia': 'bn-guia',
+    'app-view-plan': 'bn-plan'
   };
   const btn = document.getElementById(mapping[viewId]);
   switchMobileTab(viewId, btn);
@@ -5617,5 +5690,93 @@ window.addEventListener('DOMContentLoaded', () => {
 </script>
 
 <div id="visorFoto" onclick="this.classList.remove('abierto')"><img alt=""><p></p></div>
+<script>
+/* Base de datos del plan: estado.json en la rama "datos" del repositorio de GitHub.
+   Leer no necesita clave; escribir usa una clave fine-grained que cada uno guarda en su dispositivo.
+   Sin clave o sin conexión, los cambios esperan en una cola local. */
+(function(){
+  var REPO='alvaroalonsoorigen-eng/indonesia-2027-templos-y-dragones', RAMA='datos', API='https://api.github.com/repos/'+REPO+'/contents/estado.json';
+  var LS={est:'indo27-estado',cola:'indo27-cola',tok:'indo27-token',quien:'indo27-quien'};
+  function lee(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+  function pon(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function tok(){try{return localStorage.getItem(LS.tok)||''}catch(e){return ''}}
+  function dec(b){return decodeURIComponent(escape(atob(b.replace(/\n/g,''))))}
+  function enc(t){return btoa(unescape(encodeURIComponent(t)))}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var vacio={version:1,checks:{},pendientes:[]};
+  var base=lee(LS.est,vacio), cola=lee(LS.cola,[]), ocupado=false, ultimo=null;
+  function aplica(e,op){
+    e=JSON.parse(JSON.stringify(e||vacio)); e.checks=e.checks||{}; e.pendientes=e.pendientes||[];
+    if(op.t==='check'){if(op.v)e.checks[op.k]=op.quando||1;else delete e.checks[op.k]}
+    else if(op.t==='p+'){if(!e.pendientes.some(function(x){return x.id===op.x.id}))e.pendientes.push(op.x)}
+    else if(op.t==='p-'){e.pendientes=e.pendientes.filter(function(x){return x.id!==op.id})}
+    return e;
+  }
+  function estado(){return cola.reduce(aplica,base)}
+  function txt(t,cl){var d=document.getElementById('syncDot'),x=document.getElementById('syncTxt');if(d)d.className=cl||'';if(x)x.textContent=t}
+  function resumen(){
+    if(!tok()){txt(cola.length?'Sin clave: '+cola.length+' cambios guardados solo en este dispositivo':'Sin clave: se ve lo guardado en GitHub, pero los cambios se quedan en este dispositivo','');return}
+    if(cola.length){txt('Pendiente de subir: '+cola.length+' cambios','');return}
+    txt('Sincronizado con GitHub'+(ultimo?' a las '+ultimo:''),'ok');
+  }
+  function hora(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+  function cab(){var h={'Accept':'application/vnd.github+json'};if(tok())h.Authorization='Bearer '+tok();return h}
+  function carga(){
+    return fetch(API+'?ref='+RAMA+'&t='+Date.now(),{headers:cab(),cache:'no-store'})
+      .then(function(r){if(!r.ok)throw r.status;return r.json()})
+      .then(function(j){base=JSON.parse(dec(j.content));pon(LS.est,base);ultimo=hora();pinta();resumen()})
+      .catch(function(){resumen()});
+  }
+  function sube(re){
+    if(ocupado||!cola.length||!tok())return resumen();
+    ocupado=true; txt('Guardando…','');
+    var env=cola.slice();
+    fetch(API+'?ref='+RAMA+'&t='+Date.now(),{headers:cab(),cache:'no-store'})
+      .then(function(r){if(!r.ok)throw r.status;return r.json()})
+      .then(function(j){
+        var nuevo=env.reduce(aplica,JSON.parse(dec(j.content))), q=''; try{q=localStorage.getItem(LS.quien)||''}catch(e){}
+        return fetch(API,{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},cab()),
+          body:JSON.stringify({message:'Plan: '+env.length+' cambios'+(q?' de '+q:''),content:enc(JSON.stringify(nuevo,null,1)),sha:j.sha,branch:RAMA})})
+          .then(function(r){if(!r.ok)throw r.status;base=nuevo;cola=cola.slice(env.length);pon(LS.est,base);pon(LS.cola,cola);ultimo=hora()});
+      })
+      .then(function(){ocupado=false;pinta();resumen();if(cola.length)setTimeout(sube,800)})
+      .catch(function(e){ocupado=false;
+        if((e===409||e===422)&&!re){setTimeout(function(){sube(true)},700);return}
+        txt(e===401||e===403?'La clave no vale o no tiene permiso de escritura':'Sin conexión con GitHub: se subirá luego','err');
+        setTimeout(sube,30000)});
+  }
+  function op(o){cola.push(o);pon(LS.cola,cola);pinta();sube()}
+  var MES={enero:0,febrero:1,marzo:2,abril:3,mayo:4};
+  function fecha(w){w=w.toLowerCase(); if(w==='ya')return new Date(2000,0,1); if(/antes de salir/.test(w))return new Date(2027,3,25);
+    var m=w.match(/(\d+) de (enero|febrero|marzo|abril|mayo)/); return m?new Date(2027,MES[m[2]],+m[1]):null}
+  function pinta(){
+    var e=estado();
+    document.querySelectorAll('#plan .ck[data-k]').forEach(function(b){var on=!!e.checks[b.getAttribute('data-k')];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);var li=b.closest('li');if(li)li.classList.toggle('hecho',on)});
+    var ul=document.getElementById('plist');
+    if(ul){ul.innerHTML=(e.pendientes||[]).map(function(x){var k='p:'+x.id,on=!!e.checks[k];
+      return '<li class="'+(on?'hecho':'')+'"><button type="button" class="ck'+(on?' on':'')+'" data-k="'+k+'" aria-label="Marcar como hecho">✓</button><div><strong>'+esc(x.txt)+'</strong>'+(x.quien?'<p>Añadido por '+esc(x.quien)+'</p>':'')+'</div><button type="button" class="del" data-p="'+x.id+'">Quitar</button></li>'}).join('')||'<li><div><p>Aún no hay nada en vuestra lista.</p></div></li>'}
+    var caja=document.getElementById('prox'); if(!caja)return;
+    var hoy=new Date(); hoy.setHours(0,0,0,0);
+    var it=[].slice.call(document.querySelectorAll('#checklist li')).map(function(li){var b=li.querySelector('.ck');return {k:b.getAttribute('data-k'),f:fecha(li.querySelector('.when').textContent),t:li.querySelector('strong').textContent,w:li.querySelector('.when').textContent}})
+      .filter(function(x){return x.f&&!e.checks[x.k]}).sort(function(a,b){return a.f-b.f});
+    var hechos=document.querySelectorAll('#checklist .ck.on').length, total=document.querySelectorAll('#checklist .ck').length;
+    var h='<h4>Lo siguiente que toca · '+hechos+' de '+total+' hechos</h4>';
+    h+=it.length?'<ul>'+it.slice(0,3).map(function(x){var d=Math.round((x.f-hoy)/864e5),et,cl='cd';
+      if(x.f.getFullYear()<2001){et='Ya';cl+=' ya'}else if(d<0){et='Tarde';cl+=' ya'}else if(d===0){et='Hoy'}else{et=d+'<small>'+(d===1?'día':'días')+'</small>'}
+      return '<li><div class="'+cl+'">'+et+'</div><div><b>'+esc(x.t)+'</b><span>'+esc(x.w)+'</span></div></li>'}).join('')+'</ul>':'<p>No queda nada pendiente con fecha.</p>';
+    caja.innerHTML=h;
+  }
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest('#plan .ck[data-k]'); if(b){ev.preventDefault();var k=b.getAttribute('data-k');op({t:'check',k:k,v:!estado().checks[k],quando:new Date().toISOString().slice(0,10)});return}
+    var p=ev.target.closest('#plan [data-p]'); if(p){op({t:'p-',id:p.getAttribute('data-p')})}
+  });
+  var pf=document.getElementById('pform'); if(pf)pf.addEventListener('submit',function(ev){ev.preventDefault();var i=document.getElementById('ptexto');if(!i.value.trim())return;var q='';try{q=localStorage.getItem(LS.quien)||''}catch(e){}op({t:'p+',x:{id:Date.now().toString(36),txt:i.value.trim(),quien:q}});i.value=''});
+  var ts=document.getElementById('tokSave'); if(ts)ts.onclick=function(){var v=document.getElementById('tokIn').value.trim(),q=document.getElementById('quienIn').value.trim();try{if(v)localStorage.setItem(LS.tok,v);if(q)localStorage.setItem(LS.quien,q)}catch(e){}document.getElementById('tokIn').value='';carga().then(sube)};
+  var td=document.getElementById('tokDel'); if(td)td.onclick=function(){try{localStorage.removeItem(LS.tok)}catch(e){}resumen()};
+  addEventListener('online',function(){sube()});
+  pinta(); resumen(); carga().then(function(){sube()});
+})();
+</script>
+
 </body>
 </html>
