@@ -1,0 +1,378 @@
+/* Indonesia 2027 · app del viaje.
+   Datos fijos en viaje.json (se generan desde la web). Lo que se edita (checks, lista propia
+   y opción elegida) vive en estado.json del repositorio privado indonesia-2027-datos, el mismo
+   que usa el apartado Plan de la web. La clave llega dentro del enlace de invitación (#invita=...),
+   que nunca viaja al servidor porque va detrás de la almohadilla. */
+(function () {
+  'use strict';
+  var V = null;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function img(k) { return k ? 'img/' + k + '.webp' : ''; }
+  var CK = '<svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17 19 7"/></svg>';
+
+  /* ---------- base de datos en GitHub ---------- */
+  var DB = (function () {
+    var REPO = 'alvaroalonsoorigen-eng/indonesia-2027-datos', RAMA = 'main';
+    var API = 'https://api.github.com/repos/' + REPO + '/contents/estado.json';
+    var LS = { est: 'indo27-estado', cola: 'indo27-cola', tok: 'indo27-token', quien: 'indo27-quien' };
+    function lee(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+    function pon(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    function tok() { try { return localStorage.getItem(LS.tok) || ''; } catch (e) { return ''; } }
+    function quien() { try { return localStorage.getItem(LS.quien) || ''; } catch (e) { return ''; } }
+    function dec(b) { return decodeURIComponent(escape(atob(b.replace(/\n/g, '')))); }
+    function enc(t) { return btoa(unescape(encodeURIComponent(t))); }
+    var vacio = { version: 1, checks: {}, pendientes: [], prefs: {} };
+    var base = lee(LS.est, vacio), cola = lee(LS.cola, []), ocupado = false, ultimo = null, st = { t: 'Comprobando…', c: 'wait' };
+    var oyentes = [];
+    function aplica(e, op) {
+      e = JSON.parse(JSON.stringify(e || vacio)); e.checks = e.checks || {}; e.pendientes = e.pendientes || []; e.prefs = e.prefs || {};
+      if (op.t === 'check') { if (op.v) e.checks[op.k] = op.quando || 1; else delete e.checks[op.k]; }
+      else if (op.t === 'p+') { if (!e.pendientes.some(function (x) { return x.id === op.x.id; })) e.pendientes.push(op.x); }
+      else if (op.t === 'p-') { e.pendientes = e.pendientes.filter(function (x) { return x.id !== op.id; }); delete e.checks['p:' + op.id]; }
+      else if (op.t === 'set') { e.prefs[op.k] = op.v; }
+      return e;
+    }
+    function estado() { return cola.reduce(aplica, base); }
+    function hora() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+    function avisa() { oyentes.forEach(function (f) { f(); }); }
+    function marca(t, c) { st = { t: t, c: c }; $$('.synctxt').forEach(function (x) { x.textContent = t; }); $$('.dot').forEach(function (d) { d.className = 'dot ' + (c || ''); }); }
+    function resumen() {
+      if (!tok()) { marca(cola.length ? 'Sin conectar: ' + cola.length + ' cambios solo aquí' : 'Sin conectar: abrid el enlace de invitación', 'wait'); return; }
+      if (cola.length) { marca('Pendiente de subir: ' + cola.length, 'wait'); return; }
+      marca('Guardado para los dos' + (ultimo ? ' · ' + ultimo : ''), 'ok');
+    }
+    function cab() { var h = { 'Accept': 'application/vnd.github+json' }; if (tok()) h.Authorization = 'Bearer ' + tok(); return h; }
+    function carga() {
+      return fetch(API + '?ref=' + RAMA + '&t=' + Date.now(), { headers: cab(), cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+        .then(function (j) { base = JSON.parse(dec(j.content)); pon(LS.est, base); ultimo = hora(); resumen(); avisa(); })
+        .catch(function (e) { if (e === 401 || e === 403) marca('La clave no vale o ha caducado', 'err'); else resumen(); });
+    }
+    function sube(re) {
+      if (ocupado || !cola.length || !tok()) return resumen();
+      ocupado = true; marca('Guardando…', 'wait');
+      var env = cola.slice();
+      fetch(API + '?ref=' + RAMA + '&t=' + Date.now(), { headers: cab(), cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+        .then(function (j) {
+          var nuevo = env.reduce(aplica, JSON.parse(dec(j.content))), q = quien();
+          return fetch(API, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, cab()),
+            body: JSON.stringify({ message: 'App: ' + env.length + ' cambios' + (q ? ' de ' + q : ''), content: enc(JSON.stringify(nuevo, null, 1)), sha: j.sha, branch: RAMA }) })
+            .then(function (r) { if (!r.ok) throw r.status; base = nuevo; cola = cola.slice(env.length); pon(LS.est, base); pon(LS.cola, cola); ultimo = hora(); });
+        })
+        .then(function () { ocupado = false; resumen(); avisa(); if (cola.length) setTimeout(sube, 800); })
+        .catch(function (e) {
+          ocupado = false;
+          if ((e === 409 || e === 422) && !re) { setTimeout(function () { sube(true); }, 700); return; }
+          marca(e === 401 || e === 403 ? 'La clave no vale o no puede escribir' : 'Sin conexión: se subirá luego', 'err');
+          setTimeout(sube, 30000);
+        });
+    }
+    function op(o) { cola.push(o); pon(LS.cola, cola); avisa(); sube(); }
+    addEventListener('online', function () { sube(); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) carga().then(function () { sube(); }); });
+    return {
+      estado: estado, op: op, carga: carga, sube: sube, resumen: resumen, tok: tok, quien: quien, st: function () { return st; },
+      on: function (f) { oyentes.push(f); },
+      guardaClave: function (t, q) { try { if (t) localStorage.setItem(LS.tok, t); if (q != null) localStorage.setItem(LS.quien, q); } catch (e) {} return carga().then(function () { sube(); }); },
+      olvida: function () { try { localStorage.removeItem(LS.tok); } catch (e) {} resumen(); }
+    };
+  })();
+
+  /* ---------- utilidades de fechas ---------- */
+  var MES = { enero: 0, febrero: 1, marzo: 2, abril: 3, mayo: 4 };
+  var INI = new Date(2027, 3, 26), FIN = new Date(2027, 4, 10);
+  function hoy() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+  function fechaTarea(w) {
+    w = (w || '').toLowerCase();
+    if (w === 'ya') return new Date(2000, 0, 1);
+    if (/antes de salir/.test(w)) return new Date(2027, 3, 25);
+    var m = w.match(/(\d+) de (enero|febrero|marzo|abril|mayo)/); return m ? new Date(2027, MES[m[2]], +m[1]) : null;
+  }
+  function etiquetaPlazo(f) {
+    if (!f) return { t: '', c: '' };
+    if (f.getFullYear() < 2001) return { t: 'Ya', c: 'late' };
+    var d = Math.round((f - hoy()) / 864e5);
+    if (d < 0) return { t: 'Tarde', c: 'late' };
+    if (d === 0) return { t: 'Hoy', c: 'late' };
+    if (d <= 14) return { t: 'En ' + d + ' d', c: 'soon' };
+    return { t: '', c: '' };
+  }
+  function opcion() { var o = DB.estado().prefs; return (o && o.opcion) || 'd'; }
+  function O() { var id = opcion(); return V.opciones.filter(function (o) { return o.id === id; })[0] || V.opciones[0]; }
+  function diaHoy() { var n = Math.round((hoy() - INI) / 864e5); return n >= 0 && n < O().dias.length ? n : -1; }
+  function corto(f) { return f.replace(/^(Lunes|Martes|Miércoles|Jueves|Viernes|Sábado|Domingo) /, function (m) { return m.slice(0, 3).toLowerCase() + ' '; }); }
+  function tareasPend() {
+    var e = DB.estado();
+    return V.tareas.filter(function (t) { return !e.checks[t.k]; }).length + (e.pendientes || []).filter(function (p) { return !e.checks['p:' + p.id]; }).length;
+  }
+
+  /* ---------- navegación ---------- */
+  var ICO = {
+    hoy: '<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+    dias: '<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>',
+    dormir: '<svg viewBox="0 0 24 24"><path d="M3 19V7M3 14h18v5M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>',
+    vuelos: '<svg viewBox="0 0 24 24"><path d="M10.5 13.5 3 11l1.5-1.5 7 1L16 6a2 2 0 0 1 3 3l-4.5 4.5 1 7L14 22l-2.5-7.5L8 18v2.5L6.5 22 5 19l-3-1.5L3.5 16H6l3.5-3.5"/></svg>',
+    plan: '<svg viewBox="0 0 24 24"><path d="M9 11.5 11.5 14 21 4.5"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/></svg>',
+    guia: '<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h5"/></svg>'
+  };
+  var PANT = [['hoy', 'Hoy'], ['dias', 'Días'], ['dormir', 'Dormir'], ['vuelos', 'Vuelos'], ['plan', 'Plan'], ['guia', 'Guía']];
+  function pintaNav(act) {
+    var n = tareasPend();
+    var h = PANT.map(function (p) {
+      return '<button type="button" class="tab' + (p[0] === act ? ' on' : '') + '" data-go="#' + p[0] + '" aria-label="' + p[1] + '"' + (p[0] === act ? ' aria-current="page"' : '') + '>' + ICO[p[0]] +
+        '<span>' + p[1] + '</span>' + (p[0] === 'plan' && n ? '<i class="badge">' + n + '</i>' : '') + '</button>';
+    }).join('');
+    $('#tabs').innerHTML = h; $('#snav').innerHTML = h;
+  }
+
+  /* ---------- pantallas ---------- */
+  function pHoy() {
+    var e = DB.estado(), o = O(), n = diaHoy(), dh = Math.round((INI - hoy()) / 864e5);
+    var hechas = V.tareas.filter(function (t) { return e.checks[t.k]; }).length, tot = V.tareas.length;
+    var cuenta = n >= 0 ? '<b>' + (n + 1) + '</b><small>día de ' + o.dias.length + '</small>' : dh > 0 ? '<b>' + dh + '</b><small>' + (dh === 1 ? 'día' : 'días') + ' para salir</small>' : '<b>✓</b><small>viaje hecho</small>';
+    var h = '<section class="hero fade"><img src="' + img('hero_bromo') + '" alt="Amanecer sobre el Bromo"><div class="hero-in"><div><div class="eyebrow" style="color:#a7f3d0">Java y Bali · 26 abr a 10 may 2027</div><h1>Entre templos y volcanes</h1><p>' + esc(o.nombre.replace(/^Opción \d · /, '')) + '</p></div></div><div class="count">' + cuenta + '</div></section>';
+    h += '<div class="kpis"><div class="card kpi"><b>' + hechas + '/' + tot + '</b><span>hechos</span><div class="bar"><i style="width:' + Math.round(hechas / tot * 100) + '%"></i></div></div>' +
+      '<div class="card kpi"><b>' + (o.dias.length - 3) + '</b><span>noches</span></div><a class="card kpi" href="#plan" style="text-decoration:none;color:inherit"><b>' + tareasPend() + '</b><span>pendientes</span></a></div>';
+    if (n >= 0) {
+      var D = o.dias[n];
+      h += '<div class="sec"><h2>Hoy</h2></div><a class="card hoydia" href="#dia/' + D.n + '"><img src="' + img(D.foto) + '" alt=""><div><div class="eyebrow">Día ' + D.n + ' · ' + esc(corto(D.fecha)) + '</div><h3 style="font-size:17px;margin:3px 0">' + esc(D.titulo) + '</h3><div class="chips">' + D.chips.slice(0, 3).map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join('') + '</div></div></a>';
+    }
+    var prox = V.tareas.filter(function (t) { return !e.checks[t.k]; }).map(function (t) { return { t: t, f: fechaTarea(t.cuando) }; }).sort(function (a, b) { return a.f - b.f; }).slice(0, 4);
+    h += '<div class="sec"><h2>Lo siguiente que toca</h2><a href="#plan">Ver todo</a></div><div class="card hoy-list"><ul class="tasks">' +
+      (prox.length ? prox.map(function (x) { return tareaHTML(x.t, e); }).join('') : '<li class="empty">Todo hecho. A disfrutar.</li>') + '</ul></div>';
+    h += '<div class="sec"><h2>La ruta</h2><a href="#dias">Día a día</a></div><div class="stops">' + paradas(o).map(function (p) {
+      return '<a class="card stop" href="#dia/' + p.n + '"><img src="' + img(p.foto) + '" alt="" loading="lazy"><div><b>' + esc(p.t) + '</b><span>' + esc(p.f) + '</span></div></a>';
+    }).join('') + '</div>';
+    var b = V.vuelos[0];
+    h += '<div class="sec"><h2>Vuelo</h2><a href="#vuelos">Detalles y alternativas</a></div>' + vueloElegidoMini();
+    return h;
+  }
+  function paradas(o) {
+    var out = [], last = '';
+    o.dias.forEach(function (d) {
+      var base = (d.chips.filter(function (c) { return /Resort|Hotel|Villas|Plantation|Wapa|Plataran|Jiwa|Taman|Harbor|Tide/.test(c); })[0]) || '';
+      var k = base || d.corto;
+      if (d.n === 1 || d.n === o.dias.length) { out.push({ n: d.n, t: d.corto, f: corto(d.fecha), foto: d.foto }); last = ''; return; }
+      if (k === last && base) { out[out.length - 1].noches++; return; }
+      out.push({ n: d.n, t: d.corto, f: corto(d.fecha), foto: d.foto, noches: 1 }); last = k;
+    });
+    return out;
+  }
+  function vueloElegidoMini() {
+    return '<div class="card fl"><div class="fl-h"><div><div class="eyebrow">Billete comprado en Trip.com</div><h3>Iberia y Qatar, por Doha</h3></div><div class="fl-p">872 €<small>por persona</small></div></div>' +
+      legHTML({ tipo: 'Ida', sale: { h: '15:55', c: 'Madrid', d: 'lun 26 abr' }, escala: '3 h en Doha', llega: { h: '15:35', c: 'Yakarta', d: 'mar 27 abr' } }) +
+      legHTML({ tipo: 'Vuelta', sale: { h: '0:35', c: 'Bali', d: 'lun 10 may' }, escala: '3 h 20 min en Doha', llega: { h: '14:15', c: 'Madrid', d: 'lun 10 may' } }) + '</div>';
+  }
+  function legHTML(l) {
+    return '<div class="leg"><div class="leg-l">' + esc(l.tipo) + '</div><div class="leg-r"><div class="pt"><b>' + esc(l.sale.h) + '</b><span>' + esc(l.sale.c) + '</span><small>' + esc(l.sale.d) + '</small></div>' +
+      '<div class="esc">' + esc(l.escala) + '</div><div class="pt r"><b>' + esc(l.llega.h) + '</b><span>' + esc(l.llega.c) + '</span><small>' + esc(l.llega.d) + '</small></div></div></div>';
+  }
+  function segOpciones() {
+    var id = opcion();
+    return '<div class="seg" role="tablist">' + V.opciones.map(function (o) {
+      return '<button type="button" role="tab" data-opcion="' + o.id + '" class="' + (o.id === id ? 'on' : '') + '" aria-selected="' + (o.id === id) + '">' + esc(o.nombre.replace(/^Opción (\d) · /, 'Opción $1: ')) + '<small>' + esc(o.desc) + '</small></button>';
+    }).join('') + '</div>';
+  }
+  function pDias() {
+    var o = O(), n = diaHoy();
+    return '<div class="fade">' + segOpciones() + '<p class="sm mute" style="margin:10px 2px 14px">La opción que elijáis se guarda para los dos.</p><div class="days">' + o.dias.map(function (d, i) {
+      return '<a class="card dcard' + (i === n ? ' today' : '') + '" href="#dia/' + d.n + '"><div class="ph"><img src="' + img(d.foto) + '" alt="" loading="lazy"><span class="dnum">Día ' + d.n + '</span></div><div class="b"><span class="f">' + esc(corto(d.fecha)) + '</span><h3>' + esc(d.titulo) + '</h3><div class="chips">' +
+        d.chips.slice(0, 3).map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join('') + (d.galeria.length ? '<span class="chip t">' + (d.galeria.length + 1) + ' fotos</span>' : '') + '</div></div></a>';
+    }).join('') + '</div></div>';
+  }
+  var galActual = [];
+  function pDia(num) {
+    var o = O(), i = o.dias.findIndex(function (d) { return d.n === +num; }); if (i < 0) return pDias();
+    var d = o.dias[i], ant = o.dias[i - 1], sig = o.dias[i + 1];
+    galActual = [{ f: d.foto, t: d.titulo }].concat(d.galeria);
+    var h = '<section class="dhero fade"><img src="' + img(d.foto) + '" alt="" data-ver="0" style="cursor:zoom-in"><a class="back" href="#dias" aria-label="Volver a los días">‹</a><div class="in"><div class="f">Día ' + d.n + ' de ' + o.dias.length + ' · ' + esc(d.fecha) + '</div><h1>' + esc(d.titulo) + '</h1></div></section>';
+    h += '<div class="chips" style="margin-top:12px">' + d.chips.map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join('') + '</div>';
+    h += '<div class="dlay"><div><div class="card"><ul class="tl">' + d.franjas.map(function (f) { return '<li><span class="h">' + esc(f.h) + '</span><p>' + esc(f.t) + '</p></li>'; }).join('') + '</ul></div>';
+    if (d.galeria.length) h += '<div class="sec"><h2>Para reconocer los sitios</h2></div><div class="gal">' + d.galeria.map(function (g, k) { return '<button type="button" data-ver="' + (k + 1) + '"><img src="' + img(g.f) + '" alt="' + esc(g.t) + '" loading="lazy"><span>' + esc(g.t) + '</span></button>'; }).join('') + '</div>';
+    h += '</div><div class="aside infos">' + d.info.map(function (x) { return '<div class="card info"><h4>' + esc(x.h) + '</h4><p>' + esc(x.t) + '</p></div>'; }).join('') + '</div></div>';
+    h += '<div class="dnav">' + (ant ? '<a class="card" href="#dia/' + ant.n + '"><small>‹ Día ' + ant.n + '</small>' + esc(ant.corto) + '</a>' : '<span></span>') + (sig ? '<a class="card r" href="#dia/' + sig.n + '"><small>Día ' + sig.n + ' ›</small>' + esc(sig.corto) + '</a>' : '') + '</div>';
+    return h;
+  }
+  var dormirVista = 'principal';
+  function vale(txt) { var id = opcion(); txt = (txt || '').toLowerCase(); if (/solo (en la )?opción 2/.test(txt)) return id === 'c'; if (/solo (en la )?opción 1/.test(txt)) return id === 'd'; return true; }
+  function nochesOpcion(txt) {
+    var id = opcion(), m = (txt || '').match(id === 'd' ? /opción 1: ([^.·]+)/i : /opción 2: ([^.·]+)/i);
+    return m ? txt.split(/Opción 1|opción 1/)[0].replace(/[.·\s]+$/, '') + ': ' + m[1].trim() : txt;
+  }
+  function pDormir() {
+    var h = '<div class="fade">' + segOpciones() + '<div class="filt" style="margin-top:12px"><button type="button" data-dormir="principal" class="' + (dormirVista === 'principal' ? 'on' : '') + '">Los elegidos</button><button type="button" data-dormir="alt" class="' + (dormirVista === 'alt' ? 'on' : '') + '">Más baratos y bonitos</button></div>';
+    if (dormirVista === 'principal') {
+      h += '<div class="grid g3" style="margin-top:12px">' + V.hoteles.filter(function (x) { return vale(x.noches); }).map(function (x) {
+        var nota = x.tags.filter(function (t) { return /Booking/.test(t); })[0];
+        return '<article class="card hcard"><div class="ph"><img src="' + img(x.foto) + '" alt="' + esc(x.nombre) + '" loading="lazy">' + (nota ? '<span class="score">' + esc(nota.replace(' en Booking', '')) + '</span>' : '') + '</div><div class="b"><div class="pl">' + esc(x.lugar) + '</div><h3>' + esc(x.nombre) + '</h3><p>' + esc(x.desc) + '</p>' +
+          (x.noches ? '<div class="nights">' + esc(nochesOpcion(x.noches)) + '</div>' : '') + '<div class="links">' + x.links.map(function (l, k) { return '<a class="btn small' + (k ? ' ghost' : ' ghost') + '" href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(l.t) + '</a>'; }).join('') + '</div></div></article>';
+      }).join('') + '</div>';
+    } else {
+      h += '<p class="sm mute" style="margin:12px 2px 0">Precio de la habitación para los dos, consultado en Booking el 14 de diciembre de 2026 para vuestras fechas. Confirmadlo al reservar.</p>';
+      V.alternativas.filter(function (a) { return vale(a.cuando); }).forEach(function (a) {
+        h += '<div class="stopt"><h3>' + esc(a.parada) + '</h3><span>' + esc(nochesOpcion(a.cuando.replace(/ · /g, '. ').replace(/opción/g, 'Opción'))) + '</span></div><div class="grid g3">' + a.items.map(function (x) {
+          return '<a class="card hcard" href="' + esc(x.u) + '" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="ph"><img src="' + img(x.foto) + '" alt="' + esc(x.nombre) + '" loading="lazy"><span class="score">' + esc(x.nota) + '</span><span class="price">' + esc(x.precio) + '</span></div><div class="b"><div class="pl">' + esc(x.lugar) + '</div><h3>' + esc(x.nombre) + '</h3><p>' + esc(x.desc) + '</p>' + (x.aviso ? '<div class="warn">' + esc(x.aviso) + '</div>' : '') + '<div class="pl">' + esc(x.meta) + ' · Ver en Booking ›</div></div></a>';
+        }).join('') + '</div>';
+      });
+    }
+    return h + '</div>';
+  }
+  function pVuelos() {
+    var h = '<div class="fade"><div class="sec" style="margin-top:6px"><h2>El billete elegido</h2></div>' + vueloElegidoMini().replace('card fl', 'card fl pick');
+    h += '<div class="grid g2" style="margin-top:12px">' + V.elegido.bloques.map(function (b) { return '<div class="card pad blk"><h4>' + esc(b.t) + '</h4>' + b.p.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>'; }).join('') + '</div>';
+    h += '<p class="sm mute" style="margin:10px 2px">' + esc(V.elegido.resumen) + '</p>';
+    h += '<div class="sec"><h2>Alternativas con una escala</h2></div><p class="sm mute" style="margin:-4px 2px 12px">Precios por persona en Kayak, consultados el 20 de diciembre de 2026. Entrada por Yakarta y vuelta desde Bali.</p><div class="grid g2">' + V.vuelos.map(function (v) {
+      return '<div class="card fl"><div class="fl-h"><div>' + (v.tag ? '<span class="chip c">' + esc(v.tag) + '</span>' : '') + '<h3 style="margin-top:6px">' + esc(v.nombre) + '</h3><div class="sm mute">' + esc(v.via) + '</div></div><div class="fl-p">' + esc(v.precio) + ' €<small>por persona</small></div></div>' +
+        v.legs.map(legHTML).join('') + (v.chips.length ? '<div class="chips" style="margin-top:12px">' + v.chips.map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join('') + '</div>' : '') + (v.nota ? '<div class="fl-note">' + esc(v.nota) + '</div>' : '') + '</div>';
+    }).join('') + '</div></div>';
+    return h;
+  }
+  function tareaHTML(t, e) {
+    var on = !!e.checks[t.k], pl = on ? { t: '', c: '' } : etiquetaPlazo(fechaTarea(t.cuando));
+    return '<li class="task' + (on ? ' done' : '') + '"><button type="button" class="ck' + (on ? ' on' : '') + '" data-k="' + t.k + '" aria-pressed="' + on + '" aria-label="Marcar: ' + esc(t.t) + '">' + CK + '</button><div class="task-b"><strong>' + esc(t.t) + '</strong><p>' + esc(t.d) + '</p></div>' +
+      '<span class="when ' + pl.c + '">' + esc(pl.t || t.cuando) + '</span></li>';
+  }
+  var planFiltro = 'pend';
+  function pPlan() {
+    var e = DB.estado(), hechas = V.tareas.filter(function (t) { return e.checks[t.k]; }).length, tot = V.tareas.length;
+    var h = '<div class="fade"><div class="card pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="font-size:19px">Que no se nos olvide nada</h2><b>' + hechas + ' de ' + tot + '</b></div><div class="bar"><i style="width:' + Math.round(hechas / tot * 100) + '%"></i></div>' +
+      '<button type="button" class="syncpill" data-open="sync" style="display:flex;margin-top:12px;border:0;background:var(--sand);border-radius:10px;padding:8px 10px;gap:8px;align-items:center;font-size:12.5px;color:var(--mute);width:100%"><i class="dot"></i><span class="synctxt">' + esc(DB.st().t) + '</span><span style="margin-left:auto;color:var(--teal);font-weight:700">Ajustes</span></button></div>';
+    h += '<div class="filt" style="margin-top:14px"><button type="button" data-pf="pend" class="' + (planFiltro === 'pend' ? 'on' : '') + '">Pendientes</button><button type="button" data-pf="todo" class="' + (planFiltro === 'todo' ? 'on' : '') + '">Todo</button></div>';
+    var grupos = [], idx = {};
+    V.tareas.forEach(function (t) {
+      if (planFiltro === 'pend' && e.checks[t.k]) return;
+      var f = fechaTarea(t.cuando), g = f.getFullYear() < 2001 ? 'Cuanto antes' : t.cuando === 'Antes de salir' ? 'Antes de salir' : ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo'][f.getMonth()];
+      if (!(g in idx)) { idx[g] = grupos.length; grupos.push({ g: g, t: [] }); } grupos[idx[g]].t.push(t);
+    });
+    h += grupos.length ? grupos.map(function (g) { return '<div class="groupt">' + g.g + '</div><div class="card"><ul class="tasks">' + g.t.map(function (t) { return tareaHTML(t, e); }).join('') + '</ul></div>'; }).join('') : '<div class="card empty" style="margin-top:12px">Todo el calendario hecho.</div>';
+    var pend = (e.pendientes || []);
+    h += '<div class="sec"><h2>Vuestra lista</h2></div><div class="card"><ul class="tasks">' + (pend.length ? pend.map(function (p) {
+      var k = 'p:' + p.id, on = !!e.checks[k];
+      return '<li class="task' + (on ? ' done' : '') + '"><button type="button" class="ck' + (on ? ' on' : '') + '" data-k="' + k + '" aria-pressed="' + on + '" aria-label="Marcar: ' + esc(p.txt) + '">' + CK + '</button><div class="task-b"><strong>' + esc(p.txt) + '</strong>' + (p.quien ? '<span class="who">' + esc(p.quien) + '</span>' : '') + '</div><button type="button" class="del" data-del="' + esc(p.id) + '" aria-label="Quitar">×</button></li>';
+    }).join('') : '<li class="empty">Lo que se os ocurra y no esté en el calendario.</li>') + '</ul><form class="add" id="addf"><input id="addt" placeholder="Añadir algo por hacer" autocomplete="off" enterkeyhint="done"><button class="btn" type="submit">Añadir</button></form></div>';
+    h += '<div class="sec"><h2>Plan antijetlag</h2></div><div class="card"><ul class="tl">' + V.jetlag.map(function (j) { return '<li><span class="h">' + esc(j.cuando) + '</span><p><b>' + esc(j.t) + '.</b> ' + esc(j.d) + '</p></li>'; }).join('') + '</ul></div></div>';
+    return h;
+  }
+  function pGuia() {
+    var h = '<div class="fade"><div class="gtiles">' + V.guia.map(function (g) {
+      return '<a class="card gtile" href="#guia/' + g.id + '"><span class="gico">' + g.ico + '</span><div><h3>' + esc(g.t) + '</h3><p>' + esc(g.res) + '</p></div><span class="gar">›</span></a>';
+    }).join('') + '</div>';
+    h += '<div class="card pad" style="margin-top:16px"><div class="eyebrow">Instalarla en el móvil</div><h3 style="margin:6px 0">Funciona sin conexión</h3><p class="sm" style="margin:0">iPhone: en Safari, botón Compartir y «Añadir a pantalla de inicio». Android: menú de Chrome e «Instalar aplicación». Abridla una vez con conexión y luego va sin internet.</p></div>';
+    h += '<p class="sm mute" style="margin:16px 2px">¿Preferís el documento largo? <a href="../?web=1">Abrir la web completa</a>.</p></div>';
+    return h;
+  }
+  function pFicha(id) {
+    var g = V.guia.filter(function (x) { return x.id === id; })[0]; if (!g) return pGuia();
+    var h = '<div class="fade"><a class="backrow" href="#guia">‹ Guía práctica</a><div class="fhead"><span class="gico big">' + g.ico + '</span><div><h1>' + esc(g.t) + '</h1><p>' + esc(g.res) + '</p></div></div>';
+    if (g.datos) h += '<div class="facts">' + g.datos.map(function (d) { return '<div class="card fact"><span>' + esc(d[0]) + '</span><b>' + esc(d[1]) + '</b></div>'; }).join('') + '</div>';
+    h += '<div class="dlay"><div>';
+    if (g.hacer) h += '<div class="sec"><h2>Qué hay que hacer</h2></div><div class="card"><ul class="flist do">' + g.hacer.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+    if (g.contactos) h += '<div class="sec"><h2>Contactos</h2></div><div class="grid">' + g.contactos.map(function (c) {
+      return '<div class="card pad"><h3 style="font-size:16px">' + esc(c.n) + '</h3><p class="sm mute" style="margin:4px 0 10px">' + esc(c.d) + '</p><div class="row"><a class="btn small" href="tel:' + c.tel + '">Llamar · ' + esc(c.telt) + '</a><a class="btn small ghost" href="mailto:' + c.mail + '">' + esc(c.mail) + '</a></div></div>';
+    }).join('') + '</div>';
+    if (g.platos) h += '<div class="sec"><h2>Platos para probar</h2></div><div class="grid g2">' + g.platos.map(function (p) { return '<div class="card pad"><div class="eyebrow">' + esc(p[1]) + '</div><h3 style="font-size:16px;margin:4px 0">' + esc(p[0]) + '</h3><p class="sm" style="margin:0">' + esc(p[2]) + '</p></div>'; }).join('') + '</div>';
+    h += '</div><div class="aside">';
+    if (g.ojo) h += '<div class="sec"><h2>Ojo con esto</h2></div><div class="card"><ul class="flist warnl">' + g.ojo.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+    h += '</div></div>';
+    if (g.detalle) h += '<details class="card acc" style="margin-top:16px"><summary>Leer la explicación completa y las fuentes</summary><div class="in">' + g.detalle + '</div></details>';
+    var i = V.guia.indexOf(g), sig = V.guia[(i + 1) % V.guia.length];
+    h += '<div class="dnav"><span></span><a class="card r" href="#guia/' + sig.id + '"><small>Siguiente ›</small>' + esc(sig.t) + '</a></div></div>';
+    return h;
+  }
+
+  /* ---------- hoja de ajustes ---------- */
+  function enlaceInv() { return location.origin + location.pathname + '#invita=' + encodeURIComponent(DB.tok()); }
+  function abreSync() {
+    var t = DB.tok();
+    var h = '<h2 id="sheetTitle">Guardar para los dos</h2><div class="status"><i class="dot"></i><span class="synctxt">' + esc(DB.st().t) + '</span></div>';
+    if (t) {
+      h += '<p class="sm">Este dispositivo está conectado: lo que marquéis o añadáis se guarda en la base de datos y el otro lo ve al abrir la app.</p>' +
+        '<div class="card pad" style="background:var(--tealbg);border-color:#b7e4dc;margin:12px 0"><b>Invitar a quien viaja contigo</b><p class="sm" style="margin:4px 0 10px">Mándale este enlace. Al abrirlo queda conectado, sin cuenta ni contraseña. Quien lo tenga puede escribir en la base de datos del viaje, así que compártelo solo con quien quieras.</p>' +
+        '<div class="row"><button type="button" class="btn" id="invShare">Compartir enlace</button><button type="button" class="btn ghost" id="invCopy">Copiar</button></div></div>';
+    } else {
+      h += '<p class="sm">Para guardar juntos, abrid el <b>enlace de invitación</b> que os haya mandado quien organiza el viaje. Mientras tanto, todo funciona y los cambios se quedan en este dispositivo.</p>' +
+        '<details style="margin:10px 0"><summary class="sm" style="cursor:pointer;font-weight:700">Soy quien organiza: crear la clave (una sola vez)</summary><ol><li>En GitHub: Settings, Developer settings, Personal access tokens, Fine-grained tokens, Generate new token.</li><li>Repository access: Only select repositories, y elegid solo <b>indonesia-2027-datos</b>. Permissions: Contents, <b>Read and write</b>. Caducidad: hasta después del viaje.</li><li>Pegad la clave aquí y guardad. Después aparecerá el botón para compartir el enlace de invitación.</li></ol>' +
+        '<input class="field" id="tokIn" type="password" placeholder="Clave de GitHub (github_pat_…)" autocomplete="off"></details>';
+    }
+    h += '<label class="sm mute" for="quienIn">Tu nombre (aparece en lo que añadas a la lista)</label><input class="field" id="quienIn" placeholder="Por ejemplo, Álvaro" value="' + esc(DB.quien()) + '">' +
+      '<div class="row"><button type="button" class="btn" id="tokSave">Guardar</button>' + (t ? '<button type="button" class="btn ghost" id="tokDel">Desconectar este dispositivo</button>' : '') + '<button type="button" class="btn ghost" data-close>Cerrar</button></div>';
+    $('#sheetBody').innerHTML = h; $('#sheet').hidden = false; DB.resumen();
+    $('#tokSave').onclick = function () { var ti = $('#tokIn'), v = ti ? ti.value.trim() : '', q = $('#quienIn').value.trim(); DB.guardaClave(v, q).then(function () { toast(v ? 'Conectado' : 'Guardado'); if (v) abreSync(); else cierraSheet(); }); };
+    var d = $('#tokDel'); if (d) d.onclick = function () { DB.olvida(); toast('Dispositivo desconectado'); cierraSheet(); };
+    var sh = $('#invShare'); if (sh) sh.onclick = function () { var u = enlaceInv(); if (navigator.share) navigator.share({ title: 'Indonesia 2027', text: 'La app de nuestro viaje a Indonesia. Ábrela y quedas conectado:', url: u }).catch(function () {}); else copia(u); };
+    var cp = $('#invCopy'); if (cp) cp.onclick = function () { copia(enlaceInv()); };
+  }
+  function copia(u) { (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { toast('Enlace copiado'); }, function () { prompt('Copia este enlace:', u); }); }
+  function cierraSheet() { $('#sheet').hidden = true; }
+  var tt; function toast(t) { var x = $('#toast'); x.textContent = t; x.hidden = false; clearTimeout(tt); tt = setTimeout(function () { x.hidden = true; }, 2200); }
+
+  /* ---------- visor ---------- */
+  var vi = 0;
+  function ver(i) { vi = (i + galActual.length) % galActual.length; var g = galActual[vi]; var v = $('#viewer'); $('img', v).src = img(g.f); $('img', v).alt = g.t; $('.v-cap', v).textContent = g.t + '  ·  ' + (vi + 1) + '/' + galActual.length; v.hidden = false; }
+  function cierraVer() { $('#viewer').hidden = true; }
+
+  /* ---------- router ---------- */
+  var TIT = { hoy: 'Inicio', dias: 'Día a día', dormir: 'Dónde dormimos', vuelos: 'Vuelos', plan: 'Plan', guia: 'Guía práctica' };
+  var actual = '';
+  function ruta() {
+    var h = (location.hash || '#hoy').slice(1), p = h.split('/'), scr = p[0], html;
+    if (scr === 'dia') { html = pDia(p[1]); scr = 'dias'; }
+    else if (scr === 'dias') html = pDias(); else if (scr === 'dormir') html = pDormir(); else if (scr === 'vuelos') html = pVuelos();
+    else if (scr === 'plan') html = pPlan(); else if (scr === 'guia') html = p[1] ? pFicha(p[1]) : pGuia(); else { scr = 'hoy'; html = pHoy(); }
+    $('#app').innerHTML = html; pintaNav(scr);
+    var d = p[0] === 'dia' ? O().dias.filter(function (x) { return x.n === +p[1]; })[0] : null;
+    var gf = scr === 'guia' && p[1] ? V.guia.filter(function (x) { return x.id === p[1]; })[0] : null;
+    $('#toptitle').textContent = d ? 'Día ' + d.n + ' · ' + d.corto : gf ? gf.t : scr === 'hoy' ? 'Indonesia 2027' : TIT[scr];
+    document.title = (d ? d.corto : TIT[scr]) + ' · Indonesia 2027';
+    DB.resumen();
+    if (h !== actual) { scrollTo(0, 0); actual = h; }
+  }
+  function repinta() { var y = scrollY; ruta(); scrollTo(0, y); }
+
+  /* ---------- eventos ---------- */
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    var go = t.closest('[data-go]'); if (go) { location.hash = go.getAttribute('data-go'); return; }
+    var ck = t.closest('.ck[data-k]'); if (ck) { var k = ck.getAttribute('data-k'), on = !DB.estado().checks[k]; if (navigator.vibrate) navigator.vibrate(8); DB.op({ t: 'check', k: k, v: on, quando: new Date().toISOString().slice(0, 10) }); return; }
+    var dl = t.closest('[data-del]'); if (dl) { DB.op({ t: 'p-', id: dl.getAttribute('data-del') }); toast('Quitado de la lista'); return; }
+    var op = t.closest('[data-opcion]'); if (op) { DB.op({ t: 'set', k: 'opcion', v: op.getAttribute('data-opcion') }); return; }
+    var dm = t.closest('[data-dormir]'); if (dm) { dormirVista = dm.getAttribute('data-dormir'); repinta(); return; }
+    var pf = t.closest('[data-pf]'); if (pf) { planFiltro = pf.getAttribute('data-pf'); repinta(); return; }
+    var tb = t.closest('.task-b'); if (tb && tb.querySelector('p')) { tb.classList.toggle('abierta'); return; }
+    var vr = t.closest('[data-ver]'); if (vr) { ver(+vr.getAttribute('data-ver')); return; }
+    if (t.closest('[data-open="sync"]')) { abreSync(); return; }
+    if (t.closest('[data-close]')) { cierraSheet(); return; }
+    if (t.closest('.v-close')) { cierraVer(); return; }
+    if (t.closest('.v-prev')) { ver(vi - 1); return; }
+    if (t.closest('.v-next')) { ver(vi + 1); return; }
+    if (t.id === 'viewer') cierraVer();
+  });
+  document.addEventListener('submit', function (ev) {
+    if (ev.target.id !== 'addf') return; ev.preventDefault();
+    var i = $('#addt'), v = i.value.trim(); if (!v) return;
+    DB.op({ t: 'p+', x: { id: Date.now().toString(36), txt: v, quien: DB.quien() } }); toast('Añadido a vuestra lista');
+    setTimeout(function () { var n = $('#addt'); if (n) n.focus(); }, 30);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!$('#viewer').hidden) { if (e.key === 'Escape') cierraVer(); if (e.key === 'ArrowLeft') ver(vi - 1); if (e.key === 'ArrowRight') ver(vi + 1); }
+    else if (!$('#sheet').hidden && e.key === 'Escape') cierraSheet();
+  });
+  var sx = null;
+  $('#viewer').addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  $('#viewer').addEventListener('touchend', function (e) { if (sx == null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) ver(vi + (dx < 0 ? 1 : -1)); sx = null; });
+  addEventListener('scroll', function () { $('.top').classList.toggle('scrolled', scrollY > 4); }, { passive: true });
+  addEventListener('hashchange', ruta);
+  DB.on(function () { if (!$('#addt') || document.activeElement !== $('#addt')) repinta(); else pintaNav((location.hash.slice(1).split('/')[0]) || 'hoy'); });
+
+  (function () {
+    var m = location.hash.match(/invita=([^&]+)/);
+    if (m) { try { localStorage.setItem('indo27-token', decodeURIComponent(m[1])); } catch (e) {} history.replaceState(null, '', location.pathname + '#hoy'); setTimeout(function () { toast('Conectado: ya guardáis juntos'); }, 600); }
+  })();
+  fetch('viaje.json').then(function (r) { return r.json(); }).then(function (j) {
+    V = j; ruta(); DB.carga().then(function () { DB.sube(); });
+  }).catch(function () { $('#app').innerHTML = '<div class="card empty" style="margin-top:20px">No se han podido cargar los datos del viaje. Abrid la app una vez con conexión.</div>'; });
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(function () {});
+})();

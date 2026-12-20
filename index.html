@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>
+/* En el móvil se abre la app por defecto; ?web=1 fuerza la web y lo recuerda. */
+(function(){try{var q=location.search,m=localStorage.getItem('indo27-modo');
+if(/[?&]web=1/.test(q)){localStorage.setItem('indo27-modo','web');return}
+if(m==='app'||(!m&&matchMedia('(max-width: 820px)').matches))location.replace('app/'+(location.hash.indexOf('invita=')>=0?location.hash:''));}catch(e){}})();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Indonesia 2027: Java y Bali, entre templos y volcanes</title>
@@ -1833,6 +1839,7 @@ a.day-chip:hover::after, a.day-chip:focus-visible::after { opacity: 1; }
 .pl-cfg summary { cursor:pointer; font-weight:700; }
 @media (max-width:600px) { .pl-check li { grid-template-columns:34px 1fr auto; } .pl-check .when { grid-column:2; grid-row:1; } .pl-check li > div { grid-column:2; } .pl-static li { grid-template-columns:1fr; } .pl-static li > div { grid-column:1; } .pl-static .when { grid-column:1; } }
 
+.nav-app-btn { text-decoration:none; background:var(--c-coral, #e8603c) !important; color:#fff !important; font-weight:700; }
 .hotel-grid-cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
@@ -2486,6 +2493,7 @@ html, body { overflow-x: clip; }
       <button class="nav-pill-link" onclick="showAppScreen('app-view-historia')">Historia</button>
       <button class="nav-pill-link" onclick="showAppScreen('app-view-guia')">Antes de viajar</button>
       <button class="nav-pill-link" onclick="showAppScreen('app-view-plan')">Plan</button>
+      <a class="nav-pill-link nav-app-btn" href="app/" onclick="try{localStorage.setItem('indo27-modo','app')}catch(e){}">Modo app</a>
     </nav>
     
   <div class="hero-meta-badge badge-coral">15 días · 12 noches</div>
@@ -4876,15 +4884,14 @@ html, body { overflow-x: clip; }
         <li><span class="when">27 de abril</span><div><strong>Nada de siesta al llegar</strong><p>Luz de tarde en Yogyakarta y a la cama a una hora normal: el 28 toca madrugar para Borobudur.</p></div></li>
         <li><span class="when">La vuelta</span><div><strong>Luz de tarde en Madrid</strong><p>Llegada el 10 de mayo por la tarde: aguantar hasta las 23:00 y despertador normal al día siguiente.</p></div></li>
       </ul>
-      <details class="pl-cfg"><summary>Guardar para los dos (configurar una vez en cada móvil u ordenador)</summary>
+      <details class="pl-cfg"><summary>Guardar para los dos</summary>
+        <p>La forma fácil es la app: quien organiza pega una vez su clave de GitHub en <a href="app/#plan">la app</a> y desde allí comparte el enlace de invitación. Quien lo abre queda conectado sin cuenta ni contraseña, en la app y en esta web.</p>
         <ol>
-          <li>En GitHub: Settings, Developer settings, Personal access tokens, Fine-grained tokens, Generate new token.</li>
-          <li>Repository access: Only select repositories, y elegid <b>indonesia-2027-templos-y-dragones</b>. Permissions: Contents, <b>Read and write</b>. Caducidad: hasta después del viaje.</li>
-          <li>Copiad la clave y pegadla aquí. Se queda solo en este dispositivo: no se publica ni se manda a nadie más que a GitHub.</li>
+          <li>Clave: en GitHub, Settings, Developer settings, Personal access tokens, Fine-grained tokens, Generate new token.</li>
+          <li>Repository access: Only select repositories, y elegid solo <b>indonesia-2027-datos</b>. Permissions: Contents, <b>Read and write</b>. Caducidad: hasta después del viaje.</li>
         </ol>
         <div class="pl-row"><input id="tokIn" type="password" placeholder="Clave de GitHub (github_pat_…)" autocomplete="off"><input id="quienIn" placeholder="Vuestro nombre (opcional)"></div>
         <div class="pl-row"><button type="button" id="tokSave">Guardar clave</button><button type="button" class="ghost" id="tokDel">Olvidar clave</button></div>
-        <p class="pl-lede">Sin clave, todo funciona igual y los cambios se guardan solo en este dispositivo hasta que la pongáis.</p>
       </details>
     </section>
   </div>
@@ -5695,7 +5702,7 @@ window.addEventListener('DOMContentLoaded', () => {
    Leer no necesita clave; escribir usa una clave fine-grained que cada uno guarda en su dispositivo.
    Sin clave o sin conexión, los cambios esperan en una cola local. */
 (function(){
-  var REPO='alvaroalonsoorigen-eng/indonesia-2027-templos-y-dragones', RAMA='datos', API='https://api.github.com/repos/'+REPO+'/contents/estado.json';
+  var REPO='alvaroalonsoorigen-eng/indonesia-2027-datos', RAMA='main', API='https://api.github.com/repos/'+REPO+'/contents/estado.json';
   var LS={est:'indo27-estado',cola:'indo27-cola',tok:'indo27-token',quien:'indo27-quien'};
   function lee(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
   function pon(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -5703,7 +5710,7 @@ window.addEventListener('DOMContentLoaded', () => {
   function dec(b){return decodeURIComponent(escape(atob(b.replace(/\n/g,''))))}
   function enc(t){return btoa(unescape(encodeURIComponent(t)))}
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  var vacio={version:1,checks:{},pendientes:[]};
+  var vacio={version:1,checks:{},pendientes:[],prefs:{}};
   var base=lee(LS.est,vacio), cola=lee(LS.cola,[]), ocupado=false, ultimo=null;
   function aplica(e,op){
     e=JSON.parse(JSON.stringify(e||vacio)); e.checks=e.checks||{}; e.pendientes=e.pendientes||[];
@@ -5715,7 +5722,7 @@ window.addEventListener('DOMContentLoaded', () => {
   function estado(){return cola.reduce(aplica,base)}
   function txt(t,cl){var d=document.getElementById('syncDot'),x=document.getElementById('syncTxt');if(d)d.className=cl||'';if(x)x.textContent=t}
   function resumen(){
-    if(!tok()){txt(cola.length?'Sin clave: '+cola.length+' cambios guardados solo en este dispositivo':'Sin clave: se ve lo guardado en GitHub, pero los cambios se quedan en este dispositivo','');return}
+    if(!tok()){txt(cola.length?'Sin clave: '+cola.length+' cambios guardados solo en este dispositivo':'Sin conectar: abrid el enlace de invitación de la app para guardar juntos','');return}
     if(cola.length){txt('Pendiente de subir: '+cola.length+' cambios','');return}
     txt('Sincronizado con GitHub'+(ultimo?' a las '+ultimo:''),'ok');
   }
