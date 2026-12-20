@@ -263,7 +263,7 @@
       return '<a class="card gtile" href="#guia/' + g.id + '"><span class="gico">' + g.ico + '</span><div><h3>' + esc(g.t) + '</h3><p>' + esc(g.res) + '</p></div><span class="gar">›</span></a>';
     }).join('') + '</div>';
     h += '<div class="card pad" style="margin-top:16px"><div class="eyebrow">Instalarla en el móvil</div><h3 style="margin:6px 0">Funciona sin conexión</h3><p class="sm" style="margin:0">iPhone: en Safari, botón Compartir y «Añadir a pantalla de inicio». Android: menú de Chrome e «Instalar aplicación». Abridla una vez con conexión y luego va sin internet.</p></div>';
-    h += '<p class="sm mute" style="margin:16px 2px">¿Preferís el documento largo? <a href="../?web=1">Abrir la web completa</a>.</p></div>';
+    h += '<a class="card gtile" href="../?web=1" style="margin-top:12px"><span class="gico">🗺️</span><div><h3>Web completa del viaje</h3><p>El documento largo, con mapa y toda la historia.</p></div><span class="gar">›</span></a></div>';
     return h;
   }
   function pFicha(id) {
