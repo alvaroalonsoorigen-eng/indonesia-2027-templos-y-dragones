@@ -144,22 +144,24 @@
     h += '<div class="sec"><h2>Lo siguiente que toca</h2><a href="#plan">Ver todo</a></div><div class="card hoy-list"><ul class="tasks">' +
       (prox.length ? prox.map(function (x) { return tareaHTML(x.t, e); }).join('') : '<li class="empty">Todo hecho. A disfrutar.</li>') + '</ul></div>';
     h += '<div class="sec"><h2>La ruta</h2><a href="#dias">Día a día</a></div><div class="stops">' + paradas(o).map(function (p) {
-      return '<a class="card stop" href="#dia/' + p.n + '"><img src="' + img(p.foto) + '" alt="" loading="lazy"><div><b>' + esc(p.t) + '</b><span>' + esc(p.f) + '</span></div></a>';
+      return '<a class="card stop" href="#dia/' + p.n + '"><img src="' + img(p.foto) + '" alt="" loading="lazy"><div><b>' + esc(p.t) + '</b><span>' + esc(p.f) + ' · ' + p.noches + (p.noches === 1 ? ' noche' : ' noches') + '</span></div></a>';
     }).join('') + '</div>';
     var b = V.vuelos[0];
     h += '<div class="sec"><h2>Vuelo</h2><a href="#vuelos">Detalles y alternativas</a></div>' + vueloElegidoMini();
     return h;
   }
   function paradas(o) {
-    var out = [], last = '';
-    o.dias.forEach(function (d) {
-      var base = (d.chips.filter(function (c) { return /Resort|Hotel|Villas|Plantation|Wapa|Plataran|Jiwa|Taman|Harbor|Tide/.test(c); })[0]) || '';
-      var k = base || d.corto;
-      if (d.n === 1 || d.n === o.dias.length) { out.push({ n: d.n, t: d.corto, f: corto(d.fecha), foto: d.foto }); last = ''; return; }
-      if (k === last && base) { out[out.length - 1].noches++; return; }
-      out.push({ n: d.n, t: d.corto, f: corto(d.fecha), foto: d.foto, noches: 1 }); last = k;
+    var aloj = [];
+    o.dias.forEach(function (d, i) {
+      var a = d.info.filter(function (x) { return x.h === 'Alojamiento'; })[0]; if (!a) return;
+      var idx = -1; V.hoteles.forEach(function (h, k) { if (a.t.indexOf(h.nombre) === 0) idx = k; });
+      if (idx >= 0) aloj.push({ i: i, h: idx });
     });
-    return out;
+    var fin = o.dias.length - 2;
+    return aloj.map(function (x, k) {
+      var d = o.dias[x.i], hasta = k + 1 < aloj.length ? aloj[k + 1].i : fin, alt = V.alternativas[x.h];
+      return { n: d.n, t: alt ? alt.parada : V.hoteles[x.h].nombre, f: corto(d.fecha), foto: (o.dias[x.i + 1] && x.i + 1 < hasta ? o.dias[x.i + 1] : d).foto, noches: hasta - x.i };
+    });
   }
   function vueloElegidoMini() {
     return '<div class="card fl"><div class="fl-h"><div><div class="eyebrow">Billete comprado en Trip.com</div><h3>Iberia y Qatar, por Doha</h3></div><div class="fl-p">872 €<small>por persona</small></div></div>' +
@@ -173,7 +175,7 @@
   function segOpciones() {
     var id = opcion();
     return '<div class="seg" role="tablist">' + V.opciones.map(function (o) {
-      return '<button type="button" role="tab" data-opcion="' + o.id + '" class="' + (o.id === id ? 'on' : '') + '" aria-selected="' + (o.id === id) + '">' + esc(o.nombre.replace(/^Opción (\d) · /, 'Opción $1: ')) + '<small>' + esc(o.desc) + '</small></button>';
+      return '<button type="button" role="tab" data-opcion="' + o.id + '" class="' + (o.id === id ? 'on' : '') + '" aria-selected="' + (o.id === id) + '">' + '<b class="segt">' + esc(o.nombre.replace(/^Opción (\d) · /, 'Opción $1 · ')) + '</b><small>' + esc(o.desc) + '</small></button>';
     }).join('') + '</div>';
   }
   function pDias() {
@@ -213,7 +215,7 @@
     } else {
       h += '<p class="sm mute" style="margin:12px 2px 0">Precio de la habitación para los dos, consultado en Booking el 14 de diciembre de 2026 para vuestras fechas. Confirmadlo al reservar.</p>';
       V.alternativas.filter(function (a) { return vale(a.cuando); }).forEach(function (a) {
-        h += '<div class="stopt"><h3>' + esc(a.parada) + '</h3><span>' + esc(nochesOpcion(a.cuando.replace(/ · /g, '. ').replace(/opción/g, 'Opción'))) + '</span></div><div class="grid g3">' + a.items.map(function (x) {
+        h += '<div class="stopt"><h3>' + esc(a.parada) + '</h3><span>' + esc(a.cuando) + '</span></div><div class="grid g3">' + a.items.map(function (x) {
           return '<a class="card hcard" href="' + esc(x.u) + '" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="ph"><img src="' + img(x.foto) + '" alt="' + esc(x.nombre) + '" loading="lazy"><span class="score">' + esc(x.nota) + '</span><span class="price">' + esc(x.precio) + '</span></div><div class="b"><div class="pl">' + esc(x.lugar) + '</div><h3>' + esc(x.nombre) + '</h3><p>' + esc(x.desc) + '</p>' + (x.aviso ? '<div class="warn">' + esc(x.aviso) + '</div>' : '') + '<div class="pl">' + esc(x.meta) + ' · Ver en Booking ›</div></div></a>';
         }).join('') + '</div>';
       });
@@ -222,8 +224,8 @@
   }
   function pVuelos() {
     var h = '<div class="fade"><div class="sec" style="margin-top:6px"><h2>El billete elegido</h2></div>' + vueloElegidoMini().replace('card fl', 'card fl pick');
-    h += '<div class="grid g2" style="margin-top:12px">' + V.elegido.bloques.map(function (b) { return '<div class="card pad blk"><h4>' + esc(b.t) + '</h4>' + b.p.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>'; }).join('') + '</div>';
-    h += '<p class="sm mute" style="margin:10px 2px">' + esc(V.elegido.resumen) + '</p>';
+    h += '<div class="grid" style="margin-top:12px">' + V.elegido.bloques.map(function (b) { return '<details class="card acc"><summary>' + esc(b.t) + '</summary><div class="in">' + b.p.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div></details>'; }).join('') + '</div>';
+    h += '<p class="sm mute" style="margin:10px 2px">872 € por persona con maleta facturada, precio del 13 de diciembre de 2026. Confirmadlo en Trip.com.</p>';
     h += '<div class="sec"><h2>Alternativas con una escala</h2></div><p class="sm mute" style="margin:-4px 2px 12px">Precios por persona en Kayak, consultados el 20 de diciembre de 2026. Entrada por Yakarta y vuelta desde Bali.</p><div class="grid g2">' + V.vuelos.map(function (v) {
       return '<div class="card fl"><div class="fl-h"><div>' + (v.tag ? '<span class="chip c">' + esc(v.tag) + '</span>' : '') + '<h3 style="margin-top:6px">' + esc(v.nombre) + '</h3><div class="sm mute">' + esc(v.via) + '</div></div><div class="fl-p">' + esc(v.precio) + ' €<small>por persona</small></div></div>' +
         v.legs.map(legHTML).join('') + (v.chips.length ? '<div class="chips" style="margin-top:12px">' + v.chips.map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join('') + '</div>' : '') + (v.nota ? '<div class="fl-note">' + esc(v.nota) + '</div>' : '') + '</div>';

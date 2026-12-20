@@ -15,7 +15,7 @@ def key(im):
     k=uri2key.get(u)
     if k: usadas.add(k)
     return k
-def T(el): return re.sub(r'\s+',' ',el.get_text(' ',strip=True)) if el else ''
+def T(el): return re.sub(r'\s+([,.:;)])',r'\1',re.sub(r'\(\s+','(',re.sub(r'\s+',' ',el.get_text(' ',strip=True)))) if el else ''
 def dias(bid):
     out=[]
     for a in soup.select(f'#{bid} article.day-card-single'):
