@@ -347,3 +347,24 @@ main{padding:6px 16px calc(96px + var(--safe-b));max-width:1180px;margin:0 auto;
   .toplogo{width:26px;height:26px}
   .topl{gap:8px}
 }
+
+/* ---------- reservas, taxi, buscador ---------- */
+.topr{display:flex;gap:8px;align-items:center;flex:none}
+.iconbtn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;padding:0}
+.iconbtn svg,.sbusca svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
+.sbusca{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--mute);text-align:left}
+@media (min-width:900px){.topr .iconbtn{display:none}}
+.rrow{cursor:pointer;align-items:center}
+.rrow:hover{background:#fbfaf7}
+.rico{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid #cbd5e1;display:grid;place-items:center;font-weight:900;color:#fff;font-size:14px}
+.rico.on{background:var(--teal);border-color:var(--teal)}
+select.field,textarea.field{appearance:auto;font:inherit}
+.taxi{text-align:center;padding:10px 0 16px}
+.taxi-f{font-size:20px;margin:14px 0 4px;color:var(--mute)}
+.taxi-n{font-size:34px;font-weight:800;line-height:1.15;margin:0 0 8px}
+.taxi-z{font-size:20px;margin:0 0 14px}
+.bres{display:grid;gap:6px;margin-top:4px}
+.bhit{display:block;padding:10px 12px;border-radius:12px;background:var(--bg);text-decoration:none;color:var(--ink);font-weight:600;font-size:14.5px}
+.bhit small{display:block;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--teal)}
+.offst{background:var(--sand);border-radius:10px;padding:8px 10px;margin:8px 0}
+.offst.ok{background:var(--tealbg);color:#115e57;font-weight:600}

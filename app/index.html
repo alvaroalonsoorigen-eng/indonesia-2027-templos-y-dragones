@@ -12,17 +12,19 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icono-180.png">
-<link rel="stylesheet" href="app.css?v=6eb3a577">
+<link rel="stylesheet" href="app.css?v=a49496cf">
 </head>
 <body>
 <aside class="side" aria-label="Menú">
   <div class="brand"><img src="logo-128.png" alt=""><div><b>Indonesia 2027</b><small>26 abr a 10 may</small></div></div>
+  <button type="button" class="sbusca" data-busca><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Buscar en el viaje</button>
   <nav class="snav" id="snav"></nav>
   <button type="button" class="syncpill" data-open="sync"><i class="dot"></i><span class="synctxt">Comprobando…</span></button>
 </aside>
 <header class="top">
   <div class="topl"><img class="toplogo" src="favicon-64.png" alt=""><div class="toptitle" id="toptitle">Indonesia 2027</div></div>
-  <button type="button" class="syncbtn" data-open="sync" aria-label="Guardar para los dos"><i class="dot"></i><span class="synccorto">…</span></button>
+  <div class="topr"><button type="button" class="iconbtn" data-busca aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  <button type="button" class="syncbtn" data-open="sync" aria-label="Guardar para los dos"><i class="dot"></i><span class="synccorto">…</span></button></div>
 </header>
 <main id="app" tabindex="-1"></main>
 <nav class="tabs" id="tabs" aria-label="Pantallas"></nav>
@@ -43,6 +45,6 @@
   <div class="v-cap"></div>
 </div>
 <div class="toast" id="toast" hidden></div>
-<script src="app.js?v=6eb3a577"></script>
+<script src="app.js?v=a49496cf"></script>
 </body>
 </html>

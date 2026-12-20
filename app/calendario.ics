@@ -1,0 +1,197 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Indonesia 2027//ES
+X-WR-CALNAME:Indonesia 2027
+BEGIN:VEVENT
+UID:c-cita-en-vacunacion-internacional@indonesia2027
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270115
+SUMMARY:Indonesia: Cita en vacunación internacional
+DESCRIPTION:En Sanidad Exterior de Zaragoza\, de 4 a 8 semanas antes. Hepatitis A\, tétanos y fiebre tifoidea\; preguntar por la rabia por los monos de templos y bosques.
+BEGIN:VALARM
+TRIGGER:-P2D
+ACTION:DISPLAY
+DESCRIPTION:Cita en vacunación internacional
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c-operador-para-bromo-y-cruce-a-bali@indonesia2027
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270201
+SUMMARY:Indonesia: Operador para Bromo y cruce a Bali
+DESCRIPTION:Un solo operador para el coche desde Surabaya\, el jeep del amanecer y el traslado al ferry (y el Ijen en la opción 2). Reservar pronto por el festivo del 1 de mayo.
+BEGIN:VALARM
+TRIGGER:-P2D
+ACTION:DISPLAY
+DESCRIPTION:Operador para Bromo y cruce a Bali
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c-vuelo-interno-yakarta-a-yogyakarta@indonesia2027
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270201
+SUMMARY:Indonesia: Vuelo interno Yakarta a Yogyakarta
+DESCRIPTION:27 de abril\, a partir de 2 horas después de la llegada del vuelo largo. Garuda\, Batik o Citilink.
+BEGIN:VALARM
+TRIGGER:-P2D
+ACTION:DISPLAY
+DESCRIPTION:Vuelo interno Yakarta a Yogyakarta
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c-entradas-de-borobudur-con-subida-al-temp@indonesia2027
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270301
+SUMMARY:Indonesia: Entradas de Borobudur con subida al templo
+DESCRIPTION:La subida tiene cupo diario y se reserva en la web oficial de Borobudur. Incluye guía y sandalias upanat.
+BEGIN:VALARM
+TRIGGER:-P2D
+ACTION:DISPLAY
+DESCRIPTION:Entradas de Borobudur con subida al templo
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c-billetes-de-ave-zaragoza-a-madrid@indonesia2027
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270301
+SUMMARY:Indonesia: Billetes de AVE Zaragoza a Madrid
+DESCRIPTION:Ida el 26 de abril con margen de 3 horas sobre el vuelo y vuelta el 10 de mayo. Comprobar en Renfe cuándo abre la venta.
+BEGIN:VALARM
+TRIGGER:-P2D
+ACTION:DISPLAY
+DESCRIPTION:Billetes de AVE Zaragoza a Madrid
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c-tren-sancaka-yogyakarta-a-surabaya@indonesia2027
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270316
+SUMMARY:Indonesia: Tren Sancaka Yogyakarta a Surabaya
+DESCRIPTION:30 de abril por la mañana. KAI abre la venta 45 días antes: el 16 de marzo\, por la app KAI Access.
+BEGIN:VALARM
+TRIGGER:-P2D
+ACTION:DISPLAY
+DESCRIPTION:Tren Sancaka Yogyakarta a Surabaya
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c-ballet-ramayana-del-28-de-abril@indonesia2027
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270401
+SUMMARY:Indonesia: Ballet Ramayana del 28 de abril
+DESCRIPTION:En Purawisata (todas las noches a las 20:00). Reservar online.
+BEGIN:VALARM
+TRIGGER:-P2D
+ACTION:DISPLAY
+DESCRIPTION:Ballet Ramayana del 28 de abril
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c-barcos-rapidos-de-nusa-penida-y-lembonga@indonesia2027
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270401
+SUMMARY:Indonesia: Barcos rápidos de Nusa Penida y Lembongan
+DESCRIPTION:Sanur a Penida\, Penida a Lembongan y Lembongan a Sanur (opción 1). Con recogida en hotel si se puede.
+BEGIN:VALARM
+TRIGGER:-P2D
+ACTION:DISPLAY
+DESCRIPTION:Barcos rápidos de Nusa Penida y Lembongan
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c-habitacion-de-dia-del-9-de-mayo@indonesia2027
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270401
+SUMMARY:Indonesia: Habitación de día del 9 de mayo
+DESCRIPTION:En Sanur o junto al aeropuerto\, para ducharse antes del vuelo de la noche.
+BEGIN:VALARM
+TRIGGER:-P2D
+ACTION:DISPLAY
+DESCRIPTION:Habitación de día del 9 de mayo
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c-visado-a-la-llegada-electronico-e-voa@indonesia2027
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270410
+SUMMARY:Indonesia: Visado a la llegada electrónico (e-VOA)
+DESCRIPTION:En la web oficial de inmigración de Indonesia (evisa.imigrasi.go.id)\, unos 500.000 rupias por persona\, válido 30 días. Imprimirlo.
+BEGIN:VALARM
+TRIGGER:-P2D
+ACTION:DISPLAY
+DESCRIPTION:Visado a la llegada electrónico (e-VOA)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c-tasa-turistica-de-bali@indonesia2027
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270410
+SUMMARY:Indonesia: Tasa turística de Bali
+DESCRIPTION:150.000 rupias por persona en la web oficial Love Bali. Se enseña el QR al llegar a Bali.
+BEGIN:VALARM
+TRIGGER:-P2D
+ACTION:DISPLAY
+DESCRIPTION:Tasa turística de Bali
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c-esim-y-apps@indonesia2027
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270415
+SUMMARY:Indonesia: eSIM y apps
+DESCRIPTION:eSIM de Telkomsel (la de mejor cobertura en Java y las islas)\, Grab y Gojek para coches\, mapas sin conexión de Java y Bali\, y KAI Access.
+BEGIN:VALARM
+TRIGGER:-P2D
+ACTION:DISPLAY
+DESCRIPTION:eSIM y apps
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c-dinero@indonesia2027
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270415
+SUMMARY:Indonesia: Dinero
+DESCRIPTION:Tarjeta sin comisión de cambio para cada uno y otra de reserva. Avisar al banco de fechas y destino. Algo de efectivo en rupias para las islas.
+BEGIN:VALARM
+TRIGGER:-P2D
+ACTION:DISPLAY
+DESCRIPTION:Dinero
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c-declaracion-de-llegada-all-indonesia@indonesia2027
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270424
+SUMMARY:Indonesia: Declaración de llegada (All Indonesia)
+DESCRIPTION:Formulario de aduanas y salud en la web o app oficial All Indonesia\, en los 3 días antes de llegar. Guardar el QR.
+BEGIN:VALARM
+TRIGGER:-P2D
+ACTION:DISPLAY
+DESCRIPTION:Declaración de llegada (All Indonesia)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c-papeles-en-el-movil-y-en-papel@indonesia2027
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270424
+SUMMARY:Indonesia: Papeles en el móvil y en papel
+DESCRIPTION:Pasaportes\, e-VOA\, seguro\, vuelos\, hoteles y tren. Copia en la nube y una impresa.
+BEGIN:VALARM
+TRIGGER:-P2D
+ACTION:DISPLAY
+DESCRIPTION:Papeles en el móvil y en papel
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c-botiquin-y-equipo@indonesia2027
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270424
+SUMMARY:Indonesia: Botiquín y equipo
+DESCRIPTION:Repelente con DEET\, crema solar respetuosa con el coral\, antidiarreico\, sales\, frontal para el Bromo\, chaqueta para los 2.000 metros y escarpines.
+BEGIN:VALARM
+TRIGGER:-P2D
+ACTION:DISPLAY
+DESCRIPTION:Botiquín y equipo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

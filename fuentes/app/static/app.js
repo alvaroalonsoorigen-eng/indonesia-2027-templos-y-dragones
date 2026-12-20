@@ -23,15 +23,16 @@
     function quien() { try { return localStorage.getItem(LS.quien) || ''; } catch (e) { return ''; } }
     function dec(b) { return decodeURIComponent(escape(atob(b.replace(/\n/g, '')))); }
     function enc(t) { return btoa(unescape(encodeURIComponent(t))); }
-    var vacio = { version: 1, checks: {}, pendientes: [], prefs: {} };
+    var vacio = { version: 1, checks: {}, pendientes: [], prefs: {}, reservas: {} };
     var base = lee(LS.est, vacio), cola = lee(LS.cola, []), ocupado = false, ultimo = null, st = { t: 'Comprobando…', c: 'wait' };
     var oyentes = [];
     function aplica(e, op) {
-      e = JSON.parse(JSON.stringify(e || vacio)); e.checks = e.checks || {}; e.pendientes = e.pendientes || []; e.prefs = e.prefs || {};
+      e = JSON.parse(JSON.stringify(e || vacio)); e.checks = e.checks || {}; e.pendientes = e.pendientes || []; e.prefs = e.prefs || {}; e.reservas = e.reservas || {};
       if (op.t === 'check') { if (op.v) e.checks[op.k] = op.quando || 1; else delete e.checks[op.k]; }
       else if (op.t === 'p+') { if (!e.pendientes.some(function (x) { return x.id === op.x.id; })) e.pendientes.push(op.x); }
       else if (op.t === 'p-') { e.pendientes = e.pendientes.filter(function (x) { return x.id !== op.id; }); delete e.checks['p:' + op.id]; }
       else if (op.t === 'set') { e.prefs[op.k] = op.v; }
+      else if (op.t === 'res') { e.reservas[op.id] = op.v; }
       return e;
     }
     function estado() { return cola.reduce(aplica, base); }
@@ -194,7 +195,10 @@
     h += '<div class="chips" style="margin-top:12px">' + d.chips.map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join('') + '</div>';
     h += '<div class="dlay"><div><div class="card"><ul class="tl">' + d.franjas.map(function (f) { return '<li><span class="h">' + esc(f.h) + '</span><p>' + esc(f.t) + '</p></li>'; }).join('') + '</ul></div>';
     if (d.galeria.length) h += '<div class="sec"><h2>Para reconocer los sitios</h2></div><div class="gal">' + d.galeria.map(function (g, k) { return '<button type="button" data-ver="' + (k + 1) + '"><img src="' + img(g.f) + '" alt="' + esc(g.t) + '" loading="lazy"><span>' + esc(g.t) + '</span></button>'; }).join('') + '</div>';
-    h += '</div><div class="aside infos">' + d.info.map(function (x) { return '<div class="card info"><h4>' + esc(x.h) + '</h4><p>' + esc(x.t) + '</p></div>'; }).join('') + '</div></div>';
+    h += '</div><div class="aside infos">' + d.info.map(function (x) {
+      var ho = x.h === 'Alojamiento' ? V.hoteles.filter(function (y) { return x.t.indexOf(y.nombre) === 0; })[0] : null;
+      return '<div class="card info"><h4>' + esc(x.h) + '</h4><p>' + esc(x.t) + '</p>' + (ho ? '<div class="row" style="margin-top:10px"><button type="button" class="btn small ghost" data-taxi="' + esc(ho.nombre) + '">Para el taxi</button><button type="button" class="btn small ghost" data-res="h-' + slugi(ho.nombre) + '">Reserva</button></div>' : '') + '</div>';
+    }).join('') + '</div></div>';
     h += '<div class="dnav">' + (ant ? '<a class="card" href="#dia/' + ant.n + '"><small>‹ Día ' + ant.n + '</small>' + esc(ant.corto) + '</a>' : '<span></span>') + (sig ? '<a class="card r" href="#dia/' + sig.n + '"><small>Día ' + sig.n + ' ›</small>' + esc(sig.corto) + '</a>' : '') + '</div>';
     return h;
   }
@@ -210,7 +214,7 @@
       h += '<div class="grid g3" style="margin-top:12px">' + V.hoteles.filter(function (x) { return vale(x.noches); }).map(function (x) {
         var nota = x.tags.filter(function (t) { return /Booking/.test(t); })[0];
         return '<article class="card hcard"><div class="ph"><img src="' + img(x.foto) + '" alt="' + esc(x.nombre) + '" loading="lazy">' + (nota ? '<span class="score">' + esc(nota.replace(' en Booking', '')) + '</span>' : '') + '</div><div class="b"><div class="pl">' + esc(x.lugar) + '</div><h3>' + esc(x.nombre) + '</h3><p>' + esc(x.desc) + '</p>' +
-          (x.noches ? '<div class="nights">' + esc(nochesOpcion(x.noches)) + '</div>' : '') + '<div class="links">' + x.links.map(function (l, k) { return '<a class="btn small' + (k ? ' ghost' : ' ghost') + '" href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(l.t) + '</a>'; }).join('') + '</div></div></article>';
+          (x.noches ? '<div class="nights">' + esc(nochesOpcion(x.noches)) + '</div>' : '') + '<div class="chips">' + chipRes('h-' + slugi(x.nombre)) + '</div><div class="links"><button type="button" class="btn small" data-res="h-' + slugi(x.nombre) + '">Reserva</button><button type="button" class="btn small ghost" data-taxi="' + esc(x.nombre) + '">Para el taxi</button>' + x.links.map(function (l, k) { return '<a class="btn small' + (k ? ' ghost' : ' ghost') + '" href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(l.t) + '</a>'; }).join('') + '</div></div></article>';
       }).join('') + '</div>';
     } else {
       h += '<p class="sm mute" style="margin:12px 2px 0">Precio de la habitación para los dos, consultado en Booking el 14 de diciembre de 2026 para vuestras fechas. Confirmadlo al reservar.</p>';
@@ -242,6 +246,7 @@
     var e = DB.estado(), hechas = V.tareas.filter(function (t) { return e.checks[t.k]; }).length, tot = V.tareas.length;
     var h = '<div class="fade"><div class="card pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="font-size:19px">Que no se nos olvide nada</h2><b>' + hechas + ' de ' + tot + '</b></div><div class="bar"><i style="width:' + Math.round(hechas / tot * 100) + '%"></i></div>' +
       '<button type="button" class="syncpill" data-open="sync" style="display:flex;margin-top:12px;border:0;background:var(--sand);border-radius:10px;padding:8px 10px;gap:8px;align-items:center;font-size:12.5px;color:var(--mute);width:100%"><i class="dot"></i><span class="synctxt">' + esc(DB.st().t) + '</span><span style="margin-left:auto;color:var(--teal);font-weight:700">Ajustes</span></button></div>';
+    h += '<a class="btn ghost small" href="calendario.ics" download style="margin-top:12px">Añadir las fechas al calendario del móvil, con avisos</a>';
     h += '<div class="filt" style="margin-top:14px"><button type="button" data-pf="pend" class="' + (planFiltro === 'pend' ? 'on' : '') + '">Pendientes</button><button type="button" data-pf="todo" class="' + (planFiltro === 'todo' ? 'on' : '') + '">Todo</button></div>';
     var grupos = [], idx = {};
     V.tareas.forEach(function (t) {
@@ -255,6 +260,7 @@
       var k = 'p:' + p.id, on = !!e.checks[k];
       return '<li class="task' + (on ? ' done' : '') + '"><button type="button" class="ck' + (on ? ' on' : '') + '" data-k="' + k + '" aria-pressed="' + on + '" aria-label="Marcar: ' + esc(p.txt) + '">' + CK + '</button><div class="task-b"><strong>' + esc(p.txt) + '</strong>' + (p.quien ? '<span class="who">' + esc(p.quien) + '</span>' : '') + '</div><button type="button" class="del" data-del="' + esc(p.id) + '" aria-label="Quitar">×</button></li>';
     }).join('') : '<li class="empty">Lo que se os ocurra y no esté en el calendario.</li>') + '</ul><form class="add" id="addf"><input id="addt" placeholder="Añadir algo por hacer" autocomplete="off" enterkeyhint="done"><button class="btn" type="submit">Añadir</button></form></div>';
+    h += bloqueReservas();
     h += '<div class="sec"><h2>Plan antijetlag</h2></div><div class="card"><ul class="tl">' + V.jetlag.map(function (j) { return '<li><span class="h">' + esc(j.cuando) + '</span><p><b>' + esc(j.t) + '.</b> ' + esc(j.d) + '</p></li>'; }).join('') + '</ul></div></div>';
     return h;
   }
@@ -262,7 +268,7 @@
     var h = '<div class="fade"><div class="gtiles">' + V.guia.map(function (g) {
       return '<a class="card gtile" href="#guia/' + g.id + '"><span class="gico">' + g.ico + '</span><div><h3>' + esc(g.t) + '</h3><p>' + esc(g.res) + '</p></div><span class="gar">›</span></a>';
     }).join('') + '</div>';
-    h += '<div class="card pad" style="margin-top:16px"><div class="eyebrow">Instalarla en el móvil</div><h3 style="margin:6px 0">Funciona sin conexión</h3><p class="sm" style="margin:0">iPhone: en Safari, botón Compartir y «Añadir a pantalla de inicio». Android: menú de Chrome e «Instalar aplicación». Abridla una vez con conexión y luego va sin internet.</p></div>';
+    h += '<div class="card pad" style="margin-top:16px"><div class="eyebrow">Instalarla en el móvil</div><h3 style="margin:6px 0">Funciona sin conexión</h3><p class="sm offst" id="offst">Comprobando si ya funciona sin conexión en este dispositivo…</p><p class="sm" style="margin:0">iPhone: en Safari, botón Compartir y «Añadir a pantalla de inicio». Android: menú de Chrome e «Instalar aplicación». Abridla una vez con conexión y luego va sin internet.</p></div>';
     h += '<a class="card gtile" href="../?web=1" style="margin-top:12px"><span class="gico">🗺️</span><div><h3>Web completa del viaje</h3><p>El documento largo, con mapa y toda la historia.</p></div><span class="gar">›</span></a></div>';
     return h;
   }
@@ -283,6 +289,85 @@
     var i = V.guia.indexOf(g), sig = V.guia[(i + 1) % V.guia.length];
     h += '<div class="dnav"><span></span><a class="card r" href="#guia/' + sig.id + '"><small>Siguiente ›</small>' + esc(sig.t) + '</a></div></div>';
     return h;
+  }
+
+  /* ---------- reservas y presupuesto ---------- */
+  var EUR_IDR = 20500;
+  function listaReservas() {
+    var o = opcion(), L = [
+      { id: 'vuelo', t: 'Vuelo Madrid a Yakarta y Bali a Madrid', g: 'Vuelos', d: 'Iberia y Qatar en Trip.com, 2 personas' },
+      { id: 'vuelo-yogya', t: 'Vuelo Yakarta a Yogyakarta', g: 'Vuelos', d: '27 de abril' },
+      { id: 'ave', t: 'AVE Zaragoza y Madrid, ida y vuelta', g: 'Transporte', d: '26 de abril y 10 de mayo' },
+      { id: 'tren', t: 'Tren Sancaka Yogyakarta a Surabaya', g: 'Transporte', d: '30 de abril, app KAI Access' },
+      { id: 'operador', t: 'Operador del Bromo y cruce a Bali', g: 'Transporte', d: o === 'c' ? 'Coche, jeep del amanecer, Ijen y ferry' : 'Coche, jeep del amanecer y ferry' },
+      { id: 'barcos', t: 'Barcos rápidos a Nusa Penida' + (o === 'd' ? ' y Lembongan' : ''), g: 'Transporte', d: 'Desde Sanur' }
+    ];
+    V.hoteles.filter(function (h) { return vale(h.noches); }).forEach(function (h) { L.push({ id: 'h-' + slugi(h.nombre), t: h.nombre, g: 'Hoteles', d: h.lugar, hotel: h }); });
+    L.push({ id: 'borobudur', t: 'Entradas de Borobudur con subida', g: 'Entradas y extras', d: 'Cupo diario' });
+    L.push({ id: 'ramayana', t: 'Ballet Ramayana', g: 'Entradas y extras', d: '28 de abril, 20:00' });
+    L.push({ id: 'seguro', t: 'Seguro de viaje', g: 'Entradas y extras', d: 'Asistencia médica y evacuación' });
+    L.push({ id: 'esim', t: 'eSIM con red Telkomsel', g: 'Entradas y extras', d: 'Una por móvil' });
+    return L;
+  }
+  function slugi(t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function res(id) { return DB.estado().reservas[id] || {}; }
+  function aEuros(x) { var n = parseFloat(String(x.importe || '').replace(',', '.')); if (!n) return 0; return x.moneda === 'IDR' ? n / EUR_IDR : n; }
+  function eur(n) { return Math.round(n).toLocaleString('es-ES') + ' €'; }
+  var ESTADOS = { pendiente: ['Por reservar', ''], reservado: ['Reservado', 't'], pagado: ['Pagado', 't'], no: ['No hace falta', ''] };
+  function chipRes(id) { var x = res(id), e = ESTADOS[x.estado || 'pendiente']; return '<span class="chip ' + e[1] + '">' + e[0] + (x.loc ? ' · ' + esc(x.loc) : '') + '</span>'; }
+  function bloqueReservas() {
+    var L = listaReservas(), total = 0, hechas = 0, grupos = {};
+    L.forEach(function (x) { var y = res(x.id); total += aEuros(y); if (y.estado === 'reservado' || y.estado === 'pagado' || y.estado === 'no') hechas++; (grupos[x.g] = grupos[x.g] || []).push(x); });
+    var h = '<div class="sec"><h2>Reservas y presupuesto</h2></div><div class="kpis" style="grid-template-columns:1fr 1fr;margin-top:0"><div class="card kpi"><b>' + hechas + '/' + L.length + '</b><span>cerradas</span><div class="bar"><i style="width:' + Math.round(hechas / L.length * 100) + '%"></i></div></div><div class="card kpi"><b>' + eur(total) + '</b><span>gastado hasta ahora, los dos</span></div></div>';
+    Object.keys(grupos).forEach(function (g) {
+      h += '<div class="groupt">' + g + '</div><div class="card"><ul class="tasks">' + grupos[g].map(function (x) {
+        var y = res(x.id), e = aEuros(y);
+        return '<li class="task rrow" data-res="' + x.id + '"><span class="rico ' + (ESTADOS[y.estado || 'pendiente'][1] ? 'on' : '') + '">' + (y.estado === 'no' ? '×' : ESTADOS[y.estado || 'pendiente'][1] ? '✓' : '') + '</span><div class="task-b"><strong>' + esc(x.t) + '</strong><span class="who">' + esc(x.d) + '</span><div class="chips" style="margin-top:5px">' + chipRes(x.id) + (e ? '<span class="chip">' + eur(e) + '</span>' : '') + '</div></div><span class="gar">›</span></li>';
+      }).join('') + '</ul></div>';
+    });
+    return h + '<p class="sm mute" style="margin:8px 2px 0">Tocad cada línea para apuntar el localizador y lo pagado. Las rupias se pasan a euros a 20.500 por euro.</p>';
+  }
+  function hojaReserva(id) {
+    var x = listaReservas().filter(function (y) { return y.id === id; })[0]; if (!x) return;
+    var y = res(id);
+    $('#sheetBody').innerHTML = '<div class="eyebrow">' + esc(x.g) + '</div><h2 id="sheetTitle">' + esc(x.t) + '</h2><p class="sm mute" style="margin:0 0 12px">' + esc(x.d) + '</p>' +
+      '<label class="sm mute" for="rEst">Estado</label><select class="field" id="rEst"><option value="pendiente">Por reservar</option><option value="reservado">Reservado</option><option value="pagado">Pagado</option><option value="no">No hace falta</option></select>' +
+      '<label class="sm mute" for="rLoc">Localizador o número de reserva</label><input class="field" id="rLoc" autocomplete="off">' +
+      '<div class="row" style="flex-wrap:nowrap"><div style="flex:2"><label class="sm mute" for="rImp">Importe total</label><input class="field" id="rImp" type="number" inputmode="decimal" step="0.01"></div><div style="flex:1"><label class="sm mute" for="rMon">Moneda</label><select class="field" id="rMon"><option>EUR</option><option>IDR</option></select></div></div>' +
+      '<label class="sm mute" for="rNota">Nota (horario, quién lo tiene, cancelación…)</label><textarea class="field" id="rNota" rows="2"></textarea>' +
+      '<div class="row"><button type="button" class="btn" id="rOk">Guardar</button>' + (x.hotel ? '<button type="button" class="btn ghost" data-taxi="' + esc(x.hotel.nombre) + '">Enseñar al conductor</button>' : '') + '<button type="button" class="btn ghost" data-close>Cerrar</button></div>' +
+      (y.t ? '<p class="sm mute" style="margin-top:10px">Último cambio: ' + new Date(y.t).toLocaleString('es-ES') + (y.quien ? ', ' + esc(y.quien) : '') + '</p>' : '');
+    $('#rEst').value = y.estado || 'pendiente'; $('#rLoc').value = y.loc || ''; $('#rImp').value = y.importe || ''; $('#rMon').value = y.moneda || 'EUR'; $('#rNota').value = y.nota || '';
+    $('#sheet').hidden = false;
+    $('#rOk').onclick = function () { DB.op({ t: 'res', id: id, v: { estado: $('#rEst').value, loc: $('#rLoc').value.trim(), importe: $('#rImp').value, moneda: $('#rMon').value, nota: $('#rNota').value.trim(), t: Date.now(), quien: DB.quien() } }); cierraSheet(); toast('Reserva guardada'); };
+  }
+
+  /* ---------- modo taxista ---------- */
+  function taxista(nombre) {
+    var h = V.hoteles.filter(function (x) { return x.nombre === nombre; })[0]; if (!h) return;
+    var zona = h.lugar.split('·').map(function (s) { return s.trim(); });
+    var q = encodeURIComponent(h.nombre + ', ' + zona[0]);
+    $('#sheetBody').innerHTML = '<div class="taxi"><div class="eyebrow">Enseñad esta pantalla al conductor</div><p class="taxi-f">Tolong antar saya ke:</p><p class="taxi-n">' + esc(h.nombre) + '</p><p class="taxi-z">' + esc(zona.join(', ')) + '</p><p class="sm mute">«Por favor, lléveme a». Si el conductor no lo conoce, abrid el mapa y enseñádselo.</p></div>' +
+      '<div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + q + '">Abrir en Google Maps</a><button type="button" class="btn ghost" data-close>Cerrar</button></div>';
+    $('#sheet').hidden = false;
+  }
+
+  /* ---------- buscador ---------- */
+  function abreBusca() {
+    $('#sheetBody').innerHTML = '<h2 id="sheetTitle">Buscar en el viaje</h2><input class="field" id="bq" type="search" placeholder="Bromo, visado, ferry, mantas…" autocomplete="off" enterkeyhint="search"><div id="bres" class="bres"></div>';
+    $('#sheet').hidden = false; var i = $('#bq'); setTimeout(function () { i.focus(); }, 50);
+    i.oninput = function () { pintaBusca(i.value); };
+  }
+  function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function pintaBusca(q) {
+    q = norm(q.trim()); var out = [];
+    if (q.length >= 2) {
+      O().dias.forEach(function (d) { var txt = [d.titulo, d.chips.join(' '), d.franjas.map(function (f) { return f.t; }).join(' '), d.info.map(function (f) { return f.t; }).join(' '), d.galeria.map(function (g) { return g.t; }).join(' ')].join(' '); if (norm(txt).indexOf(q) >= 0) out.push({ h: '#dia/' + d.n, e: 'Día ' + d.n + ' · ' + corto(d.fecha), t: d.titulo }); });
+      V.guia.forEach(function (g) { var txt = [g.t, g.res, (g.hacer || []).join(' '), (g.ojo || []).join(' '), (g.datos || []).map(function (x) { return x.join(' '); }).join(' '), (g.platos || []).map(function (x) { return x.join(' '); }).join(' ')].join(' '); if (norm(txt).indexOf(q) >= 0) out.push({ h: '#guia/' + g.id, e: 'Guía', t: g.t }); });
+      V.hoteles.forEach(function (x) { if (norm(x.nombre + ' ' + x.lugar + ' ' + x.desc).indexOf(q) >= 0) out.push({ h: '#dormir', e: 'Hotel', t: x.nombre }); });
+      V.tareas.forEach(function (x) { if (norm(x.t + ' ' + x.d).indexOf(q) >= 0) out.push({ h: '#plan', e: 'Plan · ' + x.cuando, t: x.t }); });
+    }
+    $('#bres').innerHTML = q.length < 2 ? '<p class="sm mute">Escribid al menos dos letras.</p>' : out.length ? out.slice(0, 30).map(function (x) { return '<a class="bhit" href="' + x.h + '" data-close><small>' + esc(x.e) + '</small>' + esc(x.t) + '</a>'; }).join('') : '<p class="sm mute">Nada con esa palabra.</p>';
   }
 
   /* ---------- hoja de ajustes ---------- */
@@ -325,6 +410,7 @@
     else if (scr === 'dias') html = pDias(); else if (scr === 'dormir') html = pDormir(); else if (scr === 'vuelos') html = pVuelos();
     else if (scr === 'plan') html = pPlan(); else if (scr === 'guia') html = p[1] ? pFicha(p[1]) : pGuia(); else { scr = 'hoy'; html = pHoy(); }
     $('#app').innerHTML = html; pintaNav(scr);
+    var off = $('#offst'); if (off && window.caches) caches.keys().then(function (k) { var ok = k.some(function (x) { return x.indexOf('indo27-') === 0; }); off.textContent = ok ? '✓ Lista: en este dispositivo ya funciona sin conexión.' : 'Todavía no está guardada para usar sin conexión: abridla una vez con internet.'; off.className = 'sm offst ' + (ok ? 'ok' : ''); });
     var d = p[0] === 'dia' ? O().dias.filter(function (x) { return x.n === +p[1]; })[0] : null;
     var gf = scr === 'guia' && p[1] ? V.guia.filter(function (x) { return x.id === p[1]; })[0] : null;
     $('#toptitle').textContent = d ? 'Día ' + d.n + ' · ' + d.corto : gf ? gf.t : scr === 'hoy' ? 'Indonesia 2027' : TIT[scr];
@@ -343,10 +429,13 @@
     var op = t.closest('[data-opcion]'); if (op) { DB.op({ t: 'set', k: 'opcion', v: op.getAttribute('data-opcion') }); return; }
     var dm = t.closest('[data-dormir]'); if (dm) { dormirVista = dm.getAttribute('data-dormir'); repinta(); return; }
     var pf = t.closest('[data-pf]'); if (pf) { planFiltro = pf.getAttribute('data-pf'); repinta(); return; }
+    var rs = t.closest('[data-res]'); if (rs) { hojaReserva(rs.getAttribute('data-res')); return; }
+    var tx = t.closest('[data-taxi]'); if (tx) { taxista(tx.getAttribute('data-taxi')); return; }
+    if (t.closest('[data-busca]')) { abreBusca(); return; }
     var tb = t.closest('.task-b'); if (tb && tb.querySelector('p')) { tb.classList.toggle('abierta'); return; }
     var vr = t.closest('[data-ver]'); if (vr) { ver(+vr.getAttribute('data-ver')); return; }
     if (t.closest('[data-open="sync"]')) { abreSync(); return; }
-    if (t.closest('[data-close]')) { cierraSheet(); return; }
+    if (t.closest('[data-close]')) { cierraSheet(); if (t.closest('a[href]')) return; return; }
     if (t.closest('.v-close')) { cierraVer(); return; }
     if (t.closest('.v-prev')) { ver(vi - 1); return; }
     if (t.closest('.v-next')) { ver(vi + 1); return; }

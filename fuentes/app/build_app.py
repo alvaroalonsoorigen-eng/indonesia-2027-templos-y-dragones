@@ -16,6 +16,20 @@ json.dump({'name': 'Indonesia 2027', 'short_name': 'Indonesia 27', 'start_url': 
            'icons': [{'src': 'icono-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icono-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any'}, {'src': 'icono-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]},
           open(os.path.join(SAL, 'manifest.webmanifest'), 'w'), ensure_ascii=False)
 
+# calendario con las tareas que tienen fecha, cada una con aviso dos días antes
+import re as _re
+MES = {'enero': 1, 'febrero': 2, 'marzo': 3, 'abril': 4, 'mayo': 5}
+Vc = json.load(open(os.path.join(SAL, 'viaje.json')))
+ev = []
+for t in Vc['tareas']:
+    w = t['cuando'].lower(); m = _re.match(r'(\d+) de (\w+)', w)
+    if m: f = '2027%02d%02d' % (MES[m.group(2)], int(m.group(1)))
+    elif 'antes de salir' in w: f = '20270424'
+    else: continue
+    desc = t['d'].replace(',', '\\,').replace(';', '\\;')
+    ev.append('BEGIN:VEVENT\r\nUID:%s@indonesia2027\r\nDTSTAMP:20261220T000000Z\r\nDTSTART;VALUE=DATE:%s\r\nSUMMARY:Indonesia: %s\r\nDESCRIPTION:%s\r\nBEGIN:VALARM\r\nTRIGGER:-P2D\r\nACTION:DISPLAY\r\nDESCRIPTION:%s\r\nEND:VALARM\r\nEND:VEVENT' % (t['k'].replace(':', '-'), f, t['t'], desc, t['t']))
+open(os.path.join(SAL, 'calendario.ics'), 'w', newline='').write('BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Indonesia 2027//ES\r\nX-WR-CALNAME:Indonesia 2027\r\n' + '\r\n'.join(ev) + '\r\nEND:VCALENDAR\r\n')
+
 # validaciones
 for f in ['index.html', 'app.js', 'app.css', 'viaje.json']:
     t = open(os.path.join(SAL, f)).read()
@@ -28,7 +42,7 @@ for o in V['opciones']:
 
 # version y service worker
 h = hashlib.sha1()
-arch = ['./', 'index.html', 'app.css', 'app.js', 'viaje.json', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'icono-180.png', 'favicon.svg', 'favicon-32.png', 'favicon-64.png', 'logo-128.png'] + ['img/' + f for f in sorted(os.listdir(os.path.join(SAL, 'img')))]
+arch = ['./', 'index.html', 'app.css', 'app.js', 'viaje.json', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'icono-180.png', 'calendario.ics', 'favicon.svg', 'favicon-32.png', 'favicon-64.png', 'logo-128.png'] + ['img/' + f for f in sorted(os.listdir(os.path.join(SAL, 'img')))]
 for a in arch[1:]: h.update(open(os.path.join(SAL, a), 'rb').read())
 ver = h.hexdigest()[:8]
 for f in ['index.html']:
