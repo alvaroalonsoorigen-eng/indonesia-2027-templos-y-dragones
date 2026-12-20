@@ -27,7 +27,7 @@
     var base = lee(LS.est, vacio), cola = lee(LS.cola, []), ocupado = false, ultimo = null, st = { t: 'Comprobando…', c: 'wait' };
     var oyentes = [];
     function aplica(e, op) {
-      e = JSON.parse(JSON.stringify(e || vacio)); e.checks = e.checks || {}; e.pendientes = e.pendientes || []; e.prefs = e.prefs || {}; e.reservas = e.reservas || {};
+      e = JSON.parse(JSON.stringify(e || vacio)); if (!op) { e.checks = e.checks || {}; e.pendientes = e.pendientes || []; e.prefs = e.prefs || {}; e.reservas = e.reservas || {}; return e; } e.checks = e.checks || {}; e.pendientes = e.pendientes || []; e.prefs = e.prefs || {}; e.reservas = e.reservas || {};
       if (op.t === 'check') { if (op.v) e.checks[op.k] = op.quando || 1; else delete e.checks[op.k]; }
       else if (op.t === 'p+') { if (!e.pendientes.some(function (x) { return x.id === op.x.id; })) e.pendientes.push(op.x); }
       else if (op.t === 'p-') { e.pendientes = e.pendientes.filter(function (x) { return x.id !== op.id; }); delete e.checks['p:' + op.id]; }
@@ -35,7 +35,7 @@
       else if (op.t === 'res') { e.reservas[op.id] = op.v; }
       return e;
     }
-    function estado() { return cola.reduce(aplica, base); }
+    function estado() { return cola.reduce(aplica, aplica(base, null)); }
     function hora() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
     function avisa() { oyentes.forEach(function (f) { f(); }); }
     function marca(t, c) { st = { t: t, c: c }; $$('.synccorto').forEach(function (x) { x.textContent = c === 'ok' ? 'Guardado' : c === 'err' ? 'Error' : /Guardando/.test(t) ? 'Guardando' : /Pendiente/.test(t) ? 'Pendiente' : /Comprobando/.test(t) ? '…' : 'Sin conectar'; }); $$('.synctxt').forEach(function (x) { x.textContent = t; }); $$('.dot').forEach(function (d) { d.className = 'dot ' + (c || ''); }); }
@@ -310,7 +310,7 @@
     return L;
   }
   function slugi(t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
-  function res(id) { return DB.estado().reservas[id] || {}; }
+  function res(id) { return (DB.estado().reservas || {})[id] || {}; }
   function aEuros(x) { var n = parseFloat(String(x.importe || '').replace(',', '.')); if (!n) return 0; return x.moneda === 'IDR' ? n / EUR_IDR : n; }
   function eur(n) { return Math.round(n).toLocaleString('es-ES') + ' €'; }
   var ESTADOS = { pendiente: ['Por reservar', ''], reservado: ['Reservado', 't'], pagado: ['Pagado', 't'], no: ['No hace falta', ''] };
@@ -463,7 +463,8 @@
     if (m) { try { localStorage.setItem('indo27-token', decodeURIComponent(m[1])); } catch (e) {} history.replaceState(null, '', location.pathname + '#hoy'); setTimeout(function () { toast('Conectado: ya guardáis juntos'); }, 600); }
   })();
   fetch('viaje.json').then(function (r) { return r.json(); }).then(function (j) {
-    V = j; ruta(); DB.carga().then(function () { DB.sube(); });
-  }).catch(function () { $('#app').innerHTML = '<div class="card empty" style="margin-top:20px">No se han podido cargar los datos del viaje. Abrid la app una vez con conexión.</div>'; });
+    V = j; try { ruta(); } catch (e) { console.error(e); }
+    DB.carga().then(function () { DB.sube(); });
+  }, function () { return Promise.reject(); }).catch(function () { $('#app').innerHTML = '<div class="card empty" style="margin-top:20px">No se han podido cargar los datos del viaje. Abrid la app una vez con conexión.</div>'; });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(function () {});
 })();
