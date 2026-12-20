@@ -56,7 +56,7 @@ self.addEventListener('fetch', function (e) {
   var u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
   if (u.pathname.slice(-1) === '/' || u.pathname.slice(-10) === 'index.html' || u.pathname.slice(-10) === 'viaje.json') {
-    e.respondWith(fetch(e.request).then(function (r) { var c = r.clone(); caches.open(CACHE).then(function (k) { k.put(e.request, c); }); return r; }).catch(function () { return caches.match(e.request, { ignoreSearch: true }); }));
+    e.respondWith(fetch(e.request).then(function (r) { var c = r.clone(); caches.open(CACHE).then(function (k) { k.put(u.origin + u.pathname, c); }); return r; }).catch(function () { return caches.match(e.request, { ignoreSearch: true }); }));
     return;
   }
   e.respondWith(caches.match(e.request).then(function (r) { return r || fetch(e.request); }));

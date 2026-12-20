@@ -371,7 +371,7 @@
   }
 
   /* ---------- hoja de ajustes ---------- */
-  function enlaceInv() { return location.origin + location.pathname + '#invita=' + encodeURIComponent(DB.tok()); }
+  function enlaceInv() { return location.origin + location.pathname + '?k=' + encodeURIComponent(DB.tok()); }
   function abreSync() {
     var t = DB.tok();
     var h = '<h2 id="sheetTitle">Guardar para los dos</h2><div class="status"><i class="dot"></i><span class="synctxt">' + esc(DB.st().t) + '</span></div>';
@@ -459,8 +459,21 @@
   DB.on(function () { if (!$('#addt') || document.activeElement !== $('#addt')) repinta(); else pintaNav((location.hash.slice(1).split('/')[0]) || 'hoy'); });
 
   (function () {
-    var m = location.hash.match(/invita=([^&]+)/);
-    if (m) { try { localStorage.setItem('indo27-token', decodeURIComponent(m[1])); } catch (e) {} history.replaceState(null, '', location.pathname + '#hoy'); setTimeout(function () { toast('Conectado: ya guardáis juntos'); }, 600); }
+    // Enlace único: #invita=CLAVE (o ?k=CLAVE). Se guarda la clave y, en iPhone, se deja en la
+    // dirección para que "Añadir a pantalla de inicio" la conserve (allí la app instalada no
+    // comparte memoria con Safari). En Android y ordenador la memoria es compartida.
+    var m = location.hash.match(/invita=([^&]+)/) || location.search.match(/[?&]k=([^&]+)/);
+    var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var instalada = window.navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+    if (m) {
+      var nueva = decodeURIComponent(m[1]), antes = null;
+      try { antes = localStorage.getItem('indo27-token'); localStorage.setItem('indo27-token', nueva); } catch (e) {}
+      var dest = location.pathname + (ios && !instalada ? '?k=' + encodeURIComponent(nueva) : '') + (/invita=/.test(location.hash) ? '#hoy' : (location.hash || '#hoy'));
+      history.replaceState(null, '', dest);
+      if (antes !== nueva) setTimeout(function () { toast(ios && !instalada ? 'Conectado. Para tenerla como app: Compartir y "Añadir a pantalla de inicio"' : 'Conectado: ya guardáis juntos'); }, 600);
+    }
+    // En iPhone, sin el manifiesto la app instalada abre la dirección actual, con la clave dentro.
+    if (ios && !instalada && /[?&]k=/.test(location.search)) { var mf = document.querySelector('link[rel="manifest"]'); if (mf) mf.remove(); }
   })();
   fetch('viaje.json').then(function (r) { return r.json(); }).then(function (j) {
     V = j; try { ruta(); } catch (e) { console.error(e); }
