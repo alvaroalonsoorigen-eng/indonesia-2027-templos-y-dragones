@@ -327,3 +327,9 @@ main{padding:6px 16px calc(96px + var(--safe-b));max-width:1180px;margin:0 auto;
   .dcard .chips{display:none}
   .stop{width:150px}
 }
+
+/* ---------- logo y estado en la cabecera móvil ---------- */
+.topl{display:flex;align-items:center;gap:10px;min-width:0}
+.toplogo{width:30px;height:30px;border-radius:8px;flex:none}
+.syncbtn{width:auto;padding:0 12px 0 10px;gap:7px;display:flex;align-items:center;border-radius:999px;height:34px;font-size:12.5px;font-weight:700;color:var(--mute)}
+@media (min-width:900px){.toplogo{display:none}}

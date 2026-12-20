@@ -37,7 +37,7 @@
     function estado() { return cola.reduce(aplica, base); }
     function hora() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
     function avisa() { oyentes.forEach(function (f) { f(); }); }
-    function marca(t, c) { st = { t: t, c: c }; $$('.synctxt').forEach(function (x) { x.textContent = t; }); $$('.dot').forEach(function (d) { d.className = 'dot ' + (c || ''); }); }
+    function marca(t, c) { st = { t: t, c: c }; $$('.synccorto').forEach(function (x) { x.textContent = c === 'ok' ? 'Guardado' : c === 'err' ? 'Error' : /Guardando/.test(t) ? 'Guardando' : /Pendiente/.test(t) ? 'Pendiente' : /Comprobando/.test(t) ? '…' : 'Sin conectar'; }); $$('.synctxt').forEach(function (x) { x.textContent = t; }); $$('.dot').forEach(function (d) { d.className = 'dot ' + (c || ''); }); }
     function resumen() {
       if (!tok()) { marca(cola.length ? 'Sin conectar: ' + cola.length + ' cambios solo aquí' : 'Sin conectar: abrid el enlace de invitación', 'wait'); return; }
       if (cola.length) { marca('Pendiente de subir: ' + cola.length, 'wait'); return; }

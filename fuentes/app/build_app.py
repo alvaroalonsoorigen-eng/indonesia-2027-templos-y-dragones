@@ -7,18 +7,13 @@ if os.path.isdir(os.path.join(SAL, 'img')): shutil.rmtree(os.path.join(SAL, 'img
 subprocess.check_call([sys.executable, os.path.join(H, 'exporta.py')])
 for f in os.listdir(os.path.join(H, 'static')): shutil.copy(os.path.join(H, 'static', f), SAL)
 
-from PIL import Image, ImageDraw
-def icono(n, nombre):
-    im = Image.new('RGB', (n, n), '#0f766e'); d = ImageDraw.Draw(im); s = n / 100
-    d.ellipse([58 * s, 16 * s, 80 * s, 38 * s], fill='#fbbf77')
-    d.polygon([(12 * s, 80 * s), (42 * s, 34 * s), (50 * s, 40 * s), (58 * s, 34 * s), (88 * s, 80 * s)], fill='#ffffff')
-    d.polygon([(42 * s, 34 * s), (50 * s, 40 * s), (58 * s, 34 * s), (54 * s, 46 * s), (46 * s, 46 * s)], fill='#e8603c')
-    d.rectangle([0, 80 * s, n, n], fill='#14b8a6')
-    im.save(os.path.join(SAL, nombre))
-icono(192, 'icono-192.png'); icono(512, 'icono-512.png'); icono(180, 'icono-180.png')
+sys.path.insert(0, H)
+import logo
+logo.genera(SAL)
+open(os.path.join(SAL, 'favicon.svg'), 'w').write(logo.SVG)
 json.dump({'name': 'Indonesia 2027', 'short_name': 'Indonesia 27', 'start_url': './#hoy', 'scope': './', 'display': 'standalone',
            'background_color': '#f7f6f2', 'theme_color': '#0f766e', 'lang': 'es',
-           'icons': [{'src': 'icono-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icono-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any maskable'}]},
+           'icons': [{'src': 'icono-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icono-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any'}, {'src': 'icono-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]},
           open(os.path.join(SAL, 'manifest.webmanifest'), 'w'), ensure_ascii=False)
 
 # validaciones
@@ -33,7 +28,7 @@ for o in V['opciones']:
 
 # version y service worker
 h = hashlib.sha1()
-arch = ['./', 'index.html', 'app.css', 'app.js', 'viaje.json', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'icono-180.png'] + ['img/' + f for f in sorted(os.listdir(os.path.join(SAL, 'img')))]
+arch = ['./', 'index.html', 'app.css', 'app.js', 'viaje.json', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'icono-180.png', 'favicon.svg', 'favicon-32.png', 'favicon-64.png', 'logo-128.png'] + ['img/' + f for f in sorted(os.listdir(os.path.join(SAL, 'img')))]
 for a in arch[1:]: h.update(open(os.path.join(SAL, a), 'rb').read())
 ver = h.hexdigest()[:8]
 for f in ['index.html']:
