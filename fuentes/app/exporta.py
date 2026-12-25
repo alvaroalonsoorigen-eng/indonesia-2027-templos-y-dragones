@@ -50,11 +50,12 @@ for st in soup.select('#alternativas .alt-stop'):
       'desc':T(c.select_one('.alt-why')),'aviso':T(c.select_one('.alt-aviso')),'nota':T(c.select_one('.alt-score')),'meta':T(c.select_one('.alt-meta')),'foto':key(c.select_one('img')),'u':c['href']} for c in st.select('.alt-card')]})
 vuelos=[]
 for c in soup.select('.fx-card'):
+    if not visible(c): continue
     legs=[]
     for l in c.select('.fx-leg'):
         p=l.select('.fx-pt'); 
-        legs.append({'tipo':T(l.select_one('.fx-lbl')),'sale':{'h':T(p[0].b),'c':T(p[0].span),'d':T(p[0].small)},'escala':T(l.select_one('.fx-esc')),'llega':{'h':T(p[1].b),'c':T(p[1].span),'d':T(p[1].small)}})
-    vuelos.append({'nombre':T(c.select_one('h4')),'tag':T(c.select_one('.fx-tag')),'via':T(c.select_one('.fx-via')),'precio':T(c.select_one('.fx-price')).split(' ')[0],'legs':legs,'chips':[T(x) for x in c.select('.fx-chips span')],'nota':T(c.select_one('.fx-note'))})
+        legs.append({'tipo':T(l.select_one('.fx-lbl')),'sale':{'h':T(p[0].b),'c':T(p[0].span),'d':T(p[0].small)},'escala':T(l.select_one('.fx-esc')),'llega':{'h':T(p[1].b),'c':T(p[1].span),'d':T(p[1].small)},'luego':T(l.find_next_sibling()) if l.find_next_sibling() and 'fx-lay' in (l.find_next_sibling().get('class') or []) else ''})
+    vuelos.append({'nombre':T(c.select_one('h4')),'tag':T(c.select_one('.fx-tag')),'via':T(c.select_one('.fx-via')),'precio':T(c.select_one('.fx-price')).split(' ')[0] if c.select_one('.fx-price') else '','legs':legs,'chips':[T(x) for x in c.select('.fx-chips span')],'nota':T(c.select_one('.fx-note'))})
 ve=soup.select_one('#seccion-vuelo-elegido')
 elegido={'resumen':T(ve.select_one('.section-head p')),'bloques':[{'t':T(g.select_one('h3')),'p':[T(p) for p in g.select('p')]} for g in ve.select('.guide-grid .guide-card') if visible(g)]}
 tareas=[{'k':li.select_one('.ck')['data-k'],'cuando':T(li.select_one('.when')),'t':T(li.strong),'d':T(li.p)} for li in soup.select('#checklist li')]

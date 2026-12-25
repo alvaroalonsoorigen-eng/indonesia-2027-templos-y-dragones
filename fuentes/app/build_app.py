@@ -28,6 +28,10 @@ for t in Vc['tareas']:
     else: continue
     desc = t['d'].replace(',', '\\,').replace(';', '\\;')
     ev.append('BEGIN:VEVENT\r\nUID:%s@indonesia2027\r\nDTSTAMP:20261220T000000Z\r\nDTSTART;VALUE=DATE:%s\r\nSUMMARY:Indonesia: %s\r\nDESCRIPTION:%s\r\nBEGIN:VALARM\r\nTRIGGER:-P2D\r\nACTION:DISPLAY\r\nDESCRIPTION:%s\r\nEND:VALARM\r\nEND:VEVENT' % (t['k'].replace(':', '-'), f, t['t'], desc, t['t']))
+# los cuatro vuelos, en hora universal para que cada móvil los enseñe en su hora local, con aviso tres horas antes
+for uid, a, b, t in [('v1', '20270426T105000Z', '20270427T001000Z', 'Vuelo Barcelona a Singapur, 12:50'), ('v2', '20270427T043500Z', '20270427T062500Z', 'Vuelo Singapur a Yakarta, 12:35'),
+                     ('v3', '20270509T020500Z', '20270509T044500Z', 'Vuelo Bali a Singapur, 10:05'), ('v4', '20270509T153500Z', '20270510T045500Z', 'Vuelo Singapur a Barcelona, 23:35')]:
+    ev.append('BEGIN:VEVENT\r\nUID:%s@indonesia2027\r\nDTSTAMP:20261225T000000Z\r\nDTSTART:%s\r\nDTEND:%s\r\nSUMMARY:%s\r\nDESCRIPTION:Hora local del aeropuerto de salida\r\nBEGIN:VALARM\r\nTRIGGER:-PT3H\r\nACTION:DISPLAY\r\nDESCRIPTION:%s\r\nEND:VALARM\r\nEND:VEVENT' % (uid, a, b, t.replace(',', '\\,'), t.replace(',', '\\,')))
 open(os.path.join(SAL, 'calendario.ics'), 'w', newline='').write('BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Indonesia 2027//ES\r\nX-WR-CALNAME:Indonesia 2027\r\n' + '\r\n'.join(ev) + '\r\nEND:VCALENDAR\r\n')
 
 # validaciones

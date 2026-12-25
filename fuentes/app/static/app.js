@@ -165,8 +165,7 @@
     h += '<div class="sec"><h2>La ruta</h2><a href="#dias">Día a día</a></div><div class="stops">' + paradas(o).map(function (p) {
       return '<a class="card stop" href="#dia/' + p.n + '"><img src="' + img(p.foto) + '" alt="" loading="lazy"><div><b>' + esc(p.t) + '</b><span>' + esc(p.f) + ' · ' + p.noches + (p.noches === 1 ? ' noche' : ' noches') + '</span></div></a>';
     }).join('') + '</div>';
-    var b = V.vuelos[0];
-    h += '<div class="sec"><h2>Vuelo</h2><a href="#vuelos">Detalles y alternativas</a></div>' + vueloElegidoMini();
+    h += '<div class="sec"><h2>Vuelo</h2><a href="#vuelos">Detalles</a></div>' + vueloElegidoMini();
     return h;
   }
   function paradas(o) {
@@ -182,10 +181,15 @@
       return { n: d.n, t: alt ? alt.parada : V.hoteles[x.h].nombre, f: corto(d.fecha), foto: (o.dias[x.i + 1] && x.i + 1 < hasta ? o.dias[x.i + 1] : d).foto, noches: hasta - x.i };
     });
   }
-  function vueloElegidoMini() {
-    return '<div class="card fl"><div class="fl-h"><div><div class="eyebrow">Billete comprado en Trip.com</div><h3>Iberia y Qatar, por Doha</h3></div><div class="fl-p">872 €<small>por persona</small></div></div>' +
-      legHTML({ tipo: 'Ida', sale: { h: '15:55', c: 'Madrid', d: 'lun 26 abr' }, escala: '3 h en Doha', llega: { h: '15:35', c: 'Yakarta', d: 'mar 27 abr' } }) +
-      legHTML({ tipo: 'Vuelta', sale: { h: '0:35', c: 'Bali', d: 'lun 10 may' }, escala: '3 h 20 min en Doha', llega: { h: '14:15', c: 'Madrid', d: 'lun 10 may' } }) + '</div>';
+  function vueloElegidoMini(entero) {
+    if (entero) return '<div class="grid g2">' + V.vuelos.map(function (v) {
+      return '<div class="card fl pick"><div class="fl-h"><div><div class="eyebrow">Comprado</div><h3>' + esc(v.nombre) + '</h3><div class="sm mute">' + esc(v.via) + '</div></div></div>' +
+        v.legs.map(function (l) { return legHTML(l) + (l.luego ? '<div class="lay">' + esc(l.luego) + '</div>' : ''); }).join('') + '</div>';
+    }).join('') + '</div>';
+    return '<div class="card fl"><div class="fl-h"><div><div class="eyebrow">Billete comprado</div><h3>Barcelona a Yakarta y Bali a Barcelona</h3></div></div>' + V.vuelos.map(function (v) {
+      var a = v.legs[0], b = v.legs[v.legs.length - 1];
+      return legHTML({ tipo: v.nombre, sale: a.sale, escala: v.via.replace('Escala de ', ''), llega: b.llega });
+    }).join('') + '</div>';
   }
   function legHTML(l) {
     return '<div class="leg"><div class="leg-l">' + esc(l.tipo) + '</div><div class="leg-r"><div class="pt"><b>' + esc(l.sale.h) + '</b><span>' + esc(l.sale.c) + '</span><small>' + esc(l.sale.d) + '</small></div>' +
@@ -235,7 +239,7 @@
           (x.noches ? '<div class="nights">' + esc(nochesOpcion(x.noches)) + '</div>' : '') + '<div class="chips">' + chipRes('h-' + slugi(x.nombre)) + '</div><div class="links"><button type="button" class="btn small" data-res="h-' + slugi(x.nombre) + '">Reserva</button><button type="button" class="btn small ghost" data-taxi="' + esc(x.nombre) + '">Para el taxi</button>' + x.links.map(function (l, k) { return '<a class="btn small' + (k ? ' ghost' : ' ghost') + '" href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(l.t) + '</a>'; }).join('') + '</div></div></article>';
       }).join('') + '</div>';
     } else {
-      h += '<p class="sm mute" style="margin:12px 2px 0">Precio de la habitación para los dos, consultado en Booking el 14 de diciembre de 2026 para vuestras fechas. Confirmadlo al reservar.</p>';
+      h += '<p class="sm mute" style="margin:12px 2px 0">Precio de la habitación para los dos, consultado en Booking en diciembre de 2026 para vuestras fechas. Confirmadlo al reservar.</p>';
       V.alternativas.filter(function (a) { return vale(a.cuando); }).forEach(function (a) {
         h += '<div class="stopt"><h3>' + esc(a.parada) + '</h3><span>' + esc(a.cuando) + '</span></div><div class="grid g3">' + a.items.map(function (x) {
           return '<a class="card hcard" href="' + esc(x.u) + '" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="ph"><img src="' + img(x.foto) + '" alt="' + esc(x.nombre) + '" loading="lazy"><span class="score">' + esc(x.nota) + '</span><span class="price">' + esc(x.precio) + '</span></div><div class="b"><div class="pl">' + esc(x.lugar) + '</div><h3>' + esc(x.nombre) + '</h3><p>' + esc(x.desc) + '</p>' + (x.aviso ? '<div class="warn">' + esc(x.aviso) + '</div>' : '') + '<div class="pl">' + esc(x.meta) + ' · Ver en Booking ›</div></div></a>';
@@ -245,13 +249,9 @@
     return h + '</div>';
   }
   function pVuelos() {
-    var h = '<div class="fade"><div class="sec" style="margin-top:6px"><h2>El billete elegido</h2></div>' + vueloElegidoMini().replace('card fl', 'card fl pick');
-    h += '<div class="grid" style="margin-top:12px">' + V.elegido.bloques.map(function (b) { return '<details class="card acc"><summary>' + esc(b.t) + '</summary><div class="in">' + b.p.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div></details>'; }).join('') + '</div>';
-    h += '<p class="sm mute" style="margin:10px 2px">872 € por persona con maleta facturada, precio del 13 de diciembre de 2026. Confirmadlo en Trip.com.</p>';
-    h += '<div class="sec"><h2>Alternativas con una escala</h2></div><p class="sm mute" style="margin:-4px 2px 12px">Precios por persona en Kayak, consultados el 20 de diciembre de 2026. Entrada por Yakarta y vuelta desde Bali.</p><div class="grid g2">' + V.vuelos.map(function (v) {
-      return '<div class="card fl"><div class="fl-h"><div>' + (v.tag ? '<span class="chip c">' + esc(v.tag) + '</span>' : '') + '<h3 style="margin-top:6px">' + esc(v.nombre) + '</h3><div class="sm mute">' + esc(v.via) + '</div></div><div class="fl-p">' + esc(v.precio) + ' €<small>por persona</small></div></div>' +
-        v.legs.map(legHTML).join('') + (v.chips.length ? '<div class="chips" style="margin-top:12px">' + v.chips.map(function (c) { return '<span class="chip">' + esc(c) + '</span>'; }).join('') + '</div>' : '') + (v.nota ? '<div class="fl-note">' + esc(v.nota) + '</div>' : '') + '</div>';
-    }).join('') + '</div></div>';
+    var h = '<div class="fade"><div class="sec" style="margin-top:6px"><h2>Vuestro billete</h2></div>' + vueloElegidoMini(true);
+    h += '<p class="sm mute" style="margin:10px 2px">Horas locales de cada ciudad.</p><div class="row" style="margin:0 0 12px"><button type="button" class="btn small" data-res="vuelo">Apuntar localizador y precio</button><a class="btn small ghost" href="#dia/14">Plan en Singapur</a></div>';
+    h += '<div class="grid">' + V.elegido.bloques.map(function (b) { return '<details class="card acc"><summary>' + esc(b.t) + '</summary><div class="in">' + b.p.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div></details>'; }).join('') + '</div></div>';
     return h;
   }
   function tareaHTML(t, e) {
@@ -313,16 +313,18 @@
   var EUR_IDR = 20500;
   function listaReservas() {
     var o = opcion(), L = [
-      { id: 'vuelo', t: 'Vuelo Madrid a Yakarta y Bali a Madrid', g: 'Vuelos', d: 'Iberia y Qatar en Trip.com, 2 personas' },
-      { id: 'vuelo-yogya', t: 'Vuelo Yakarta a Yogyakarta', g: 'Vuelos', d: '27 de abril' },
-      { id: 'ave', t: 'AVE Zaragoza y Madrid, ida y vuelta', g: 'Transporte', d: '26 de abril y 10 de mayo' },
+      { id: 'vuelo', t: 'Vuelo largo, ida y vuelta', g: 'Vuelos', d: 'Barcelona a Yakarta y Bali a Barcelona, por Singapur' },
+      { id: 'vuelo-yogya', t: 'Vuelo Yakarta a Yogyakarta', g: 'Vuelos', d: '27 de abril, a partir de las 16:30' },
+      { id: 'ave', t: 'Tren Zaragoza y Barcelona, ida y vuelta', g: 'Transporte', d: '26 de abril y 10 de mayo' },
       { id: 'tren', t: 'Tren Sancaka Yogyakarta a Surabaya', g: 'Transporte', d: '30 de abril, app KAI Access' },
       { id: 'operador', t: 'Operador del Bromo y cruce a Bali', g: 'Transporte', d: o === 'c' ? 'Coche, jeep del amanecer, Ijen y ferry' : 'Coche, jeep del amanecer y ferry' },
-      { id: 'barcos', t: 'Barcos rápidos a Nusa Penida' + (o === 'd' ? ' y Lembongan' : ''), g: 'Transporte', d: 'Desde Sanur' }
+      { id: 'barcos', t: 'Barcos rápidos a Nusa Penida' + (o === 'd' ? ' y Lembongan' : ''), g: 'Transporte', d: 'Salida y vuelta en Sanur' },
+      { id: 'coche-dps', t: 'Coche al aeropuerto de Bali', g: 'Transporte', d: '9 de mayo, 7:00, desde Sanur' }
     ];
     V.hoteles.filter(function (h) { return vale(h.noches); }).forEach(function (h) { L.push({ id: 'h-' + slugi(h.nombre), t: h.nombre, g: 'Hoteles', d: h.lugar, hotel: h }); });
     L.push({ id: 'borobudur', t: 'Entradas de Borobudur con subida', g: 'Entradas y extras', d: 'Cupo diario' });
     L.push({ id: 'ramayana', t: 'Ballet Ramayana', g: 'Entradas y extras', d: '28 de abril, 20:00' });
+    L.push({ id: 'cloud-forest', t: 'Cloud Forest de Singapur', g: 'Entradas y extras', d: '9 de mayo, hacia las 17:15' });
     L.push({ id: 'seguro', t: 'Seguro de viaje', g: 'Entradas y extras', d: 'Asistencia médica y evacuación' });
     L.push({ id: 'esim', t: 'eSIM con red Telkomsel', g: 'Entradas y extras', d: 'Una por móvil' });
     return L;

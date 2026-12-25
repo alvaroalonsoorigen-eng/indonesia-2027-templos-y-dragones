@@ -31,7 +31,7 @@ UID:c-vuelo-interno-yakarta-a-yogyakarta@indonesia2027
 DTSTAMP:20261220T000000Z
 DTSTART;VALUE=DATE:20270201
 SUMMARY:Indonesia: Vuelo interno Yakarta a Yogyakarta
-DESCRIPTION:27 de abril\, a partir de 2 horas después de la llegada del vuelo largo. Garuda\, Batik o Citilink.
+DESCRIPTION:27 de abril\, a partir de las 16:30: el vuelo largo aterriza a las 13:25. Garuda\, Batik o Citilink.
 BEGIN:VALARM
 TRIGGER:-P2D
 ACTION:DISPLAY
@@ -51,15 +51,15 @@ DESCRIPTION:Entradas de Borobudur con subida al templo
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:c-billetes-de-ave-zaragoza-a-madrid@indonesia2027
+UID:c-trenes-zaragoza-barcelona@indonesia2027
 DTSTAMP:20261220T000000Z
 DTSTART;VALUE=DATE:20270301
-SUMMARY:Indonesia: Billetes de AVE Zaragoza a Madrid
-DESCRIPTION:Ida el 26 de abril con margen de 3 horas sobre el vuelo y vuelta el 10 de mayo. Comprobar en Renfe cuándo abre la venta.
+SUMMARY:Indonesia: Trenes Zaragoza a Barcelona, ida y vuelta
+DESCRIPTION:Ida el 26 de abril\, llegando a Sants antes de las 9:45. Vuelta el 10 de mayo a partir de las 9:30. Si no hay tren tan temprano\, hotel en Barcelona el domingo 25. Mirad cuándo abre la venta.
 BEGIN:VALARM
 TRIGGER:-P2D
 ACTION:DISPLAY
-DESCRIPTION:Billetes de AVE Zaragoza a Madrid
+DESCRIPTION:Trenes Zaragoza a Barcelona, ida y vuelta
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -90,24 +90,36 @@ BEGIN:VEVENT
 UID:c-barcos-rapidos-de-nusa-penida-y-lembonga@indonesia2027
 DTSTAMP:20261220T000000Z
 DTSTART;VALUE=DATE:20270401
-SUMMARY:Indonesia: Barcos rápidos de Nusa Penida y Lembongan
-DESCRIPTION:Sanur a Penida\, Penida a Lembongan y Lembongan a Sanur (opción 1). Con recogida en hotel si se puede.
+SUMMARY:Indonesia: Barcos rápidos de las islas
+DESCRIPTION:Opción 1: Sanur a Penida el 6 de mayo\, a Lembongan el 7 y a Sanur el 8 hacia las 15:00. Opción 2: Sanur a Penida el 7 y vuelta el 8 hacia las 16:00.
 BEGIN:VALARM
 TRIGGER:-P2D
 ACTION:DISPLAY
-DESCRIPTION:Barcos rápidos de Nusa Penida y Lembongan
+DESCRIPTION:Barcos rápidos de las islas
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:c-habitacion-de-dia-del-9-de-mayo@indonesia2027
+UID:c-coche-al-aeropuerto-del-9-de-mayo@indonesia2027
 DTSTAMP:20261220T000000Z
 DTSTART;VALUE=DATE:20270401
-SUMMARY:Indonesia: Habitación de día del 9 de mayo
-DESCRIPTION:En Sanur o junto al aeropuerto\, para ducharse antes del vuelo de la noche.
+SUMMARY:Indonesia: Coche al aeropuerto de Bali el 9 de mayo
+DESCRIPTION:Pedidlo al hotel de Sanur para las 7:00: el vuelo sale a las 10:05.
 BEGIN:VALARM
 TRIGGER:-P2D
 ACTION:DISPLAY
-DESCRIPTION:Habitación de día del 9 de mayo
+DESCRIPTION:Coche al aeropuerto de Bali el 9 de mayo
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c-entradas-del-cloud-forest@indonesia2027
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270401
+SUMMARY:Indonesia: Entradas del Cloud Forest en Singapur
+DESCRIPTION:Para el 9 de mayo\, hacia las 17:15\, en la web oficial de Gardens by the Bay.
+BEGIN:VALARM
+TRIGGER:-P2D
+ACTION:DISPLAY
+DESCRIPTION:Entradas del Cloud Forest en Singapur
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -192,6 +204,70 @@ BEGIN:VALARM
 TRIGGER:-P2D
 ACTION:DISPLAY
 DESCRIPTION:Botiquín y equipo
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c-tarjeta-de-entrada-a-singapur@indonesia2027
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270507
+SUMMARY:Indonesia: Tarjeta de entrada a Singapur (SG Arrival Card)
+DESCRIPTION:Gratis\, en ica.gov.sg. Se puede rellenar desde el 7 de mayo y hace falta para salir del aeropuerto en la escala.
+BEGIN:VALARM
+TRIGGER:-P2D
+ACTION:DISPLAY
+DESCRIPTION:Tarjeta de entrada a Singapur (SG Arrival Card)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:v1@indonesia2027
+DTSTAMP:20261225T000000Z
+DTSTART:20270426T105000Z
+DTEND:20270427T001000Z
+SUMMARY:Vuelo Barcelona a Singapur\, 12:50
+DESCRIPTION:Hora local del aeropuerto de salida
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Vuelo Barcelona a Singapur\, 12:50
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:v2@indonesia2027
+DTSTAMP:20261225T000000Z
+DTSTART:20270427T043500Z
+DTEND:20270427T062500Z
+SUMMARY:Vuelo Singapur a Yakarta\, 12:35
+DESCRIPTION:Hora local del aeropuerto de salida
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Vuelo Singapur a Yakarta\, 12:35
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:v3@indonesia2027
+DTSTAMP:20261225T000000Z
+DTSTART:20270509T020500Z
+DTEND:20270509T044500Z
+SUMMARY:Vuelo Bali a Singapur\, 10:05
+DESCRIPTION:Hora local del aeropuerto de salida
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Vuelo Bali a Singapur\, 10:05
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:v4@indonesia2027
+DTSTAMP:20261225T000000Z
+DTSTART:20270509T153500Z
+DTEND:20270510T045500Z
+SUMMARY:Vuelo Singapur a Barcelona\, 23:35
+DESCRIPTION:Hora local del aeropuerto de salida
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Vuelo Singapur a Barcelona\, 23:35
 END:VALARM
 END:VEVENT
 END:VCALENDAR

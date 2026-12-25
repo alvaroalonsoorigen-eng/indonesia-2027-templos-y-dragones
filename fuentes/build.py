@@ -2012,6 +2012,7 @@ table.clean-table th {{
 .pl-bali .place-dot {{ background: #86efac; box-shadow: 0 0 0 3px rgba(134, 239, 172, 0.3); }}
 .pl-java .place-dot {{ background: #fbbf24; box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.3); }}
 .pl-flores .place-dot {{ background: #a5b4fc; box-shadow: 0 0 0 3px rgba(165, 180, 252, 0.3); }}
+.pl-singapur .place-dot {{ background: #f0abfc; box-shadow: 0 0 0 3px rgba(240, 171, 252, 0.3); }}
 .pl-espana .place-dot {{ background: #e2e8f0; box-shadow: 0 0 0 3px rgba(226, 232, 240, 0.28); }}
 
 .day-chip-row {{
@@ -2251,6 +2252,8 @@ a.day-chip:hover::after, a.day-chip:focus-visible::after {{ opacity: 1; }}
 .fx-esc span {{ display: inline-block; font-size: .68rem; text-align: center; background: #fff; border: 1px dashed var(--border-light); border-radius: 999px; padding: 3px 8px; max-width: 120px; line-height: 1.2; }}
 .fx-chips {{ display: flex; flex-wrap: wrap; gap: 6px; }}
 .fx-chips span {{ font-size: .7rem; background: #f0fdfa; color: var(--c-teal); border-radius: 999px; padding: 3px 9px; font-weight: 600; }}
+.fx-lay {{ text-align: center; font-size: .78rem; font-weight: 700; color: var(--c-coral-dark, #c2410c); background: #fff7ed; border-radius: 10px; padding: 7px 10px; }}
+.fx-comprado {{ grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }}
 .fx-note {{ font-size: .78rem; color: var(--text-muted); margin: 0; }}
 @media (max-width: 600px) {{ .fx-grid {{ grid-template-columns: 1fr; }} .fx-leg {{ grid-template-columns: 1fr auto 1fr; }} .fx-lbl {{ grid-column: 1 / -1; }} .fx-esc span {{ max-width: 96px; }} }}
 
@@ -2888,12 +2891,12 @@ footer.clean-footer {{
     <span class="hero-kicker">Java y Bali · Expedición en pareja</span>
     <h1>Indonesia entre templos<span class="highlight">&amp; volcanes</span></h1>
     <p class="hero-lead-text">
-      Java de oeste a este y Bali de norte a sur, del 26 de abril al 10 de mayo de 2027. Amanecer sobre Borobudur, los volcanes Merapi y Bromo (y el Ijen en la opción 2), snorkel en Menjangan y el pecio del Liberty, cascadas de Munduk, arrozales de Sidemen, mantas en Nusa Penida y playa en Lembongan.
+      Java de oeste a este y Bali de norte a sur, del 26 de abril al 10 de mayo de 2027. Amanecer sobre Borobudur, los volcanes Merapi y Bromo (y el Ijen en la opción 2), snorkel en Menjangan y el pecio del Liberty, cascadas de Munduk, arrozales de Sidemen, mantas en Nusa Penida, playa en Lembongan y una tarde en Singapur de vuelta.
     </p>
 
     <div class="hero-stats-deck">
-      <div class="stat-chip">Ida: <strong>lunes 26 abril, Madrid 15:55</strong></div>
-      <div class="stat-chip">Vuelta: <strong>lunes 10 mayo, Madrid 14:15</strong></div>
+      <div class="stat-chip">Ida: <strong>lunes 26 abril, Barcelona 12:50</strong></div>
+      <div class="stat-chip">Vuelta: <strong>lunes 10 mayo, Barcelona 6:55</strong></div>
       <div class="stat-chip">Temporada: <strong>Inicio de la estación seca</strong></div>
     </div>
     <a class="hero-route-link" href="#opciones-viaje">Ver el viaje día a día <span aria-hidden="true">&nbsp;↗</span></a>
@@ -3920,27 +3923,28 @@ footer.clean-footer {{
           <div class="section-head">
             <span class="section-tag">Opción 1 · Dos volcanes y playa</span>
             <h2>El viaje día a día</h2>
-            <p>Del 26 de abril al 10 de mayo: 15 días de puerta a puerta y 12 noches en Indonesia. Java de oeste a este con dos volcanes, el Merapi en todoterreno y el amanecer del Bromo, y cruce a Bali el mismo día. Bali de norte a sur hasta las mantas de Nusa Penida, y una noche en la playa de Nusa Lembongan para terminar. Sin el madrugón del Ijen.</p>
+            <p>Del 26 de abril al 10 de mayo: 15 días de puerta a puerta y 12 noches en Indonesia. Java de oeste a este con dos volcanes, el Merapi en todoterreno y el amanecer del Bromo, y cruce a Bali el mismo día. Bali de norte a sur hasta las mantas de Nusa Penida, una noche en la playa de Nusa Lembongan y la última en Sanur, cerca del aeropuerto. De vuelta, una tarde en Singapur. Sin el madrugón del Ijen.</p>
           </div>
-          <article class="day-card-single" id="dia-d-1" data-dia="1" data-title="AVE a Madrid y vuelo a Doha">
-            <div class="day-photo-wrap"><img src="{get_img("zaragoza_delicias")}" alt="AVE a Madrid y vuelo a Doha" loading="lazy"><span class="day-place-tag pl-espana"><span class="place-dot"></span>España</span></div>
+          <article class="day-card-single" id="dia-d-1" data-dia="1" data-title="Tren a Barcelona y vuelo a Singapur">
+            <div class="day-photo-wrap"><img src="{get_img("zaragoza_delicias")}" alt="Tren a Barcelona y vuelo a Singapur" loading="lazy"><span class="day-place-tag pl-espana"><span class="place-dot"></span>España</span></div>
             <div class="day-content-wrap"><div>
               <div class="day-meta-top"><span class="day-date-title">Día 1 · Lunes 26 de abril</span></div>
-              <h3 class="day-headline">AVE a Madrid y despegue hacia Doha</h3>
-              <div class="day-chip-row"><span class="day-chip">AVE a Madrid</span><span class="day-chip">IB391 Madrid a Doha</span></div>
-              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Mañana</span><p class="slot-text">AVE de Zaragoza Delicias a Madrid Atocha (1 h 15 min) y Cercanías a Barajas T4. Estar en el aeropuerto hacia las 13:00.</p></div><div class="day-slot-box"><span class="slot-time">Tarde y noche</span><p class="slot-text">Vuelo IB391 de Iberia a las 15:55, llegada a Doha a las 23:55. En Doha hay que recoger las maletas y volver a facturarlas para el vuelo de Qatar.</p></div></div>
+              <h3 class="day-headline">Tren a Barcelona y vuelo directo a Singapur</h3>
+              <div class="day-chip-row"><span class="day-chip">Tren a Barcelona</span><span class="day-chip">Barcelona 12:50</span><span class="day-chip">13 h 20 min de vuelo</span></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Primera hora</span><p class="slot-text">Primer tren directo de Zaragoza Delicias a Barcelona Sants (alrededor de 1 h 40 min) y taxi a El Prat, unos 25 minutos. Hay que estar en el aeropuerto hacia las 10:00.</p></div><div class="day-slot-box"><span class="slot-time">12:50</span><p class="slot-text">Despega el vuelo directo de Barcelona a Singapur: 13 h 20 min. Se llega el martes 27 a las 8:10, hora de Singapur.</p></div></div>
             </div>
-            <div class="day-info-grid"><div class="info-item"><strong>Billete:</strong><span>Trip.com, 872 euros por persona con maleta facturada incluida.</span></div><div class="info-item"><strong>Doha:</strong><span>3 horas de escala con recogida de equipaje: no entretenerse.</span></div></div></div>
+            <div class="day-info-grid"><div class="info-item"><strong>Tren:</strong><span>Comprad uno que llegue a Sants antes de las 9:45. Si no lo hay, lo tranquilo es dormir en Barcelona el domingo 25.</span></div><div class="info-item"><strong>Maletas:</strong><span>Al facturar, preguntad si van directas hasta Yakarta.</span></div></div></div>
           </article>
-          <article class="day-card-single" id="dia-d-2" data-dia="2" data-title="Llegada a Yakarta y Yogyakarta">
-            <div class="day-photo-wrap"><img src="{get_img("borobudur")}" alt="Llegada a Yakarta y Yogyakarta" loading="lazy"><span class="day-place-tag pl-java"><span class="place-dot"></span>Java</span></div>
+          <article class="day-card-single" id="dia-d-2" data-dia="2" data-title="Escala en Singapur y llegada a Java">
+            <div class="day-photo-wrap"><img src="{get_img("borobudur")}" alt="Escala en Singapur y llegada a Java" loading="lazy"><span class="day-place-tag pl-java"><span class="place-dot"></span>Java</span></div>
+            <div class="day-gallery"><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_sg_mariposas")}" alt="Jardín de mariposas del aeropuerto de Changi, en la terminal 3" loading="lazy"><figcaption>Jardín de mariposas del aeropuerto de Changi, en la terminal 3</figcaption></figure></div>
             <div class="day-content-wrap"><div>
               <div class="day-meta-top"><span class="day-date-title">Día 2 · Martes 27 de abril</span></div>
-              <h3 class="day-headline">Doha, Yakarta y salto a Yogyakarta</h3>
-              <div class="day-chip-row"><span class="day-chip">QR956 Doha a Yakarta</span><span class="day-chip">Yakarta a Yogyakarta</span><span class="day-chip">Plataran Borobudur</span></div>
-              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Madrugada</span><p class="slot-text">Vuelo QR956 de Qatar Airways a las 2:55 desde Doha. Llegada a Yakarta (terminal 3) a las 15:35.</p></div><div class="day-slot-box"><span class="slot-time">Tarde y noche</span><p class="slot-text">Inmigración y vuelo interno de unos 1 h 20 min a Yogyakarta (aeropuerto YIA) a primera hora de la noche. Chófer a Borobudur (1 hora) y a dormir.</p></div></div>
+              <h3 class="day-headline">Singapur, Yakarta y salto a Yogyakarta</h3>
+              <div class="day-chip-row"><span class="day-chip">Singapur 8:10</span><span class="day-chip">Yakarta 13:25</span><span class="day-chip">Vuelo a Yogyakarta</span><span class="day-chip">Plataran Borobudur</span></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">8:10 a 12:35</span><p class="slot-text">Escala de 4 h 25 min en Singapur, sin salir del aeropuerto: estirar las piernas, desayunar y ver el jardín de mariposas de la terminal 3.</p></div><div class="day-slot-box"><span class="slot-time">12:35 a 13:25</span><p class="slot-text">Vuelo de Singapur a Yakarta, 1 h 50 min. Se gana una hora de reloj.</p></div><div class="day-slot-box"><span class="slot-time">Tarde y noche</span><p class="slot-text">Inmigración y vuelo interno de 1 h 20 min a Yogyakarta (aeropuerto YIA). Chófer a Borobudur (1 hora): se llega hacia las 20:00, a cenar y a dormir.</p></div></div>
             </div>
-            <div class="day-info-grid"><div class="info-item"><strong>Vuelo interno:</strong><span>Reservar uno que salga a partir de las 18:30 para tener margen; hay entre 16 y 19 al día.</span></div><div class="info-item"><strong>Alojamiento:</strong><span>Plataran Heritage Borobudur, 3 noches.</span></div></div></div>
+            <div class="day-info-grid"><div class="info-item"><strong>Vuelo interno:</strong><span>Reservad uno que salga a partir de las 16:30, tres horas después de aterrizar.</span></div><div class="info-item"><strong>Alojamiento:</strong><span>Plataran Heritage Borobudur, 3 noches.</span></div></div></div>
           </article>
           <article class="day-card-single" id="dia-d-3" data-dia="3" data-title="Borobudur y Prambanan">
             <div class="day-photo-wrap"><img src="{get_img("borobudur_setumbu")}" alt="Borobudur y Prambanan" loading="lazy"><span class="day-place-tag pl-java"><span class="place-dot"></span>Java</span></div>
@@ -4038,50 +4042,50 @@ footer.clean-footer {{
               <div class="day-chip-row"><span class="day-chip">Barco desde Sanur</span><span class="day-chip">Kelingking</span></div>
               <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Mañana</span><p class="slot-text">Coche a Sanur (1 hora) y barco rápido de unos 40 minutos a Nusa Penida.</p></div><div class="day-slot-box"><span class="slot-time">Tarde</span><p class="slot-text">Mirador de Kelingking a la luz de la tarde.</p></div></div>
             </div>
-            <div class="day-info-grid"><div class="info-item"><strong>Alojamiento:</strong><span>Blue Harbor Beachfront Villas, en primera línea en Ped, 2 noches.</span></div><div class="info-item"><strong>Carreteras:</strong><span>Pistas malas: mejor con conductor.</span></div><div class="info-item"><strong>Festivo:</strong><span>6 de mayo es festivo en Indonesia: reservar el barco con antelación.</span></div></div></div>
+            <div class="day-info-grid"><div class="info-item"><strong>Alojamiento:</strong><span>Blue Harbor Beachfront Villas, en primera línea en Ped, 1 noche.</span></div><div class="info-item"><strong>Carreteras:</strong><span>Pistas malas: mejor con conductor.</span></div><div class="info-item"><strong>Festivo:</strong><span>6 de mayo es festivo en Indonesia: reservar el barco con antelación.</span></div></div></div>
           </article>
-          <article class="day-card-single" id="dia-d-12" data-dia="12" data-title="Mantas en Manta Bay">
-            <div class="day-photo-wrap"><img src="{get_img("manta_ray")}" alt="Mantas en Manta Bay" loading="lazy"><span class="day-place-tag pl-bali"><span class="place-dot"></span>Nusa Penida</span></div>
-            <div class="day-gallery"><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_crystal")}" alt="Crystal Bay y el islote de Batumejinong" loading="lazy"><figcaption>Crystal Bay y el islote de Batumejinong</figcaption></figure></div>
+          <article class="day-card-single" id="dia-d-12" data-dia="12" data-title="Mantas y llegada a Lembongan">
+            <div class="day-photo-wrap"><img src="{get_img("manta_ray")}" alt="Mantas y llegada a Lembongan" loading="lazy"><span class="day-place-tag pl-bali"><span class="place-dot"></span>Nusa Penida</span></div>
+            <div class="day-gallery"><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_crystal")}" alt="Crystal Bay y el islote de Batumejinong" loading="lazy"><figcaption>Crystal Bay y el islote de Batumejinong</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_devils_tear")}" alt="Devil&#39;s Tear, el rompeolas de Lembongan" loading="lazy"><figcaption>Devil&#39;s Tear, el rompeolas de Lembongan</figcaption></figure></div>
             <div class="day-content-wrap"><div>
               <div class="day-meta-top"><span class="day-date-title">Día 12 · Viernes 7 de mayo</span></div>
-              <h3 class="day-headline">Nadar con mantas en Manta Bay y Crystal Bay</h3>
-              <div class="day-chip-row"><span class="day-chip">Manta Bay</span><span class="day-chip">Crystal Bay</span></div>
-              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Mañana</span><p class="slot-text">Barca a Manta Bay: las mantas se limpian cerca de la superficie y se nada junto a ellas.</p></div><div class="day-slot-box"><span class="slot-time">Tarde</span><p class="slot-text">Snorkel en Crystal Bay y atardecer.</p></div></div>
+              <h3 class="day-headline">Mantas por la mañana y atardecer en Lembongan</h3>
+              <div class="day-chip-row"><span class="day-chip">Manta Bay</span><span class="day-chip">Crystal Bay</span><span class="day-chip">Barca a Lembongan</span><span class="day-chip">Mushroom Bay</span></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Mañana</span><p class="slot-text">Barca a Manta Bay: las mantas se limpian cerca de la superficie y se nada junto a ellas. La misma salida suele parar en Crystal Bay para hacer snorkel.</p></div><div class="day-slot-box"><span class="slot-time">Tarde</span><p class="slot-text">Barca de 15 minutos a Nusa Lembongan y llegada al hotel, sobre la arena de Mushroom Bay. Atardecer en Devil&#39;s Tear, donde las olas revientan contra la roca.</p></div></div>
             </div>
-            <div class="day-info-grid"><div class="info-item"><strong>Mar:</strong><span>Corrientes fuertes: siempre con barquero y guía locales.</span></div><div class="info-item"><strong>Margen:</strong><span>Si el mar no deja salir, se intenta al día siguiente a primera hora, antes de pasar a Lembongan.</span></div></div></div>
+            <div class="day-info-grid"><div class="info-item"><strong>Alojamiento:</strong><span>Hai Tide Beach Resort, en primera línea de Mushroom Bay, 1 noche.</span></div><div class="info-item"><strong>Mar:</strong><span>Corrientes fuertes: siempre con barquero y guía locales.</span></div><div class="info-item"><strong>Margen:</strong><span>Si el mar no deja salir, se intenta el 8 a primera hora desde Lembongan, que también tiene barcas a las mantas.</span></div></div></div>
           </article>
-          <article class="day-card-single" id="dia-d-13" data-dia="13" data-title="Playas de Lembongan">
-            <div class="day-photo-wrap"><img src="{get_img("lembongan_playa")}" alt="Playas de Lembongan" loading="lazy"><span class="day-place-tag pl-bali"><span class="place-dot"></span>Lembongan</span></div>
-            <div class="day-gallery"><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_blue_lagoon")}" alt="Blue Lagoon de Nusa Ceningan" loading="lazy"><figcaption>Blue Lagoon de Nusa Ceningan</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_puente_amarillo")}" alt="Puente amarillo entre Lembongan y Ceningan" loading="lazy"><figcaption>Puente amarillo entre Lembongan y Ceningan</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_devils_tear")}" alt="Devil's Tear, el rompeolas de Lembongan" loading="lazy"><figcaption>Devil's Tear, el rompeolas de Lembongan</figcaption></figure></div>
+          <article class="day-card-single" id="dia-d-13" data-dia="13" data-title="Playas de Lembongan y Sanur">
+            <div class="day-photo-wrap"><img src="{get_img("lembongan_playa")}" alt="Playas de Lembongan y Sanur" loading="lazy"><span class="day-place-tag pl-bali"><span class="place-dot"></span>Lembongan</span></div>
+            <div class="day-gallery"><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_blue_lagoon")}" alt="Blue Lagoon de Nusa Ceningan" loading="lazy"><figcaption>Blue Lagoon de Nusa Ceningan</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_puente_amarillo")}" alt="Puente amarillo entre Lembongan y Ceningan" loading="lazy"><figcaption>Puente amarillo entre Lembongan y Ceningan</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_sanur")}" alt="Pabellón junto al mar en el paseo de Sanur" loading="lazy"><figcaption>Pabellón junto al mar en el paseo de Sanur</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("babi_guling")}" alt="Babi guling, el cerdo asado ceremonial balinés" loading="lazy"><figcaption>Babi guling, el cerdo asado ceremonial balinés</figcaption></figure></div>
             <div class="day-content-wrap"><div>
               <div class="day-meta-top"><span class="day-date-title">Día 13 · Sábado 8 de mayo</span></div>
-              <h3 class="day-headline">Día de playa en Nusa Lembongan y Ceningan</h3>
-              <div class="day-chip-row"><span class="day-chip">Mushroom Bay</span><span class="day-chip">Dream Beach</span><span class="day-chip">Blue Lagoon</span><span class="day-chip">Devil's Tear</span></div>
-              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Mañana</span><p class="slot-text">Barca de 15 minutos de Nusa Penida a Nusa Lembongan y llegada al hotel, sobre la arena de Mushroom Bay: agua turquesa y tranquila, para bañarse y hacer snorkel desde la orilla.</p></div><div class="day-slot-box"><span class="slot-time">Tarde</span><p class="slot-text">En moto o carrito eléctrico por la isla: Dream Beach, el puente amarillo a Nusa Ceningan y su Blue Lagoon, y atardecer en Devil's Tear, donde las olas revientan contra la roca.</p></div></div>
+              <h3 class="day-headline">Playas de Lembongan y última noche en Sanur</h3>
+              <div class="day-chip-row"><span class="day-chip">Mushroom Bay</span><span class="day-chip">Dream Beach</span><span class="day-chip">Blue Lagoon</span><span class="day-chip">Barco a Sanur</span></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Mañana</span><p class="slot-text">Baño y snorkel desde la orilla en Mushroom Bay, de agua turquesa y tranquila. Después, en moto o carrito eléctrico: Dream Beach, el puente amarillo a Nusa Ceningan y su Blue Lagoon.</p></div><div class="day-slot-box"><span class="slot-time">Tarde</span><p class="slot-text">Comida en la playa y barco rápido a Sanur hacia las 15:00, 30 minutos. Paseo por la playa de Sanur y cena de despedida.</p></div></div>
             </div>
-            <div class="day-info-grid"><div class="info-item"><strong>Alojamiento:</strong><span>Hai Tide Beach Resort, en primera línea de Mushroom Bay, 1 noche.</span></div><div class="info-item"><strong>Acceso:</strong><span>Todo se hace sin escaleras ni caminatas: es la playa fácil del viaje.</span></div><div class="info-item"><strong>Baño:</strong><span>En Dream Beach y Devil's Tear hay corrientes: bañarse en Mushroom Bay.</span></div></div></div>
+            <div class="day-info-grid"><div class="info-item"><strong>Alojamiento:</strong><span>Bebek Cottages Sanur, 1 noche. A una media hora del aeropuerto.</span></div><div class="info-item"><strong>Por qué Sanur:</strong><span>El vuelo sale a las 10:05 del día siguiente: dormir en la isla y depender del primer barco es demasiado justo.</span></div><div class="info-item"><strong>Barco:</strong><span>Los últimos salen hacia las 16:30: no lo dejéis para el final.</span></div><div class="info-item"><strong>Baño:</strong><span>En Dream Beach hay corrientes: bañarse en Mushroom Bay.</span></div></div></div>
           </article>
-          <article class="day-card-single" id="dia-d-14" data-dia="14" data-title="Vuelta a Sanur y vuelo de regreso">
-            <div class="day-photo-wrap"><img src="{get_img("canang_sari")}" alt="Vuelta a Sanur y vuelo de regreso" loading="lazy"><span class="day-place-tag pl-bali"><span class="place-dot"></span>Bali</span></div>
-            <div class="day-gallery"><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("babi_guling")}" alt="Babi guling, el cerdo asado ceremonial balinés" loading="lazy"><figcaption>Babi guling, el cerdo asado ceremonial balinés</figcaption></figure></div>
+          <article class="day-card-single" id="dia-d-14" data-dia="14" data-title="Escala en Singapur">
+            <div class="day-photo-wrap"><img src="{get_img("sg_supertree")}" alt="Escala en Singapur" loading="lazy"><span class="day-place-tag pl-singapur"><span class="place-dot"></span>Singapur</span></div>
+            <div class="day-gallery"><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_sg_chinatown")}" alt="Casas de colores y farolillos en Chinatown" loading="lazy"><figcaption>Casas de colores y farolillos en Chinatown</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_sg_maxwell")}" alt="Maxwell Food Centre: aquí se come el arroz con pollo" loading="lazy"><figcaption>Maxwell Food Centre: aquí se come el arroz con pollo</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_sg_rice")}" alt="Arroz con pollo de Hainan, el plato nacional" loading="lazy"><figcaption>Arroz con pollo de Hainan, el plato nacional</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_sg_buddha")}" alt="Templo de la Reliquia del Diente de Buda, en Chinatown" loading="lazy"><figcaption>Templo de la Reliquia del Diente de Buda, en Chinatown</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_sg_marina")}" alt="Marina Bay Sands visto desde el otro lado de la bahía" loading="lazy"><figcaption>Marina Bay Sands visto desde el otro lado de la bahía</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_sg_cloud")}" alt="La montaña de plantas del Cloud Forest, bajo la cúpula" loading="lazy"><figcaption>La montaña de plantas del Cloud Forest, bajo la cúpula</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("changi_jewel")}" alt="La cascada interior del Jewel, en el aeropuerto de Changi" loading="lazy"><figcaption>La cascada interior del Jewel, en el aeropuerto de Changi</figcaption></figure></div>
             <div class="day-content-wrap"><div>
               <div class="day-meta-top"><span class="day-date-title">Día 14 · Domingo 9 de mayo</span></div>
-              <h3 class="day-headline">Última mañana de playa y vuelo de madrugada</h3>
-              <div class="day-chip-row"><span class="day-chip">Mushroom Bay</span><span class="day-chip">Barco a Sanur</span><span class="day-chip">QR961 Bali a Doha</span></div>
-              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Mañana</span><p class="slot-text">Último baño y snorkel en Mushroom Bay. Barco rápido de 30 minutos de Lembongan a Sanur después de comer.</p></div><div class="day-slot-box"><span class="slot-time">Tarde y noche</span><p class="slot-text">Habitación de día en Sanur o junto al aeropuerto para ducharse, cena de despedida y aeropuerto hacia las 21:30. El vuelo QR961 sale a las 0:35, ya del 10 de mayo.</p></div></div>
+              <h3 class="day-headline">Adiós a Bali y tarde en Singapur</h3>
+              <div class="day-chip-row"><span class="day-chip">Bali 10:05</span><span class="day-chip">Singapur 12:45</span><span class="day-chip">Chinatown</span><span class="day-chip">Gardens by the Bay</span><span class="day-chip">Singapur 23:35</span></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">7:00</span><p class="slot-text">Coche de Sanur al aeropuerto de Bali. El vuelo sale a las 10:05 y llega a Singapur a las 12:45.</p></div><div class="day-slot-box"><span class="slot-time">13:45</span><p class="slot-text">Pasar inmigración, dejar el equipaje de mano en la consigna de Changi y taxi al centro, una media hora.</p></div><div class="day-slot-box"><span class="slot-time">14:30</span><p class="slot-text">Chinatown: arroz con pollo en Maxwell Food Centre y el Templo de la Reliquia del Diente de Buda, justo al lado.</p></div><div class="day-slot-box"><span class="slot-time">16:00</span><p class="slot-text">Marina Bay: la estatua del Merlion y el paseo de la bahía frente al Marina Bay Sands.</p></div><div class="day-slot-box"><span class="slot-time">17:15</span><p class="slot-text">Gardens by the Bay: el Cloud Forest, una montaña de plantas con cascada bajo una cúpula. Cena en Satay by the Bay.</p></div><div class="day-slot-box"><span class="slot-time">19:45</span><p class="slot-text">Garden Rhapsody: los superárboles se encienden con música. Es gratis y dura unos 15 minutos.</p></div><div class="day-slot-box"><span class="slot-time">21:00</span><p class="slot-text">De vuelta en Changi: la cascada interior del Jewel, recoger el equipaje y control. El vuelo a Barcelona sale a las 23:35.</p></div></div>
             </div>
-            <div class="day-info-grid"><div class="info-item"><strong>Ojo con la fecha:</strong><span>El billete dice 10 de mayo, pero hay que estar en el aeropuerto la noche del domingo 9.</span></div><div class="info-item"><strong>Barco:</strong><span>Reservar el de Lembongan a Sanur antes de las 15:00 para tener margen.</span></div></div></div>
+            <div class="day-info-grid"><div class="info-item"><strong>Papeles:</strong><span>Para salir del aeropuerto hace falta la SG Arrival Card, la tarjeta de entrada a Singapur: gratis y online, desde el 7 de mayo.</span></div><div class="info-item"><strong>Hora límite:</strong><span>Estad en Changi a las 21:30 como muy tarde.</span></div><div class="info-item"><strong>Maletas:</strong><span>En Bali, pedid que las facturen hasta Barcelona y llevad en la mochila ropa limpia y lo del día.</span></div><div class="info-item"><strong>Si llueve o hay cansancio:</strong><span>El Cloud Forest es cubierto, y el Jewel está en el propio aeropuerto.</span></div></div></div>
           </article>
           <article class="day-card-single" id="dia-d-15" data-dia="15" data-title="Llegada a Zaragoza">
             <div class="day-photo-wrap"><img src="{get_img("zaragoza_delicias")}" alt="Llegada a Zaragoza" loading="lazy"><span class="day-place-tag pl-espana"><span class="place-dot"></span>España</span></div>
             <div class="day-content-wrap"><div>
               <div class="day-meta-top"><span class="day-date-title">Día 15 · Lunes 10 de mayo</span></div>
-              <h3 class="day-headline">Doha, Madrid y AVE a Zaragoza</h3>
-              <div class="day-chip-row"><span class="day-chip">QR149 Doha a Madrid</span><span class="day-chip">AVE a Zaragoza</span></div>
-              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Mañana</span><p class="slot-text">Llegada a Doha a las 4:45 y vuelo QR149 a las 8:05. Esta vez la maleta va facturada hasta Madrid.</p></div><div class="day-slot-box"><span class="slot-time">Tarde</span><p class="slot-text">Llegada a Madrid Barajas T4S a las 14:15 y AVE a Zaragoza.</p></div></div>
+              <h3 class="day-headline">Barcelona y tren a Zaragoza</h3>
+              <div class="day-chip-row"><span class="day-chip">Barcelona 6:55</span><span class="day-chip">Tren a Zaragoza</span></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">6:55</span><p class="slot-text">Aterrizaje en Barcelona después de 13 h 20 min de vuelo nocturno. Maletas y taxi a Sants.</p></div><div class="day-slot-box"><span class="slot-time">Media mañana</span><p class="slot-text">Tren directo a Zaragoza Delicias, alrededor de 1 h 40 min. En casa hacia el mediodía.</p></div></div>
             </div>
-            <div class="day-info-grid"><div class="info-item"><strong>En casa:</strong><span>Noche del 10 de mayo en Zaragoza.</span></div><div class="info-item"><strong>Balance:</strong><span>Java de oeste a este, Bali de norte a sur, mantas en Nusa Penida y playa en Lembongan.</span></div></div></div>
+            <div class="day-info-grid"><div class="info-item"><strong>Tren:</strong><span>Reservad uno a partir de las 9:30, por si el vuelo se retrasa.</span></div><div class="info-item"><strong>Balance:</strong><span>Java de oeste a este, Bali de norte a sur, mantas en Nusa Penida, playa en Lembongan y una tarde en Singapur.</span></div></div></div>
           </article>
         </div>
 
@@ -4089,27 +4093,28 @@ footer.clean-footer {{
           <div class="section-head">
             <span class="section-tag">Opción 2 · Tres volcanes</span>
             <h2>El viaje día a día</h2>
-            <p>Del 26 de abril al 10 de mayo: 15 días de puerta a puerta y 12 noches en Indonesia. Java de oeste a este por tierra (Borobudur, Merapi, Bromo e Ijen) y ferry a Bali, que se recorre de norte a sur hasta las mantas de Nusa Penida. Un solo vuelo interno.</p>
+            <p>Del 26 de abril al 10 de mayo: 15 días de puerta a puerta y 12 noches en Indonesia. Java de oeste a este por tierra (Borobudur, Merapi, Bromo e Ijen) y ferry a Bali, que se recorre de norte a sur hasta las mantas de Nusa Penida, con la última noche en Sanur. De vuelta, una tarde en Singapur. Un solo vuelo interno.</p>
           </div>
-          <article class="day-card-single" id="dia-c-1" data-dia="1" data-title="AVE a Madrid y vuelo a Doha">
-            <div class="day-photo-wrap"><img src="{get_img("zaragoza_delicias")}" alt="AVE a Madrid y vuelo a Doha" loading="lazy"><span class="day-place-tag pl-espana"><span class="place-dot"></span>España</span></div>
+          <article class="day-card-single" id="dia-c-1" data-dia="1" data-title="Tren a Barcelona y vuelo a Singapur">
+            <div class="day-photo-wrap"><img src="{get_img("zaragoza_delicias")}" alt="Tren a Barcelona y vuelo a Singapur" loading="lazy"><span class="day-place-tag pl-espana"><span class="place-dot"></span>España</span></div>
             <div class="day-content-wrap"><div>
               <div class="day-meta-top"><span class="day-date-title">Día 1 · Lunes 26 de abril</span></div>
-              <h3 class="day-headline">AVE a Madrid y despegue hacia Doha</h3>
-              <div class="day-chip-row"><span class="day-chip">AVE a Madrid</span><span class="day-chip">IB391 Madrid a Doha</span></div>
-              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Mañana</span><p class="slot-text">AVE de Zaragoza Delicias a Madrid Atocha (1 h 15 min) y Cercanías a Barajas T4. Estar en el aeropuerto hacia las 13:00.</p></div><div class="day-slot-box"><span class="slot-time">Tarde y noche</span><p class="slot-text">Vuelo IB391 de Iberia a las 15:55, llegada a Doha a las 23:55. En Doha hay que recoger las maletas y volver a facturarlas para el vuelo de Qatar.</p></div></div>
+              <h3 class="day-headline">Tren a Barcelona y vuelo directo a Singapur</h3>
+              <div class="day-chip-row"><span class="day-chip">Tren a Barcelona</span><span class="day-chip">Barcelona 12:50</span><span class="day-chip">13 h 20 min de vuelo</span></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Primera hora</span><p class="slot-text">Primer tren directo de Zaragoza Delicias a Barcelona Sants (alrededor de 1 h 40 min) y taxi a El Prat, unos 25 minutos. Hay que estar en el aeropuerto hacia las 10:00.</p></div><div class="day-slot-box"><span class="slot-time">12:50</span><p class="slot-text">Despega el vuelo directo de Barcelona a Singapur: 13 h 20 min. Se llega el martes 27 a las 8:10, hora de Singapur.</p></div></div>
             </div>
-            <div class="day-info-grid"><div class="info-item"><strong>Billete:</strong><span>Trip.com, 872 euros por persona con maleta facturada incluida.</span></div><div class="info-item"><strong>Doha:</strong><span>3 horas de escala con recogida de equipaje: no entretenerse.</span></div></div></div>
+            <div class="day-info-grid"><div class="info-item"><strong>Tren:</strong><span>Comprad uno que llegue a Sants antes de las 9:45. Si no lo hay, lo tranquilo es dormir en Barcelona el domingo 25.</span></div><div class="info-item"><strong>Maletas:</strong><span>Al facturar, preguntad si van directas hasta Yakarta.</span></div></div></div>
           </article>
-          <article class="day-card-single" id="dia-c-2" data-dia="2" data-title="Llegada a Yakarta y Yogyakarta">
-            <div class="day-photo-wrap"><img src="{get_img("borobudur")}" alt="Llegada a Yakarta y Yogyakarta" loading="lazy"><span class="day-place-tag pl-java"><span class="place-dot"></span>Java</span></div>
+          <article class="day-card-single" id="dia-c-2" data-dia="2" data-title="Escala en Singapur y llegada a Java">
+            <div class="day-photo-wrap"><img src="{get_img("borobudur")}" alt="Escala en Singapur y llegada a Java" loading="lazy"><span class="day-place-tag pl-java"><span class="place-dot"></span>Java</span></div>
+            <div class="day-gallery"><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_sg_mariposas")}" alt="Jardín de mariposas del aeropuerto de Changi, en la terminal 3" loading="lazy"><figcaption>Jardín de mariposas del aeropuerto de Changi, en la terminal 3</figcaption></figure></div>
             <div class="day-content-wrap"><div>
               <div class="day-meta-top"><span class="day-date-title">Día 2 · Martes 27 de abril</span></div>
-              <h3 class="day-headline">Doha, Yakarta y salto a Yogyakarta</h3>
-              <div class="day-chip-row"><span class="day-chip">QR956 Doha a Yakarta</span><span class="day-chip">Yakarta a Yogyakarta</span><span class="day-chip">Plataran Borobudur</span></div>
-              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Madrugada</span><p class="slot-text">Vuelo QR956 de Qatar Airways a las 2:55 desde Doha. Llegada a Yakarta (terminal 3) a las 15:35.</p></div><div class="day-slot-box"><span class="slot-time">Tarde y noche</span><p class="slot-text">Inmigración y vuelo interno de unos 1 h 20 min a Yogyakarta (aeropuerto YIA) a primera hora de la noche. Chófer a Borobudur (1 hora) y a dormir.</p></div></div>
+              <h3 class="day-headline">Singapur, Yakarta y salto a Yogyakarta</h3>
+              <div class="day-chip-row"><span class="day-chip">Singapur 8:10</span><span class="day-chip">Yakarta 13:25</span><span class="day-chip">Vuelo a Yogyakarta</span><span class="day-chip">Plataran Borobudur</span></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">8:10 a 12:35</span><p class="slot-text">Escala de 4 h 25 min en Singapur, sin salir del aeropuerto: estirar las piernas, desayunar y ver el jardín de mariposas de la terminal 3.</p></div><div class="day-slot-box"><span class="slot-time">12:35 a 13:25</span><p class="slot-text">Vuelo de Singapur a Yakarta, 1 h 50 min. Se gana una hora de reloj.</p></div><div class="day-slot-box"><span class="slot-time">Tarde y noche</span><p class="slot-text">Inmigración y vuelo interno de 1 h 20 min a Yogyakarta (aeropuerto YIA). Chófer a Borobudur (1 hora): se llega hacia las 20:00, a cenar y a dormir.</p></div></div>
             </div>
-            <div class="day-info-grid"><div class="info-item"><strong>Vuelo interno:</strong><span>Reservar uno que salga a partir de las 18:30 para tener margen; hay entre 16 y 19 al día.</span></div><div class="info-item"><strong>Alojamiento:</strong><span>Plataran Heritage Borobudur, 3 noches.</span></div></div></div>
+            <div class="day-info-grid"><div class="info-item"><strong>Vuelo interno:</strong><span>Reservad uno que salga a partir de las 16:30, tres horas después de aterrizar.</span></div><div class="info-item"><strong>Alojamiento:</strong><span>Plataran Heritage Borobudur, 3 noches.</span></div></div></div>
           </article>
           <article class="day-card-single" id="dia-c-3" data-dia="3" data-title="Borobudur y Prambanan">
             <div class="day-photo-wrap"><img src="{get_img("borobudur_setumbu")}" alt="Borobudur y Prambanan" loading="lazy"><span class="day-place-tag pl-java"><span class="place-dot"></span>Java</span></div>
@@ -4190,12 +4195,12 @@ footer.clean-footer {{
           </article>
           <article class="day-card-single" id="dia-c-10" data-dia="10" data-title="Sekumpul y Sidemen">
             <div class="day-photo-wrap"><img src="{get_img("tirta_empul")}" alt="Sekumpul y Sidemen" loading="lazy"><span class="day-place-tag pl-bali"><span class="place-dot"></span>Bali</span></div>
-            <div class="day-gallery"><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_sekumpul")}" alt="Cascadas de Sekumpul" loading="lazy"><figcaption>Cascadas de Sekumpul</figcaption></figure></div>
+            <div class="day-gallery"><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_sekumpul")}" alt="Cascadas de Sekumpul" loading="lazy"><figcaption>Cascadas de Sekumpul</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("gunung_kawi")}" alt="Santuarios excavados en la roca de Gunung Kawi" loading="lazy"><figcaption>Santuarios excavados en la roca de Gunung Kawi</figcaption></figure></div>
             <div class="day-content-wrap"><div>
               <div class="day-meta-top"><span class="day-date-title">Día 10 · Miércoles 5 de mayo</span></div>
               <h3 class="day-headline">Sekumpul, Tirta Empul y llegada a Sidemen</h3>
               <div class="day-chip-row"><span class="day-chip">Cascadas de Sekumpul</span><span class="day-chip">Tirta Empul</span><span class="day-chip">Sidemen</span></div>
-              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Mañana</span><p class="slot-text">Trek a las cascadas de Sekumpul, las más espectaculares de Bali.</p></div><div class="day-slot-box"><span class="slot-time">Tarde</span><p class="slot-text">Baño ritual en los manantiales de Tirta Empul y llegada al valle de Sidemen.</p></div></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Mañana</span><p class="slot-text">Trek a las cascadas de Sekumpul, las más espectaculares de Bali.</p></div><div class="day-slot-box"><span class="slot-time">Tarde</span><p class="slot-text">Baño ritual en los manantiales de Tirta Empul y, si da tiempo, los santuarios de roca de Gunung Kawi, muy cerca. Llegada al valle de Sidemen.</p></div></div>
             </div>
             <div class="day-info-grid"><div class="info-item"><strong>Alojamiento:</strong><span>Wapa di Ume Sidemen, 2 noches.</span></div><div class="info-item"><strong>Ropa:</strong><span>Sarong en los templos: se presta en la entrada.</span></div></div></div>
           </article>
@@ -4218,39 +4223,39 @@ footer.clean-footer {{
               <div class="day-chip-row"><span class="day-chip">Barco desde Sanur</span><span class="day-chip">Kelingking</span></div>
               <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Mañana</span><p class="slot-text">Coche a Sanur (1 hora) y barco rápido de unos 40 minutos a Nusa Penida.</p></div><div class="day-slot-box"><span class="slot-time">Tarde</span><p class="slot-text">Mirador de Kelingking a la luz de la tarde.</p></div></div>
             </div>
-            <div class="day-info-grid"><div class="info-item"><strong>Alojamiento:</strong><span>Blue Harbor Beachfront Villas, en primera línea en Ped, 2 noches.</span></div><div class="info-item"><strong>Carreteras:</strong><span>Pistas malas: mejor con conductor.</span></div></div></div>
+            <div class="day-info-grid"><div class="info-item"><strong>Alojamiento:</strong><span>Blue Harbor Beachfront Villas, en primera línea en Ped, 1 noche.</span></div><div class="info-item"><strong>Carreteras:</strong><span>Pistas malas: mejor con conductor.</span></div></div></div>
           </article>
-          <article class="day-card-single" id="dia-c-13" data-dia="13" data-title="Mantas en Manta Bay">
-            <div class="day-photo-wrap"><img src="{get_img("manta_ray")}" alt="Mantas en Manta Bay" loading="lazy"><span class="day-place-tag pl-bali"><span class="place-dot"></span>Nusa Penida</span></div>
-            <div class="day-gallery"><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_crystal")}" alt="Crystal Bay y el islote de Batumejinong" loading="lazy"><figcaption>Crystal Bay y el islote de Batumejinong</figcaption></figure></div>
+          <article class="day-card-single" id="dia-c-13" data-dia="13" data-title="Mantas y última noche en Sanur">
+            <div class="day-photo-wrap"><img src="{get_img("manta_ray")}" alt="Mantas y última noche en Sanur" loading="lazy"><span class="day-place-tag pl-bali"><span class="place-dot"></span>Nusa Penida</span></div>
+            <div class="day-gallery"><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_crystal")}" alt="Crystal Bay y el islote de Batumejinong" loading="lazy"><figcaption>Crystal Bay y el islote de Batumejinong</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_sanur")}" alt="Pabellón junto al mar en el paseo de Sanur" loading="lazy"><figcaption>Pabellón junto al mar en el paseo de Sanur</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("babi_guling")}" alt="Babi guling, el cerdo asado ceremonial balinés" loading="lazy"><figcaption>Babi guling, el cerdo asado ceremonial balinés</figcaption></figure></div>
             <div class="day-content-wrap"><div>
               <div class="day-meta-top"><span class="day-date-title">Día 13 · Sábado 8 de mayo</span></div>
-              <h3 class="day-headline">Nadar con mantas en Manta Bay y Crystal Bay</h3>
-              <div class="day-chip-row"><span class="day-chip">Manta Bay</span><span class="day-chip">Crystal Bay</span></div>
-              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Mañana</span><p class="slot-text">Barca a Manta Bay: las mantas se limpian cerca de la superficie y se nada junto a ellas.</p></div><div class="day-slot-box"><span class="slot-time">Tarde</span><p class="slot-text">Snorkel en Crystal Bay y atardecer.</p></div></div>
+              <h3 class="day-headline">Mantas por la mañana y última noche en Sanur</h3>
+              <div class="day-chip-row"><span class="day-chip">Manta Bay</span><span class="day-chip">Crystal Bay</span><span class="day-chip">Barco a Sanur</span></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Mañana</span><p class="slot-text">Barca a Manta Bay: las mantas se limpian cerca de la superficie y se nada junto a ellas. La misma salida suele parar en Crystal Bay para hacer snorkel.</p></div><div class="day-slot-box"><span class="slot-time">Tarde</span><p class="slot-text">Comida en Penida y barco rápido a Sanur hacia las 16:00, unos 45 minutos. Paseo por la playa y cena de despedida.</p></div></div>
             </div>
-            <div class="day-info-grid"><div class="info-item"><strong>Mar:</strong><span>Corrientes fuertes: siempre con barquero y guía locales.</span></div><div class="info-item"><strong>Margen:</strong><span>Si el mar no deja salir, se intenta al día siguiente a primera hora.</span></div></div></div>
+            <div class="day-info-grid"><div class="info-item"><strong>Alojamiento:</strong><span>Bebek Cottages Sanur, 1 noche. A una media hora del aeropuerto.</span></div><div class="info-item"><strong>Por qué Sanur:</strong><span>El vuelo sale a las 10:05 del día siguiente: dormir en la isla y depender del primer barco es demasiado justo.</span></div><div class="info-item"><strong>Mar:</strong><span>Corrientes fuertes: siempre con barquero y guía locales.</span></div><div class="info-item"><strong>Barco:</strong><span>El último sale a las 17:00: no lo dejéis para el final.</span></div></div></div>
           </article>
-          <article class="day-card-single" id="dia-c-14" data-dia="14" data-title="Gunung Kawi y vuelo de regreso">
-            <div class="day-photo-wrap"><img src="{get_img("gunung_kawi")}" alt="Gunung Kawi y vuelo de regreso" loading="lazy"><span class="day-place-tag pl-bali"><span class="place-dot"></span>Bali</span></div>
-            <div class="day-gallery"><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("canang_sari")}" alt="Ofrenda diaria canang sari" loading="lazy"><figcaption>Ofrenda diaria canang sari</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("babi_guling")}" alt="Babi guling, el cerdo asado ceremonial balinés" loading="lazy"><figcaption>Babi guling, el cerdo asado ceremonial balinés</figcaption></figure></div>
+          <article class="day-card-single" id="dia-c-14" data-dia="14" data-title="Escala en Singapur">
+            <div class="day-photo-wrap"><img src="{get_img("sg_supertree")}" alt="Escala en Singapur" loading="lazy"><span class="day-place-tag pl-singapur"><span class="place-dot"></span>Singapur</span></div>
+            <div class="day-gallery"><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_sg_chinatown")}" alt="Casas de colores y farolillos en Chinatown" loading="lazy"><figcaption>Casas de colores y farolillos en Chinatown</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_sg_maxwell")}" alt="Maxwell Food Centre: aquí se come el arroz con pollo" loading="lazy"><figcaption>Maxwell Food Centre: aquí se come el arroz con pollo</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_sg_rice")}" alt="Arroz con pollo de Hainan, el plato nacional" loading="lazy"><figcaption>Arroz con pollo de Hainan, el plato nacional</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_sg_buddha")}" alt="Templo de la Reliquia del Diente de Buda, en Chinatown" loading="lazy"><figcaption>Templo de la Reliquia del Diente de Buda, en Chinatown</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_sg_marina")}" alt="Marina Bay Sands visto desde el otro lado de la bahía" loading="lazy"><figcaption>Marina Bay Sands visto desde el otro lado de la bahía</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("g_sg_cloud")}" alt="La montaña de plantas del Cloud Forest, bajo la cúpula" loading="lazy"><figcaption>La montaña de plantas del Cloud Forest, bajo la cúpula</figcaption></figure><figure class="day-gal-item" onclick="abrirFoto(this)"><img src="{get_img("changi_jewel")}" alt="La cascada interior del Jewel, en el aeropuerto de Changi" loading="lazy"><figcaption>La cascada interior del Jewel, en el aeropuerto de Changi</figcaption></figure></div>
             <div class="day-content-wrap"><div>
               <div class="day-meta-top"><span class="day-date-title">Día 14 · Domingo 9 de mayo</span></div>
-              <h3 class="day-headline">Vuelta a Bali, Gunung Kawi y vuelo de madrugada</h3>
-              <div class="day-chip-row"><span class="day-chip">Barco a Sanur</span><span class="day-chip">Gunung Kawi</span><span class="day-chip">QR961 Bali a Doha</span></div>
-              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Mañana</span><p class="slot-text">Barco de vuelta a Sanur.</p></div><div class="day-slot-box"><span class="slot-time">Tarde y noche</span><p class="slot-text">Santuarios excavados en la roca de Gunung Kawi, cena de despedida y aeropuerto hacia las 21:30. El vuelo QR961 sale a las 0:35, ya del 10 de mayo.</p></div></div>
+              <h3 class="day-headline">Adiós a Bali y tarde en Singapur</h3>
+              <div class="day-chip-row"><span class="day-chip">Bali 10:05</span><span class="day-chip">Singapur 12:45</span><span class="day-chip">Chinatown</span><span class="day-chip">Gardens by the Bay</span><span class="day-chip">Singapur 23:35</span></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">7:00</span><p class="slot-text">Coche de Sanur al aeropuerto de Bali. El vuelo sale a las 10:05 y llega a Singapur a las 12:45.</p></div><div class="day-slot-box"><span class="slot-time">13:45</span><p class="slot-text">Pasar inmigración, dejar el equipaje de mano en la consigna de Changi y taxi al centro, una media hora.</p></div><div class="day-slot-box"><span class="slot-time">14:30</span><p class="slot-text">Chinatown: arroz con pollo en Maxwell Food Centre y el Templo de la Reliquia del Diente de Buda, justo al lado.</p></div><div class="day-slot-box"><span class="slot-time">16:00</span><p class="slot-text">Marina Bay: la estatua del Merlion y el paseo de la bahía frente al Marina Bay Sands.</p></div><div class="day-slot-box"><span class="slot-time">17:15</span><p class="slot-text">Gardens by the Bay: el Cloud Forest, una montaña de plantas con cascada bajo una cúpula. Cena en Satay by the Bay.</p></div><div class="day-slot-box"><span class="slot-time">19:45</span><p class="slot-text">Garden Rhapsody: los superárboles se encienden con música. Es gratis y dura unos 15 minutos.</p></div><div class="day-slot-box"><span class="slot-time">21:00</span><p class="slot-text">De vuelta en Changi: la cascada interior del Jewel, recoger el equipaje y control. El vuelo a Barcelona sale a las 23:35.</p></div></div>
             </div>
-            <div class="day-info-grid"><div class="info-item"><strong>Ojo con la fecha:</strong><span>El billete dice 10 de mayo, pero hay que estar en el aeropuerto la noche del domingo 9.</span></div><div class="info-item"><strong>Habitación:</strong><span>Reservar una habitación de día cerca del aeropuerto para ducharse.</span></div></div></div>
+            <div class="day-info-grid"><div class="info-item"><strong>Papeles:</strong><span>Para salir del aeropuerto hace falta la SG Arrival Card, la tarjeta de entrada a Singapur: gratis y online, desde el 7 de mayo.</span></div><div class="info-item"><strong>Hora límite:</strong><span>Estad en Changi a las 21:30 como muy tarde.</span></div><div class="info-item"><strong>Maletas:</strong><span>En Bali, pedid que las facturen hasta Barcelona y llevad en la mochila ropa limpia y lo del día.</span></div><div class="info-item"><strong>Si llueve o hay cansancio:</strong><span>El Cloud Forest es cubierto, y el Jewel está en el propio aeropuerto.</span></div></div></div>
           </article>
           <article class="day-card-single" id="dia-c-15" data-dia="15" data-title="Llegada a Zaragoza">
             <div class="day-photo-wrap"><img src="{get_img("zaragoza_delicias")}" alt="Llegada a Zaragoza" loading="lazy"><span class="day-place-tag pl-espana"><span class="place-dot"></span>España</span></div>
             <div class="day-content-wrap"><div>
               <div class="day-meta-top"><span class="day-date-title">Día 15 · Lunes 10 de mayo</span></div>
-              <h3 class="day-headline">Doha, Madrid y AVE a Zaragoza</h3>
-              <div class="day-chip-row"><span class="day-chip">QR149 Doha a Madrid</span><span class="day-chip">AVE a Zaragoza</span></div>
-              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">Mañana</span><p class="slot-text">Llegada a Doha a las 4:45 y vuelo QR149 a las 8:05. Esta vez la maleta va facturada hasta Madrid.</p></div><div class="day-slot-box"><span class="slot-time">Tarde</span><p class="slot-text">Llegada a Madrid Barajas T4S a las 14:15 y AVE a Zaragoza.</p></div></div>
+              <h3 class="day-headline">Barcelona y tren a Zaragoza</h3>
+              <div class="day-chip-row"><span class="day-chip">Barcelona 6:55</span><span class="day-chip">Tren a Zaragoza</span></div>
+              <div class="day-slots-list"><div class="day-slot-box"><span class="slot-time">6:55</span><p class="slot-text">Aterrizaje en Barcelona después de 13 h 20 min de vuelo nocturno. Maletas y taxi a Sants.</p></div><div class="day-slot-box"><span class="slot-time">Media mañana</span><p class="slot-text">Tren directo a Zaragoza Delicias, alrededor de 1 h 40 min. En casa hacia el mediodía.</p></div></div>
             </div>
-            <div class="day-info-grid"><div class="info-item"><strong>En casa:</strong><span>Noche del 10 de mayo en Zaragoza.</span></div><div class="info-item"><strong>Balance:</strong><span>Java de oeste a este, Bali de norte a sur y mantas en Nusa Penida.</span></div></div></div>
+            <div class="day-info-grid"><div class="info-item"><strong>Tren:</strong><span>Reservad uno a partir de las 9:30, por si el vuelo se retrasa.</span></div><div class="info-item"><strong>Balance:</strong><span>Java de oeste a este, Bali de norte a sur, mantas en Nusa Penida y una tarde en Singapur.</span></div></div></div>
           </article>
         </div>
 
@@ -4263,7 +4268,7 @@ footer.clean-footer {{
           <div class="map-control-bar">
             <div class="map-active-status">
               <span class="map-status-pill" id="mapStatusPill">Día 01</span>
-              <span class="map-status-text" id="mapStatusText">Zaragoza a Madrid/Barcelona y despegue</span>
+              <span class="map-status-text" id="mapStatusText">Tren a Barcelona y vuelo a Singapur</span>
             </div>
 
             <!-- Barra de progreso -->
@@ -4278,7 +4283,7 @@ footer.clean-footer {{
           <!-- SVG -->
           <div class="svg-map-wrapper">
             <svg id="mapSvg" viewBox="0 20 800 400" xmlns="http://www.w3.org/2000/svg">
-              <text x="260" y="70" class="map-watermark">MAR DE JAVA</text>
+              <text x="470" y="150" class="map-watermark">MAR DE JAVA</text>
               
               <text x="480" y="405" class="map-watermark">OCÉANO ÍNDICO</text>
               
@@ -4289,7 +4294,13 @@ footer.clean-footer {{
               <g transform="translate(15, 24)">
                 <rect width="150" height="48" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
                 <text x="32" y="22" font-family="'Plus Jakarta Sans',sans-serif" font-size="10" font-weight="800" fill="var(--c-teal)">ORIGEN / DESTINO</text>
-                <text x="32" y="38" font-family="'Plus Jakarta Sans',sans-serif" font-size="11" font-weight="700" fill="var(--text-title)">Zaragoza y Madrid</text>
+                <text x="32" y="38" font-family="'Plus Jakarta Sans',sans-serif" font-size="11" font-weight="700" fill="var(--text-title)">Zaragoza y Barcelona</text>
+              </g>
+              <!-- Recuadro de la escala en Singapur (queda fuera del encuadre del mapa) -->
+              <g transform="translate(222, 24)">
+                <rect width="118" height="48" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+                <text x="32" y="22" font-family="'Plus Jakarta Sans',sans-serif" font-size="10" font-weight="800" fill="var(--c-teal)">ESCALA</text>
+                <text x="32" y="38" font-family="'Plus Jakarta Sans',sans-serif" font-size="11" font-weight="700" fill="var(--text-title)">Singapur</text>
               </g>
 
               <!-- Tramos de la ruta (inyectados dinámicamente) -->
@@ -4338,7 +4349,7 @@ footer.clean-footer {{
       <div class="section-head">
         <span class="section-tag">Dónde dormir</span>
         <h2>Dónde dormimos</h2>
-        <p>Uno por etapa, en el orden del recorrido: 12 noches en total. Las dos opciones comparten seis hoteles; la opción 1 añade el Hai Tide en la playa de Lembongan y la opción 2, el Ijen Resort. Fotos reales de cada hotel, tomadas de su ficha en Booking, y notas consultadas el 13 de diciembre de 2026. Precios y disponibilidad, a confirmar al reservar. Debajo, <a href="#alternativas">alternativas bonitas y más baratas</a> para cada parada.</p>
+        <p>Uno por etapa, en el orden del recorrido: 12 noches en total. Las dos opciones comparten siete hoteles, incluido el de Sanur para la última noche; la opción 1 añade el Hai Tide en la playa de Lembongan y la opción 2, el Ijen Resort. Fotos reales de cada hotel, tomadas de su ficha en Booking, y notas consultadas en diciembre de 2026. Precios y disponibilidad, a confirmar al reservar. Debajo, <a href="#alternativas">alternativas bonitas y más baratas</a> para cada parada.</p>
       </div>
 
       <!-- Barra de filtros -->
@@ -4401,7 +4412,7 @@ footer.clean-footer {{
             <h3 class="hotel-name-title">Blue Harbor Beachfront Villas</h3>
             <div class="hotel-place">Ped · Nusa Penida</div>
             <p class="hotel-short-desc">Villas de pocas habitaciones en primera línea, con dos piscinas y restaurante, y nota de 9 sobre 10 en más de 1.300 opiniones. Cerca del puerto donde llegan los barcos de Sanur.</p>
-            <div class="sleep-comfort-box"><strong>En el viaje:</strong><p>2 noches. Opción 1: 6 y 7 de mayo. Opción 2: 7 y 8 de mayo.</p></div>
+            <div class="sleep-comfort-box"><strong>En el viaje:</strong><p>1 noche. Opción 1: 6 de mayo. Opción 2: 7 de mayo.</p></div>
             <div class="hotel-action-links"><a href="https://www.booking.com/hotel/id/blueharbor-beachfront-villas-amp-resto.es.html" target="_blank" rel="noopener" class="action-btn btn-booking-com">Booking.com</a></div>
           </div>
         </div>
@@ -4414,8 +4425,19 @@ footer.clean-footer {{
             <h3 class="hotel-name-title">Hai Tide Beach Resort</h3>
             <div class="hotel-place">Mushroom Bay · Nusa Lembongan</div>
             <p class="hotel-short-desc">Cabañas de techo de paja en primera línea de Mushroom Bay, con piscina con bar, restaurante y canoas. Su ubicación tiene un 9,6 en Booking: se baja de la habitación directamente a la arena y al agua turquesa.</p>
-            <div class="sleep-comfort-box"><strong>En el viaje:</strong><p>1 noche (8 de mayo), solo en la opción 1.</p></div>
+            <div class="sleep-comfort-box"><strong>En el viaje:</strong><p>1 noche (7 de mayo), solo en la opción 1.</p></div>
             <div class="hotel-action-links"><a href="https://www.booking.com/hotel/id/hai-tide-beach-resort.es.html" target="_blank" rel="noopener" class="action-btn btn-booking-com">Booking.com</a></div>
+          </div>
+        </div>
+        <div class="hotel-card-item" style="order:9">
+          <div class="hotel-photo-holder"><img src="{get_img("hotel_bebek")}" alt="Piscina y cabañas del Bebek Cottages Sanur" loading="lazy"></div>
+          <div class="hotel-card-body">
+            <div class="hotel-tags-line"><span class="tag-label">Cerca del aeropuerto</span><span class="tag-label">9,1 en Booking</span></div>
+            <h3 class="hotel-name-title">Bebek Cottages Sanur</h3>
+            <div class="hotel-place">Sanur · Bali</div>
+            <p class="hotel-short-desc">Cabañas balinesas de madera y techo de paja alrededor de una piscina con esculturas, entre mucha vegetación. 911 comentarios en Booking, que mostraba 65 € por la noche para los dos el 25 de diciembre de 2026.</p>
+            <div class="sleep-comfort-box"><strong>En el viaje:</strong><p>1 noche (8 de mayo), en las dos opciones. Salida al aeropuerto a las 7:00.</p></div>
+            <div class="hotel-action-links"><a href="https://www.booking.com/hotel/id/bebek-cottages-sanur.es.html" target="_blank" rel="noopener" class="action-btn btn-booking-com">Booking.com</a></div>
           </div>
         </div>
         <div class="hotel-card-item hotel-oculto" id="hotel-taaktana" data-category="espigon">
@@ -4614,7 +4636,7 @@ footer.clean-footer {{
         <div class="alt-head">
           <span class="section-tag">Plan B para ahorrar</span>
           <h3>Alternativas bonitas y más baratas</h3>
-          <p>Dos o tres por parada, todas con nota alta en Booking y muchos comentarios. El precio es el total para los dos que mostraba Booking el 14 de diciembre de 2026 para vuestras fechas, y la cifra por noche sale de dividirlo. Puede no incluir impuestos y cambiará: confirmadlo al reservar. Fotos reales de su ficha en Booking. En Lembongan ninguna está en Mushroom Bay, a unos 10 minutos en moto.</p>
+          <p>Dos o tres por parada, todas con nota alta en Booking y muchos comentarios. El precio es el total para los dos que mostraba Booking para vuestras fechas el 14 de diciembre de 2026 (el 25 en Penida, Lembongan y Sanur), y la cifra por noche sale de dividirlo. Puede no incluir impuestos y cambiará: confirmadlo al reservar. Fotos reales de su ficha en Booking. En Lembongan ninguna está en Mushroom Bay, a unos 10 minutos en moto.</p>
         </div>
         <div class="alt-stop"><div class="alt-stop-head"><strong>Borobudur</strong><span>27, 28 y 29 de abril · 3 noches · las dos opciones</span></div><div class="alt-grid">
           <a class="alt-card" href="https://www.booking.com/hotel/id/bhumi-kasuryan.es.html" target="_blank" rel="noopener">
@@ -4692,32 +4714,42 @@ footer.clean-footer {{
             <div class="alt-body"><h4>Sandag Hill</h4><p class="alt-place">Sidemen</p><p class="alt-price">73 € en total · unos 36 € la noche</p><p class="alt-why">Villas de bambú con tejado curvo plantadas sobre los arrozales en terraza.</p><span class="alt-meta">709 comentarios en Booking</span></div>
           </a>
         </div></div>
-        <div class="alt-stop"><div class="alt-stop-head"><strong>Nusa Penida</strong><span>2 noches · opción 1: 6 y 7 de mayo · opción 2: 7 y 8 de mayo</span></div><div class="alt-grid">
+        <div class="alt-stop"><div class="alt-stop-head"><strong>Nusa Penida</strong><span>1 noche · opción 1: 6 de mayo · opción 2: 7 de mayo</span></div><div class="alt-grid">
           <a class="alt-card" href="https://www.booking.com/hotel/id/udara-hideaway-villa-ped-nusa-penida.es.html" target="_blank" rel="noopener">
             <div class="alt-photo"><img src="{get_img("alt_udara")}" alt="Udãra Hideaway Villa" loading="lazy"><span class="alt-score">9,5</span></div>
-            <div class="alt-body"><h4>Udãra Hideaway Villa</h4><p class="alt-place">Bodong, Ped · a 8 minutos a pie de Sun Sun Beach</p><p class="alt-price">81 € en total · unos 40 € la noche</p><p class="alt-why">Villas blancas abiertas a un jardín tropical, con piscina, en la misma zona que el Blue Harbor.</p><span class="alt-meta">132 comentarios en Booking</span></div>
+            <div class="alt-body"><h4>Udãra Hideaway Villa</h4><p class="alt-place">Bodong, Ped · a 8 minutos a pie de Sun Sun Beach</p><p class="alt-price">41 € la noche</p><p class="alt-why">Villas blancas abiertas a un jardín tropical, con piscina, en la misma zona que el Blue Harbor.</p><span class="alt-meta">132 comentarios en Booking</span></div>
           </a>
           <a class="alt-card" href="https://www.booking.com/hotel/id/penida-bambu-green.es.html" target="_blank" rel="noopener">
             <div class="alt-photo"><img src="{get_img("alt_bambu")}" alt="Penida Bambu Green Villas" loading="lazy"><span class="alt-score">9,3</span></div>
-            <div class="alt-body"><h4>Penida Bambu Green Villas</h4><p class="alt-place">Ped</p><p class="alt-price">133 € en total · unos 66 € la noche</p><p class="alt-why">Villas de bambú con tejados en punta y vistas al mar. La más cara de las alternativas y la más espectacular.</p><span class="alt-meta">1.140 comentarios en Booking</span></div>
+            <div class="alt-body"><h4>Penida Bambu Green Villas</h4><p class="alt-place">Ped</p><p class="alt-price">67 € la noche</p><p class="alt-why">Villas de bambú con tejados en punta y vistas al mar. La más cara de las alternativas y la más espectacular.</p><span class="alt-meta">1.140 comentarios en Booking</span></div>
           </a>
           <a class="alt-card" href="https://www.booking.com/hotel/id/la-semaya-beach-villas.es.html" target="_blank" rel="noopener">
             <div class="alt-photo"><img src="{get_img("alt_semaya")}" alt="La Semaya Beach Villas" loading="lazy"><span class="alt-score">9,5</span></div>
-            <div class="alt-body"><h4>La Semaya Beach Villas</h4><p class="alt-place">Semaya · costa este</p><p class="alt-price">44 € en total · unos 22 € la noche</p><p class="alt-why">Piscina y tumbonas sobre el mar, con el amanecer de frente.</p><p class="alt-aviso">Más apartada: queda en la costa este, lejos de Kelingking y de los barcos a Manta Bay.</p><span class="alt-meta">152 comentarios en Booking</span></div>
+            <div class="alt-body"><h4>La Semaya Beach Villas</h4><p class="alt-place">Semaya · costa este</p><p class="alt-price">22 € la noche</p><p class="alt-why">Piscina y tumbonas sobre el mar, con el amanecer de frente.</p><p class="alt-aviso">Más apartada: queda en la costa este, lejos de Kelingking y de los barcos a Manta Bay.</p><span class="alt-meta">152 comentarios en Booking</span></div>
           </a>
         </div></div>
-        <div class="alt-stop"><div class="alt-stop-head"><strong>Nusa Lembongan</strong><span>8 de mayo · 1 noche · solo opción 1</span></div><div class="alt-grid">
+        <div class="alt-stop"><div class="alt-stop-head"><strong>Nusa Lembongan</strong><span>7 de mayo · 1 noche · solo opción 1</span></div><div class="alt-grid">
           <a class="alt-card" href="https://www.booking.com/hotel/id/water-blow-huts.es.html" target="_blank" rel="noopener">
             <div class="alt-photo"><img src="{get_img("alt_waterblow")}" alt="Water Blow Huts" loading="lazy"><span class="alt-score">9,3</span></div>
             <div class="alt-body"><h4>Water Blow Huts</h4><p class="alt-place">Dream Beach · a 500 m de Devil's Tear</p><p class="alt-price">51 € la noche</p><p class="alt-why">Cabañas con tejado de paja frente al mar y piscina con vistas.</p><span class="alt-meta">744 comentarios en Booking</span></div>
           </a>
           <a class="alt-card" href="https://www.booking.com/hotel/id/jenggala-hill.es.html" target="_blank" rel="noopener">
             <div class="alt-photo"><img src="{get_img("alt_jenggala")}" alt="Jenggala Hill" loading="lazy"><span class="alt-score">9,2</span></div>
-            <div class="alt-body"><h4>Jenggala Hill</h4><p class="alt-place">a 5 minutos a pie de Jungutbatu</p><p class="alt-price">52 € la noche</p><p class="alt-why">Piscina infinita en alto sobre la bahía, con el mar y Bali enfrente.</p><span class="alt-meta">771 comentarios en Booking</span></div>
+            <div class="alt-body"><h4>Jenggala Hill</h4><p class="alt-place">a 5 minutos a pie de Jungutbatu</p><p class="alt-price">53 € la noche</p><p class="alt-why">Piscina infinita en alto sobre la bahía, con el mar y Bali enfrente.</p><span class="alt-meta">771 comentarios en Booking</span></div>
           </a>
           <a class="alt-card" href="https://www.booking.com/hotel/id/nusa-veranda-sunset-villas-amp-restaurant.es.html" target="_blank" rel="noopener">
             <div class="alt-photo"><img src="{get_img("alt_veranda")}" alt="Nusa Veranda Sunset Villas" loading="lazy"><span class="alt-score">9,2</span></div>
             <div class="alt-body"><h4>Nusa Veranda Sunset Villas</h4><p class="alt-place">Nusa Ceningan</p><p class="alt-price">29 € la noche</p><p class="alt-why">Piscina sobre el mar en Nusa Ceningan y balcón al mar en todas las habitaciones.</p><span class="alt-meta">759 comentarios en Booking</span></div>
+          </a>
+        </div></div>
+        <div class="alt-stop"><div class="alt-stop-head"><strong>Sanur</strong><span>8 de mayo · 1 noche · las dos opciones</span></div><div class="alt-grid">
+          <a class="alt-card" href="https://www.booking.com/hotel/id/cening-ayu-sanur.es.html" target="_blank" rel="noopener">
+            <div class="alt-photo"><img src="{get_img("alt_cening")}" alt="Cening Ayu Sanur" loading="lazy"><span class="alt-score">9,3</span></div>
+            <div class="alt-body"><h4>Cening Ayu Sanur</h4><p class="alt-place">Sanur · a 150 m del centro</p><p class="alt-price">36 € la noche</p><p class="alt-why">Pocas habitaciones en torno a una piscina con jardín, en pleno centro de Sanur.</p><span class="alt-meta">593 comentarios en Booking</span></div>
+          </a>
+          <a class="alt-card" href="https://www.booking.com/hotel/id/gunakaya-homestay.es.html" target="_blank" rel="noopener">
+            <div class="alt-photo"><img src="{get_img("alt_gunakaya")}" alt="Gunakaya Homestay" loading="lazy"><span class="alt-score">9,0</span></div>
+            <div class="alt-body"><h4>Gunakaya Homestay</h4><p class="alt-place">Sanur · a 1 km del centro</p><p class="alt-price">34 € la noche</p><p class="alt-why">Piscina rodeada de palmeras y habitaciones con terraza al jardín.</p><span class="alt-meta">1.276 comentarios en Booking</span></div>
           </a>
         </div></div>
       </div>
@@ -4750,35 +4782,41 @@ footer.clean-footer {{
     <section class="section" id="seccion-vuelo-elegido">
       <div class="section-head">
         <span class="section-tag">Vuelos y traslados</span>
-        <h2>El vuelo elegido y cómo se enlaza todo</h2>
-        <p>Billete multidestino en Trip.com: <strong>872 euros por persona</strong>, con equipaje de mano y maleta facturada incluidos. Es el precio de cuando se miró, el 13 de diciembre de 2026: Trip.com no deja abrir esta búsqueda desde un enlace, así que hay que confirmarlo en su web.</p>
+        <h2>Vuestro vuelo y cómo se enlaza todo</h2>
+        <p>Billete comprado: <strong>de Barcelona a Yakarta y de Bali a Barcelona, siempre por Singapur</strong>. Las horas son las locales de cada ciudad.</p>
       </div>
-      <div class="fx-wrap"><h3 class="panel-header-title">Alternativas con una escala</h3><p class="fx-intro">Yakarta a la ida y Bali a la vuelta, un solo billete. Precios de Kayak del 20 de diciembre de 2026: cambian a diario.</p><div class="fx-grid"><div class="fx-card"><div class="fx-top"><div><span class="fx-tag">La preferida</span><h4>Turkish</h4><span class="fx-via">Escala en Estambul</span></div><div class="fx-price">957 €<small>por persona</small></div></div><div class="fx-leg"><span class="fx-lbl">Ida</span><div class="fx-pt"><b>18:20</b><span>Madrid</span><small>lun 26 abr</small></div><div class="fx-esc"><span>2 h 10 min en Estambul</span></div><div class="fx-pt fx-r"><b>17:30</b><span>Yakarta</span><small>mar 27 abr</small></div></div><div class="fx-leg"><span class="fx-lbl">Vuelta</span><div class="fx-pt"><b>20:35</b><span>Bali</span><small>dom 9 may</small></div><div class="fx-esc"><span>10 h 50 min en Estambul</span></div><div class="fx-pt fx-r"><b>18:55</b><span>Madrid</span><small>lun 10 may</small></div></div><div class="fx-chips"><span>Encaja con el plan</span><span>La más cara</span></div><p class="fx-note">Variante a 852 €: vuelta lun 10 may 21:20, 14 h 10 min en Estambul, Madrid mar 11 a las 23:15. Una noche más en Bali.</p></div><div class="fx-card"><div class="fx-top"><div><span class="fx-tag">Mejor precio y horario</span><h4>Qatar</h4><span class="fx-via">Escala en Doha</span></div><div class="fx-price">845 €<small>por persona</small></div></div><div class="fx-leg"><span class="fx-lbl">Ida</span><div class="fx-pt"><b>9:05</b><span>Madrid</span><small>lun 26 abr</small></div><div class="fx-esc"><span>2 h 5 min en Doha</span></div><div class="fx-pt fx-r"><b>7:30</b><span>Yakarta</span><small>mar 27 abr</small></div></div><div class="fx-leg"><span class="fx-lbl">Vuelta</span><div class="fx-pt"><b>19:20</b><span>Bali</span><small>dom 9 may</small></div><div class="fx-esc"><span>8 h 35 min en Doha</span></div><div class="fx-pt fx-r"><b>14:15</b><span>Madrid</span><small>lun 10 may</small></div></div><div class="fx-chips"><span>Llega a primera hora a Java</span></div></div><div class="fx-card"><div class="fx-top"><div><span class="fx-tag">Horario del elegido</span><h4>Iberia y Qatar</h4><span class="fx-via">Escala en Doha</span></div><div class="fx-price">847 €<small>por persona</small></div></div><div class="fx-leg"><span class="fx-lbl">Ida</span><div class="fx-pt"><b>15:55</b><span>Madrid</span><small>lun 26 abr</small></div><div class="fx-esc"><span>3 h en Doha</span></div><div class="fx-pt fx-r"><b>15:35</b><span>Yakarta</span><small>mar 27 abr</small></div></div><div class="fx-leg"><span class="fx-lbl">Vuelta</span><div class="fx-pt"><b>19:20</b><span>Bali</span><small>dom 9 may</small></div><div class="fx-esc"><span>8 h 35 min en Doha</span></div><div class="fx-pt fx-r"><b>14:15</b><span>Madrid</span><small>lun 10 may</small></div></div><div class="fx-chips"><span>Un solo billete: sin refacturar maleta</span></div></div><div class="fx-card"><div class="fx-top"><div><span class="fx-tag">La más barata</span><h4>Etihad</h4><span class="fx-via">Escala en Abu Dabi</span></div><div class="fx-price">781 €<small>por persona</small></div></div><div class="fx-leg"><span class="fx-lbl">Ida</span><div class="fx-pt"><b>21:50</b><span>Madrid</span><small>lun 26 abr</small></div><div class="fx-esc"><span>2 h 10 min en Abu Dabi</span></div><div class="fx-pt fx-r"><b>20:35</b><span>Yakarta</span><small>mar 27 abr</small></div></div><div class="fx-leg"><span class="fx-lbl">Vuelta</span><div class="fx-pt"><b>1:30</b><span>Bali</span><small>lun 10 may</small></div><div class="fx-esc"><span>7 h 40 min en Abu Dabi</span></div><div class="fx-pt fx-r"><b>19:40</b><span>Madrid</span><small>lun 10 may</small></div></div><div class="fx-chips"><span>Llega de noche</span><span>Tarifa básica: revisar maleta</span></div><p class="fx-note">La salida de la 1:30 es la noche del domingo 9.</p></div></div></div>
+      <div class="fx-wrap"><div class="fx-grid fx-comprado">
+        <div class="fx-card"><div class="fx-top"><div><span class="fx-tag">Comprado</span><h4>Ida</h4><span class="fx-via">Escala de 4 h 25 min en Singapur</span></div></div><div class="fx-leg"><span class="fx-lbl">Vuelo 1</span><div class="fx-pt"><b>12:50</b><span>Barcelona</span><small>lun 26 abr</small></div><div class="fx-esc"><span>13 h 20 min, directo</span></div><div class="fx-pt fx-r"><b>8:10</b><span>Singapur</span><small>mar 27 abr</small></div></div><div class="fx-lay">4 h 25 min en Singapur, sin salir del aeropuerto</div><div class="fx-leg"><span class="fx-lbl">Vuelo 2</span><div class="fx-pt"><b>12:35</b><span>Singapur</span><small>mar 27 abr</small></div><div class="fx-esc"><span>1 h 50 min, directo</span></div><div class="fx-pt fx-r"><b>13:25</b><span>Yakarta</span><small>mar 27 abr</small></div></div></div>
+        <div class="fx-card"><div class="fx-top"><div><span class="fx-tag">Comprado</span><h4>Vuelta</h4><span class="fx-via">Escala de 10 h 50 min en Singapur</span></div></div><div class="fx-leg"><span class="fx-lbl">Vuelo 3</span><div class="fx-pt"><b>10:05</b><span>Bali</span><small>dom 9 may</small></div><div class="fx-esc"><span>2 h 40 min, directo</span></div><div class="fx-pt fx-r"><b>12:45</b><span>Singapur</span><small>dom 9 may</small></div></div><div class="fx-lay">10 h 50 min en Singapur: salimos a ver la ciudad</div><div class="fx-leg"><span class="fx-lbl">Vuelo 4</span><div class="fx-pt"><b>23:35</b><span>Singapur</span><small>dom 9 may</small></div><div class="fx-esc"><span>13 h 20 min, directo</span></div><div class="fx-pt fx-r"><b>6:55</b><span>Barcelona</span><small>lun 10 may</small></div></div></div>
+      </div></div>
+      <div class="fx-wrap guia-oculta"><h3 class="panel-header-title">Alternativas con una escala</h3><p class="fx-intro">Yakarta a la ida y Bali a la vuelta, un solo billete. Precios de Kayak del 20 de diciembre de 2026: cambian a diario.</p><div class="fx-grid"><div class="fx-card"><div class="fx-top"><div><span class="fx-tag">La preferida</span><h4>Turkish</h4><span class="fx-via">Escala en Estambul</span></div><div class="fx-price">957 €<small>por persona</small></div></div><div class="fx-leg"><span class="fx-lbl">Ida</span><div class="fx-pt"><b>18:20</b><span>Madrid</span><small>lun 26 abr</small></div><div class="fx-esc"><span>2 h 10 min en Estambul</span></div><div class="fx-pt fx-r"><b>17:30</b><span>Yakarta</span><small>mar 27 abr</small></div></div><div class="fx-leg"><span class="fx-lbl">Vuelta</span><div class="fx-pt"><b>20:35</b><span>Bali</span><small>dom 9 may</small></div><div class="fx-esc"><span>10 h 50 min en Estambul</span></div><div class="fx-pt fx-r"><b>18:55</b><span>Madrid</span><small>lun 10 may</small></div></div><div class="fx-chips"><span>Encaja con el plan</span><span>La más cara</span></div><p class="fx-note">Variante a 852 €: vuelta lun 10 may 21:20, 14 h 10 min en Estambul, Madrid mar 11 a las 23:15. Una noche más en Bali.</p></div><div class="fx-card"><div class="fx-top"><div><span class="fx-tag">Mejor precio y horario</span><h4>Qatar</h4><span class="fx-via">Escala en Doha</span></div><div class="fx-price">845 €<small>por persona</small></div></div><div class="fx-leg"><span class="fx-lbl">Ida</span><div class="fx-pt"><b>9:05</b><span>Madrid</span><small>lun 26 abr</small></div><div class="fx-esc"><span>2 h 5 min en Doha</span></div><div class="fx-pt fx-r"><b>7:30</b><span>Yakarta</span><small>mar 27 abr</small></div></div><div class="fx-leg"><span class="fx-lbl">Vuelta</span><div class="fx-pt"><b>19:20</b><span>Bali</span><small>dom 9 may</small></div><div class="fx-esc"><span>8 h 35 min en Doha</span></div><div class="fx-pt fx-r"><b>14:15</b><span>Madrid</span><small>lun 10 may</small></div></div><div class="fx-chips"><span>Llega a primera hora a Java</span></div></div><div class="fx-card"><div class="fx-top"><div><span class="fx-tag">Horario del elegido</span><h4>Iberia y Qatar</h4><span class="fx-via">Escala en Doha</span></div><div class="fx-price">847 €<small>por persona</small></div></div><div class="fx-leg"><span class="fx-lbl">Ida</span><div class="fx-pt"><b>15:55</b><span>Madrid</span><small>lun 26 abr</small></div><div class="fx-esc"><span>3 h en Doha</span></div><div class="fx-pt fx-r"><b>15:35</b><span>Yakarta</span><small>mar 27 abr</small></div></div><div class="fx-leg"><span class="fx-lbl">Vuelta</span><div class="fx-pt"><b>19:20</b><span>Bali</span><small>dom 9 may</small></div><div class="fx-esc"><span>8 h 35 min en Doha</span></div><div class="fx-pt fx-r"><b>14:15</b><span>Madrid</span><small>lun 10 may</small></div></div><div class="fx-chips"><span>Un solo billete: sin refacturar maleta</span></div></div><div class="fx-card"><div class="fx-top"><div><span class="fx-tag">La más barata</span><h4>Etihad</h4><span class="fx-via">Escala en Abu Dabi</span></div><div class="fx-price">781 €<small>por persona</small></div></div><div class="fx-leg"><span class="fx-lbl">Ida</span><div class="fx-pt"><b>21:50</b><span>Madrid</span><small>lun 26 abr</small></div><div class="fx-esc"><span>2 h 10 min en Abu Dabi</span></div><div class="fx-pt fx-r"><b>20:35</b><span>Yakarta</span><small>mar 27 abr</small></div></div><div class="fx-leg"><span class="fx-lbl">Vuelta</span><div class="fx-pt"><b>1:30</b><span>Bali</span><small>lun 10 may</small></div><div class="fx-esc"><span>7 h 40 min en Abu Dabi</span></div><div class="fx-pt fx-r"><b>19:40</b><span>Madrid</span><small>lun 10 may</small></div></div><div class="fx-chips"><span>Llega de noche</span><span>Tarifa básica: revisar maleta</span></div><p class="fx-note">La salida de la 1:30 es la noche del domingo 9.</p></div></div></div>
       <div class="guide-grid">
         <div class="clean-panel guide-card">
-          <div class="guide-card-head"><h3 class="panel-header-title">Ida: lunes 26 de abril</h3></div>
-          <p><strong>IB391 Iberia</strong>, Airbus A321neo: Madrid T4S 15:55, Doha 23:55 (7 h).</p>
-          <p><strong>Escala de 3 h en Doha</strong>: hay que recoger las maletas y volver a facturarlas. Son dos billetes unidos por Trip.com, así que en Doha se pasa control, se recoge el equipaje y se factura de nuevo en el mostrador de Qatar.</p>
-          <p><strong>QR956 Qatar Airways</strong>, Airbus A350: Doha 2:55, Yakarta T3 15:35 del martes 27 (8 h 40 min).</p>
+          <div class="guide-card-head"><h3 class="panel-header-title">De Zaragoza a Barcelona, y vuelta</h3></div>
+          <p><strong>Ida, 26 de abril:</strong> primer tren directo a Barcelona Sants, alrededor de 1 h 40 min, y taxi a El Prat, unos 25 minutos. Hay que estar en el aeropuerto hacia las 10:00.</p>
+          <p><strong>Más tranquilo:</strong> dormir en Barcelona el domingo 25. Si el primer tren se retrasa, el margen es corto.</p>
+          <p><strong>Vuelta, 10 de mayo:</strong> se aterriza a las 6:55. Tren a partir de las 9:30 y en casa hacia el mediodía.</p>
+          <p>Los horarios de tren de esas fechas todavía no están a la venta: hay que confirmarlos.</p>
         </div>
         <div class="clean-panel guide-card">
-          <div class="guide-card-head"><h3 class="panel-header-title">Vuelta: noche del domingo 9 al lunes 10 de mayo</h3></div>
-          <p><strong>QR961 Qatar Airways</strong>, Boeing 777: Bali 0:35 del lunes 10, Doha 4:45 (9 h 10 min).</p>
-          <p><strong>Escala de 3 h 20 min en Doha</strong>, sin recoger equipaje: la maleta va facturada hasta Madrid.</p>
-          <p><strong>QR149 Qatar Airways</strong>, Boeing 787: Doha 8:05, Madrid T4S 14:15.</p>
-          <p><strong>Ojo con la fecha:</strong> el billete dice 10 de mayo, pero hay que estar en el aeropuerto de Bali la noche del domingo 9.</p>
+          <div class="guide-card-head"><h3 class="panel-header-title">Las dos escalas en Singapur</h3></div>
+          <p><strong>A la ida, 4 h 25 min:</strong> no compensa salir. Se cambia de avión sin pasar inmigración.</p>
+          <p><strong>A la vuelta, 10 h 50 min:</strong> da para una tarde en la ciudad. El plan por horas está en el día 14.</p>
+          <p><strong>Para salir:</strong> SG Arrival Card, la tarjeta de entrada a Singapur, gratis y online en los 3 días antes de llegar, contando el de llegada. Desde el 7 de mayo.</p>
+          <p><strong>Plan B gratis:</strong> Changi organiza un tour guiado de 2 h 30 min para pasajeros en tránsito. El de Marina Bay sale a las 16:00 y hay que presentarse antes de las 14:30, sin haber pasado inmigración.</p>
         </div>
         <div class="clean-panel guide-card">
           <div class="guide-card-head"><h3 class="panel-header-title">Traslados dentro de Indonesia</h3></div>
-          <p><strong>27 abril, Yakarta a Yogyakarta:</strong> vuelo interno de 1 h 20 min. Hay entre 16 y 19 al día; reservar uno a partir de las 18:30 por si el de Qatar llega tarde.</p>
+          <p><strong>27 abril, Yakarta a Yogyakarta:</strong> vuelo interno de 1 h 20 min. Hay entre 16 y 19 al día: reservar uno a partir de las 16:30.</p>
           <p><strong>30 abril, Yogyakarta a Surabaya:</strong> tren Sancaka de la mañana, unas 4 horas, por la app KAI Access. Después, coche al Bromo.</p>
           <p><strong>Opción 1, 1 de mayo:</strong> tras el amanecer del Bromo, unas 6 horas de coche hasta Ketapang y ferry a Gilimanuk (45 minutos). <strong>Opción 2, 1 y 2 de mayo:</strong> coche al Ijen, noche allí y ferry al día siguiente. En las dos, lo normal es un único operador para Bromo y el cruce a Bali.</p>
-          <p><strong>Bali:</strong> conductor por días. <strong>Opción 1:</strong> barco Sanur a Nusa Penida el 6 de mayo, Penida a Lembongan el 8 (15 minutos) y Lembongan a Sanur el 9 (30 minutos). <strong>Opción 2:</strong> Sanur a Nusa Penida el 7 y vuelta el 9 (unos 40 minutos).</p>
+          <p><strong>Bali, opción 1:</strong> barco de Sanur a Nusa Penida el 6 de mayo, a Lembongan el 7 (15 minutos) y a Sanur el 8 hacia las 15:00 (30 minutos). <strong>Opción 2:</strong> de Sanur a Nusa Penida el 7 y vuelta el 8 hacia las 16:00 (unos 45 minutos).</p>
+          <p><strong>9 mayo, Sanur al aeropuerto:</strong> coche a las 7:00, una media hora.</p>
         </div>
         <div class="clean-panel guide-card">
-          <div class="guide-card-head"><h3 class="panel-header-title">Desde Zaragoza</h3></div>
-          <p><strong>Ida:</strong> AVE la mañana del 26 a Madrid Atocha (1 h 15 min) y Cercanías a Barajas T4. Conviene estar en el aeropuerto hacia las 13:00.</p>
-          <p><strong>Vuelta:</strong> llegada a Barajas a las 14:15 del 10 de mayo y AVE a Zaragoza por la tarde. Comprar el AVE con margen por si hay retraso.</p>
+          <div class="guide-card-head"><h3 class="panel-header-title">Lo que falta por apuntar</h3></div>
+          <p>La captura del billete no enseñaba el precio, el localizador ni el equipaje incluido. Apuntadlos en la app, en Plan, Reservas y presupuesto.</p>
+          <p><strong>Maletas:</strong> preguntad al facturar si van directas hasta el destino final, tanto a la ida (Yakarta) como a la vuelta (Barcelona).</p>
         </div>
       </div>
     </section>
@@ -5199,6 +5237,23 @@ footer.clean-footer {{
             </figure>
           </div>
         </div>
+
+        <div class="clean-panel guide-card guide-card-wide">
+          <div class="guide-card-head">
+            <h3 class="panel-header-title">Singapur: la tarde de la escala</h3>
+          </div>
+          <p><strong>Entrada:</strong> la SG Arrival Card es la tarjeta de llegada digital de Singapur. Se rellena gratis en la web oficial de inmigración (ica.gov.sg) en los 3 días antes de llegar, contando el de llegada. No hace falta si no se sale de la zona de tránsito.</p>
+          <p><strong>Equipaje:</strong> consigna 24 horas en todas las terminales y en el Jewel. Por cada 24 horas, 11 dólares de Singapur por bulto de menos de 10 kilos y 16 si pesa más.</p>
+          <p><strong>Moverse:</strong> taxi o Grab al centro, una media hora. El metro acepta la tarjeta del banco sin contacto y tarda algo más, con un transbordo. Para volver, la parada es Bayfront, junto a los jardines.</p>
+          <p><strong>Horarios:</strong> Cloud Forest, de 9:00 a 21:00, última entrada a las 20:00. Garden Rhapsody, todos los días a las 19:45 y a las 20:45, gratis. Maxwell Food Centre: el puesto de arroz con pollo Tian Tian cierra los lunes y abre los domingos.</p>
+          <p><strong>Prohibido:</strong> los cigarrillos electrónicos, con multa, aunque sea solo por llevarlos encima. En la calle, nada de fumar fuera de las zonas marcadas.</p>
+          <p><strong>Si preferís no organizarlo:</strong> Changi ofrece tours gratis de 2 h 30 min para escalas de 5 h 30 min a 24 horas. Se reservan hasta 50 días antes y hay que quedarse en la zona de tránsito hasta que empiecen.</p>
+          <div class="guide-photo-strip">
+            <figure><div class="photo-frame"><img src="{get_img("g_sg_rice")}" alt="Arroz con pollo de Hainan"></div><figcaption><strong>Arroz con pollo</strong>: el plato nacional, en Maxwell Food Centre.</figcaption></figure>
+            <figure><div class="photo-frame"><img src="{get_img("g_sg_cloud")}" alt="Cloud Forest"></div><figcaption><strong>Cloud Forest</strong>: la montaña de plantas bajo la cúpula.</figcaption></figure>
+            <figure><div class="photo-frame"><img src="{get_img("sg_supertree")}" alt="Superárboles iluminados"></div><figcaption><strong>Supertree Grove</strong>: los superárboles, a las 19:45.</figcaption></figure>
+          </div>
+        </div>
       </div>
     </section>
   </div>
@@ -5213,7 +5268,7 @@ footer.clean-footer {{
       <div class="pl-sync" id="sync"><i id="syncDot"></i><span id="syncTxt">Comprobando…</span></div>
       <div class="pl-prox" id="prox"></div>
       <h3 class="pl-h">Calendario de compra y trámites</h3>
-      <ul class="pl-check" id="checklist"><li><button type="button" class="ck" data-k="c:pasaporte-en-regla" aria-label="Marcar como hecho">✓</button><span class="when">Ya</span><div><strong>Pasaporte en regla</strong><p>Válido al menos 6 meses desde la llegada (hasta finales de octubre de 2027) y con dos páginas libres. Si alguno caduca antes, renovarlo ya.</p></div></li><li><button type="button" class="ck" data-k="c:comprar-el-vuelo-largo" aria-label="Marcar como hecho">✓</button><span class="when">Ya</span><div><strong>Comprar el vuelo largo</strong><p>Madrid a Yakarta y Bali a Madrid. Turkish, Qatar o Etihad: ver la sección de vuelos. Cuanto antes, más barato.</p></div></li><li><button type="button" class="ck" data-k="c:reservar-hoteles-con-cancelacion-gratuit" aria-label="Marcar como hecho">✓</button><span class="when">Ya</span><div><strong>Reservar hoteles con cancelación gratuita</strong><p>Los ocho de la opción elegida, con cancelación gratis, para bloquear precio. El puente del 1 de mayo llena el Bromo.</p></div></li><li><button type="button" class="ck" data-k="c:seguro-de-viaje" aria-label="Marcar como hecho">✓</button><span class="when">Ya</span><div><strong>Seguro de viaje</strong><p>Con asistencia médica y evacuación, y que cubra snorkel y senderismo en volcanes. Guardar el teléfono de asistencia en los dos móviles.</p></div></li><li><button type="button" class="ck" data-k="c:cita-en-vacunacion-internacional" aria-label="Marcar como hecho">✓</button><span class="when">15 de enero</span><div><strong>Cita en vacunación internacional</strong><p>En Sanidad Exterior de Zaragoza, de 4 a 8 semanas antes. Hepatitis A, tétanos y fiebre tifoidea; preguntar por la rabia por los monos de templos y bosques.</p></div></li><li><button type="button" class="ck" data-k="c:operador-para-bromo-y-cruce-a-bali" aria-label="Marcar como hecho">✓</button><span class="when">1 de febrero</span><div><strong>Operador para Bromo y cruce a Bali</strong><p>Un solo operador para el coche desde Surabaya, el jeep del amanecer y el traslado al ferry (y el Ijen en la opción 2). Reservar pronto por el festivo del 1 de mayo.</p></div></li><li><button type="button" class="ck" data-k="c:vuelo-interno-yakarta-a-yogyakarta" aria-label="Marcar como hecho">✓</button><span class="when">1 de febrero</span><div><strong>Vuelo interno Yakarta a Yogyakarta</strong><p>27 de abril, a partir de 2 horas después de la llegada del vuelo largo. Garuda, Batik o Citilink.</p></div></li><li><button type="button" class="ck" data-k="c:entradas-de-borobudur-con-subida-al-temp" aria-label="Marcar como hecho">✓</button><span class="when">1 de marzo</span><div><strong>Entradas de Borobudur con subida al templo</strong><p>La subida tiene cupo diario y se reserva en la web oficial de Borobudur. Incluye guía y sandalias upanat.</p></div></li><li><button type="button" class="ck" data-k="c:billetes-de-ave-zaragoza-a-madrid" aria-label="Marcar como hecho">✓</button><span class="when">1 de marzo</span><div><strong>Billetes de AVE Zaragoza a Madrid</strong><p>Ida el 26 de abril con margen de 3 horas sobre el vuelo y vuelta el 10 de mayo. Comprobar en Renfe cuándo abre la venta.</p></div></li><li><button type="button" class="ck" data-k="c:tren-sancaka-yogyakarta-a-surabaya" aria-label="Marcar como hecho">✓</button><span class="when">16 de marzo</span><div><strong>Tren Sancaka Yogyakarta a Surabaya</strong><p>30 de abril por la mañana. KAI abre la venta 45 días antes: el 16 de marzo, por la app KAI Access.</p></div></li><li><button type="button" class="ck" data-k="c:ballet-ramayana-del-28-de-abril" aria-label="Marcar como hecho">✓</button><span class="when">1 de abril</span><div><strong>Ballet Ramayana del 28 de abril</strong><p>En Purawisata (todas las noches a las 20:00). Reservar online.</p></div></li><li><button type="button" class="ck" data-k="c:barcos-rapidos-de-nusa-penida-y-lembonga" aria-label="Marcar como hecho">✓</button><span class="when">1 de abril</span><div><strong>Barcos rápidos de Nusa Penida y Lembongan</strong><p>Sanur a Penida, Penida a Lembongan y Lembongan a Sanur (opción 1). Con recogida en hotel si se puede.</p></div></li><li><button type="button" class="ck" data-k="c:habitacion-de-dia-del-9-de-mayo" aria-label="Marcar como hecho">✓</button><span class="when">1 de abril</span><div><strong>Habitación de día del 9 de mayo</strong><p>En Sanur o junto al aeropuerto, para ducharse antes del vuelo de la noche.</p></div></li><li><button type="button" class="ck" data-k="c:visado-a-la-llegada-electronico-e-voa" aria-label="Marcar como hecho">✓</button><span class="when">10 de abril</span><div><strong>Visado a la llegada electrónico (e-VOA)</strong><p>En la web oficial de inmigración de Indonesia (evisa.imigrasi.go.id), unos 500.000 rupias por persona, válido 30 días. Imprimirlo.</p></div></li><li><button type="button" class="ck" data-k="c:tasa-turistica-de-bali" aria-label="Marcar como hecho">✓</button><span class="when">10 de abril</span><div><strong>Tasa turística de Bali</strong><p>150.000 rupias por persona en la web oficial Love Bali. Se enseña el QR al llegar a Bali.</p></div></li><li><button type="button" class="ck" data-k="c:esim-y-apps" aria-label="Marcar como hecho">✓</button><span class="when">15 de abril</span><div><strong>eSIM y apps</strong><p>eSIM de Telkomsel (la de mejor cobertura en Java y las islas), Grab y Gojek para coches, mapas sin conexión de Java y Bali, y KAI Access.</p></div></li><li><button type="button" class="ck" data-k="c:dinero" aria-label="Marcar como hecho">✓</button><span class="when">15 de abril</span><div><strong>Dinero</strong><p>Tarjeta sin comisión de cambio para cada uno y otra de reserva. Avisar al banco de fechas y destino. Algo de efectivo en rupias para las islas.</p></div></li><li><button type="button" class="ck" data-k="c:declaracion-de-llegada-all-indonesia" aria-label="Marcar como hecho">✓</button><span class="when">24 de abril</span><div><strong>Declaración de llegada (All Indonesia)</strong><p>Formulario de aduanas y salud en la web o app oficial All Indonesia, en los 3 días antes de llegar. Guardar el QR.</p></div></li><li><button type="button" class="ck" data-k="c:papeles-en-el-movil-y-en-papel" aria-label="Marcar como hecho">✓</button><span class="when">Antes de salir</span><div><strong>Papeles en el móvil y en papel</strong><p>Pasaportes, e-VOA, seguro, vuelos, hoteles y tren. Copia en la nube y una impresa.</p></div></li><li><button type="button" class="ck" data-k="c:botiquin-y-equipo" aria-label="Marcar como hecho">✓</button><span class="when">Antes de salir</span><div><strong>Botiquín y equipo</strong><p>Repelente con DEET, crema solar respetuosa con el coral, antidiarreico, sales, frontal para el Bromo, chaqueta para los 2.000 metros y escarpines.</p></div></li></ul>
+      <ul class="pl-check" id="checklist"><li><button type="button" class="ck" data-k="c:pasaporte-en-regla" aria-label="Marcar como hecho">✓</button><span class="when">Ya</span><div><strong>Pasaporte en regla</strong><p>Válido al menos 6 meses desde la llegada (hasta finales de octubre de 2027) y con dos páginas libres. Si alguno caduca antes, renovarlo ya.</p></div></li><li><button type="button" class="ck" data-k="c:comprar-el-vuelo-largo" aria-label="Marcar como hecho">✓</button><span class="when">Ya</span><div><strong>Comprar el vuelo largo</strong><p>Comprado: Barcelona a Yakarta el 26 de abril y Bali a Barcelona el 9 de mayo, por Singapur.</p></div></li><li><button type="button" class="ck" data-k="c:datos-del-billete" aria-label="Marcar como hecho">✓</button><span class="when">Ya</span><div><strong>Apuntar los datos del billete</strong><p>Localizador, precio y equipaje incluido, en Reservas y presupuesto. Elegid también los asientos.</p></div></li><li><button type="button" class="ck" data-k="c:reservar-hoteles-con-cancelacion-gratuit" aria-label="Marcar como hecho">✓</button><span class="when">Ya</span><div><strong>Reservar hoteles con cancelación gratuita</strong><p>Los ocho de la opción elegida, con cancelación gratis, para bloquear precio. El puente del 1 de mayo llena el Bromo.</p></div></li><li><button type="button" class="ck" data-k="c:seguro-de-viaje" aria-label="Marcar como hecho">✓</button><span class="when">Ya</span><div><strong>Seguro de viaje</strong><p>Con asistencia médica y evacuación, y que cubra snorkel y senderismo en volcanes. Guardar el teléfono de asistencia en los dos móviles.</p></div></li><li><button type="button" class="ck" data-k="c:cita-en-vacunacion-internacional" aria-label="Marcar como hecho">✓</button><span class="when">15 de enero</span><div><strong>Cita en vacunación internacional</strong><p>En Sanidad Exterior de Zaragoza, de 4 a 8 semanas antes. Hepatitis A, tétanos y fiebre tifoidea; preguntar por la rabia por los monos de templos y bosques.</p></div></li><li><button type="button" class="ck" data-k="c:operador-para-bromo-y-cruce-a-bali" aria-label="Marcar como hecho">✓</button><span class="when">1 de febrero</span><div><strong>Operador para Bromo y cruce a Bali</strong><p>Un solo operador para el coche desde Surabaya, el jeep del amanecer y el traslado al ferry (y el Ijen en la opción 2). Reservar pronto por el festivo del 1 de mayo.</p></div></li><li><button type="button" class="ck" data-k="c:vuelo-interno-yakarta-a-yogyakarta" aria-label="Marcar como hecho">✓</button><span class="when">1 de febrero</span><div><strong>Vuelo interno Yakarta a Yogyakarta</strong><p>27 de abril, a partir de las 16:30: el vuelo largo aterriza a las 13:25. Garuda, Batik o Citilink.</p></div></li><li><button type="button" class="ck" data-k="c:entradas-de-borobudur-con-subida-al-temp" aria-label="Marcar como hecho">✓</button><span class="when">1 de marzo</span><div><strong>Entradas de Borobudur con subida al templo</strong><p>La subida tiene cupo diario y se reserva en la web oficial de Borobudur. Incluye guía y sandalias upanat.</p></div></li><li><button type="button" class="ck" data-k="c:trenes-zaragoza-barcelona" aria-label="Marcar como hecho">✓</button><span class="when">1 de marzo</span><div><strong>Trenes Zaragoza a Barcelona, ida y vuelta</strong><p>Ida el 26 de abril, llegando a Sants antes de las 9:45. Vuelta el 10 de mayo a partir de las 9:30. Si no hay tren tan temprano, hotel en Barcelona el domingo 25. Mirad cuándo abre la venta.</p></div></li><li><button type="button" class="ck" data-k="c:tren-sancaka-yogyakarta-a-surabaya" aria-label="Marcar como hecho">✓</button><span class="when">16 de marzo</span><div><strong>Tren Sancaka Yogyakarta a Surabaya</strong><p>30 de abril por la mañana. KAI abre la venta 45 días antes: el 16 de marzo, por la app KAI Access.</p></div></li><li><button type="button" class="ck" data-k="c:ballet-ramayana-del-28-de-abril" aria-label="Marcar como hecho">✓</button><span class="when">1 de abril</span><div><strong>Ballet Ramayana del 28 de abril</strong><p>En Purawisata (todas las noches a las 20:00). Reservar online.</p></div></li><li><button type="button" class="ck" data-k="c:barcos-rapidos-de-nusa-penida-y-lembonga" aria-label="Marcar como hecho">✓</button><span class="when">1 de abril</span><div><strong>Barcos rápidos de las islas</strong><p>Opción 1: Sanur a Penida el 6 de mayo, a Lembongan el 7 y a Sanur el 8 hacia las 15:00. Opción 2: Sanur a Penida el 7 y vuelta el 8 hacia las 16:00.</p></div></li><li><button type="button" class="ck" data-k="c:coche-al-aeropuerto-del-9-de-mayo" aria-label="Marcar como hecho">✓</button><span class="when">1 de abril</span><div><strong>Coche al aeropuerto de Bali el 9 de mayo</strong><p>Pedidlo al hotel de Sanur para las 7:00: el vuelo sale a las 10:05.</p></div></li><li><button type="button" class="ck" data-k="c:entradas-del-cloud-forest" aria-label="Marcar como hecho">✓</button><span class="when">1 de abril</span><div><strong>Entradas del Cloud Forest en Singapur</strong><p>Para el 9 de mayo, hacia las 17:15, en la web oficial de Gardens by the Bay.</p></div></li><li><button type="button" class="ck" data-k="c:visado-a-la-llegada-electronico-e-voa" aria-label="Marcar como hecho">✓</button><span class="when">10 de abril</span><div><strong>Visado a la llegada electrónico (e-VOA)</strong><p>En la web oficial de inmigración de Indonesia (evisa.imigrasi.go.id), unos 500.000 rupias por persona, válido 30 días. Imprimirlo.</p></div></li><li><button type="button" class="ck" data-k="c:tasa-turistica-de-bali" aria-label="Marcar como hecho">✓</button><span class="when">10 de abril</span><div><strong>Tasa turística de Bali</strong><p>150.000 rupias por persona en la web oficial Love Bali. Se enseña el QR al llegar a Bali.</p></div></li><li><button type="button" class="ck" data-k="c:esim-y-apps" aria-label="Marcar como hecho">✓</button><span class="when">15 de abril</span><div><strong>eSIM y apps</strong><p>eSIM de Telkomsel (la de mejor cobertura en Java y las islas), Grab y Gojek para coches, mapas sin conexión de Java y Bali, y KAI Access.</p></div></li><li><button type="button" class="ck" data-k="c:dinero" aria-label="Marcar como hecho">✓</button><span class="when">15 de abril</span><div><strong>Dinero</strong><p>Tarjeta sin comisión de cambio para cada uno y otra de reserva. Avisar al banco de fechas y destino. Algo de efectivo en rupias para las islas.</p></div></li><li><button type="button" class="ck" data-k="c:declaracion-de-llegada-all-indonesia" aria-label="Marcar como hecho">✓</button><span class="when">24 de abril</span><div><strong>Declaración de llegada (All Indonesia)</strong><p>Formulario de aduanas y salud en la web o app oficial All Indonesia, en los 3 días antes de llegar. Guardar el QR.</p></div></li><li><button type="button" class="ck" data-k="c:papeles-en-el-movil-y-en-papel" aria-label="Marcar como hecho">✓</button><span class="when">Antes de salir</span><div><strong>Papeles en el móvil y en papel</strong><p>Pasaportes, e-VOA, seguro, vuelos, hoteles y tren. Copia en la nube y una impresa.</p></div></li><li><button type="button" class="ck" data-k="c:botiquin-y-equipo" aria-label="Marcar como hecho">✓</button><span class="when">Antes de salir</span><div><strong>Botiquín y equipo</strong><p>Repelente con DEET, crema solar respetuosa con el coral, antidiarreico, sales, frontal para el Bromo, chaqueta para los 2.000 metros y escarpines.</p></div></li><li><button type="button" class="ck" data-k="c:tarjeta-de-entrada-a-singapur" aria-label="Marcar como hecho">✓</button><span class="when">7 de mayo</span><div><strong>Tarjeta de entrada a Singapur (SG Arrival Card)</strong><p>Gratis, en ica.gov.sg. Se puede rellenar desde el 7 de mayo y hace falta para salir del aeropuerto en la escala.</p></div></li></ul>
       <h3 class="pl-h">Vuestra lista</h3>
       <p class="pl-lede">Lo que se os ocurra y no esté arriba.</p>
       <form class="pl-form" id="pform"><input id="ptexto" placeholder="Añadir algo por hacer" required><button type="submit">Añadir</button></form>
@@ -5221,9 +5276,9 @@ footer.clean-footer {{
       <h3 class="pl-h">Plan antijetlag</h3>
       <ul class="pl-check pl-static">
         <li><span class="when">Días antes</span><div><strong>Adelantar el reloj</strong><p>Java va 5 horas por delante de España en abril y Bali, 6. Acostarse y levantarse una hora antes cada día la última semana.</p></div></li>
-        <li><span class="when">Al embarcar</span><div><strong>Reloj y móvil en hora de Yakarta</strong><p>Dormir en el tramo largo que coincide con la noche de Indonesia y aguantar despiertos el resto.</p></div></li>
+        <li><span class="when">Al embarcar</span><div><strong>Reloj y móvil en hora de Singapur</strong><p>El vuelo sale a las 12:50, que allí son las 18:50. Cenar pronto y dormir en la segunda mitad: se llega a las 8:10 de la mañana.</p></div></li>
         <li><span class="when">27 de abril</span><div><strong>Nada de siesta al llegar</strong><p>Luz de tarde en Yogyakarta y a la cama a una hora normal: el 28 toca madrugar para Borobudur.</p></div></li>
-        <li><span class="when">La vuelta</span><div><strong>Luz de tarde en Madrid</strong><p>Llegada el 10 de mayo por la tarde: aguantar hasta las 23:00 y despertador normal al día siguiente.</p></div></li>
+        <li><span class="when">La vuelta</span><div><strong>Dormir en el avión</strong><p>Sale de Singapur a las 23:35 y llega a Barcelona a las 6:55 del 10 de mayo. Luz de mañana, siesta corta como mucho y a la cama a las 22:30.</p></div></li>
       </ul>
       <details class="pl-cfg"><summary>Guardar para los dos</summary>
         <p>La forma fácil es la app: quien organiza pega una vez su clave de GitHub en <a href="app/#plan">la app</a> y desde allí comparte el enlace de invitación. Quien lo abre queda conectado sin cuenta ni contraseña, en la app y en esta web.</p>
@@ -5295,6 +5350,7 @@ footer.clean-footer {{
 const MAP_CONFIG = {{
   nodes: {{
     es:      {{ name: "", x: 33,  y: 48,   labelPos: "right" }},
+    sin:     {{ name: "", x: 240, y: 48,   labelPos: "right" }},
     cgk:     {{ name: "Yakarta",          x: 116, y: 82,   labelPos: "right" }},
     yia:     {{ name: "Borobudur / Yogya",x: 339, y: 267,  labelPos: "bottom" }},
     dps:     {{ name: "Bali (Denpasar)",  x: 643, y: 378,  labelPos: "bottom" }},
@@ -5376,24 +5432,25 @@ const MAP_CONFIG = {{
     'opcion-d': {{
       nombre: "Dos volcanes y playa",
       dias: [
-        {{ d: 1, node: "es", desc: "AVE a Madrid y vuelo a Doha", legIdx: 0 }},
-        {{ d: 2, node: "yia", desc: "Llegada a Yakarta y Yogyakarta", legIdx: 1 }},
-        {{ d: 3, node: "yia", desc: "Borobudur y Prambanan", legIdx: 1 }},
-        {{ d: 4, node: "yia", desc: "Merapi y Yogyakarta", legIdx: 1 }},
-        {{ d: 5, node: "bromo", desc: "Tren al Bromo", legIdx: 2 }},
-        {{ d: 6, node: "pemuteran", desc: "Bromo y cruce a Bali", legIdx: 3 }},
-        {{ d: 7, node: "pemuteran", desc: "Snorkel en Menjangan", legIdx: 3 }},
-        {{ d: 8, node: "munduk", desc: "Munduk y Banyumala", legIdx: 4 }},
-        {{ d: 9, node: "sidemen", desc: "Sekumpul y Sidemen", legIdx: 5 }},
-        {{ d: 10, node: "sidemen", desc: "Sidemen y pecio del Liberty", legIdx: 5 }},
-        {{ d: 11, node: "penida", desc: "Nusa Penida", legIdx: 6 }},
-        {{ d: 12, node: "penida", desc: "Mantas en Manta Bay", legIdx: 6 }},
-        {{ d: 13, node: "lembongan", desc: "Playas de Lembongan", legIdx: 7 }},
-        {{ d: 14, node: "dps", desc: "Vuelta a Sanur y vuelo de regreso", legIdx: 8 }},
-        {{ d: 15, node: "es", desc: "Llegada a Zaragoza", legIdx: 9 }}
+        {{ d: 1, node: "es", desc: "Tren a Barcelona y vuelo a Singapur", legIdx: 0 }},
+        {{ d: 2, node: "yia", desc: "Escala en Singapur y llegada a Java", legIdx: 2 }},
+        {{ d: 3, node: "yia", desc: "Borobudur y Prambanan", legIdx: 2 }},
+        {{ d: 4, node: "yia", desc: "Merapi y Yogyakarta", legIdx: 2 }},
+        {{ d: 5, node: "bromo", desc: "Tren al Bromo", legIdx: 3 }},
+        {{ d: 6, node: "pemuteran", desc: "Bromo y cruce a Bali", legIdx: 4 }},
+        {{ d: 7, node: "pemuteran", desc: "Snorkel en Menjangan", legIdx: 4 }},
+        {{ d: 8, node: "munduk", desc: "Munduk y Banyumala", legIdx: 5 }},
+        {{ d: 9, node: "sidemen", desc: "Sekumpul y Sidemen", legIdx: 6 }},
+        {{ d: 10, node: "sidemen", desc: "Sidemen y pecio del Liberty", legIdx: 6 }},
+        {{ d: 11, node: "penida", desc: "Nusa Penida", legIdx: 7 }},
+        {{ d: 12, node: "lembongan", desc: "Mantas y llegada a Lembongan", legIdx: 8 }},
+        {{ d: 13, node: "dps", desc: "Playas de Lembongan y Sanur", legIdx: 9 }},
+        {{ d: 14, node: "sin", desc: "Escala en Singapur", legIdx: 10 }},
+        {{ d: 15, node: "es", desc: "Llegada a Zaragoza", legIdx: 11 }}
       ],
       legs: [
-        {{ id: "l-d-1", from: "es", to: "cgk", tipo: "avion", d: "M 165 60 Q 150 70 116 82" }},
+        {{ id: "l-d-0", from: "es", to: "sin", tipo: "avion", d: "M 165 42 Q 193 32 222 42" }},
+        {{ id: "l-d-1", from: "sin", to: "cgk", tipo: "avion", d: "M 240 72 Q 180 96 116 82" }},
         {{ id: "l-d-2", from: "cgk", to: "yia", tipo: "avion", d: "M 116 82 Q 220 170 339 267" }},
         {{ id: "l-d-3", from: "yia", to: "bromo", tipo: "tierra", d: "M 339 267 Q 420 262 503 282" }},
         {{ id: "l-d-4", from: "bromo", to: "pemuteran", tipo: "tierra", d: "M 503 282 Q 560 278 611 302" }},
@@ -5402,30 +5459,32 @@ const MAP_CONFIG = {{
         {{ id: "l-d-7", from: "sidemen", to: "penida", tipo: "barco", d: "M 661 348 Q 674 360 668 373" }},
         {{ id: "l-d-8", from: "penida", to: "lembongan", tipo: "barco", d: "M 668 373 Q 662 374 655 367" }},
         {{ id: "l-d-9", from: "lembongan", to: "dps", tipo: "barco", d: "M 655 367 Q 648 376 643 378" }},
-        {{ id: "l-d-10", from: "dps", to: "es", tipo: "avion", d: "M 643 378 Q 400 120 165 55" }}
+        {{ id: "l-d-s", from: "dps", to: "sin", tipo: "avion", d: "M 643 378 Q 530 130 340 54" }},
+        {{ id: "l-d-v", from: "sin", to: "es", tipo: "avion", d: "M 222 56 Q 193 66 165 56" }}
       ]
     }},
     'opcion-c': {{
       nombre: "Tres volcanes",
       dias: [
-        {{ d: 1, node: "es", desc: "AVE a Madrid y vuelo a Doha", legIdx: 0 }},
-        {{ d: 2, node: "yia", desc: "Llegada a Yakarta y Yogyakarta", legIdx: 1 }},
-        {{ d: 3, node: "yia", desc: "Borobudur y Prambanan", legIdx: 1 }},
-        {{ d: 4, node: "yia", desc: "Merapi y Yogyakarta", legIdx: 1 }},
-        {{ d: 5, node: "bromo", desc: "Tren al Bromo", legIdx: 2 }},
-        {{ d: 6, node: "ijen", desc: "Amanecer en el Bromo", legIdx: 3 }},
-        {{ d: 7, node: "pemuteran", desc: "Ijen y ferry a Bali", legIdx: 4 }},
-        {{ d: 8, node: "pemuteran", desc: "Snorkel en Menjangan", legIdx: 4 }},
-        {{ d: 9, node: "munduk", desc: "Munduk y Banyumala", legIdx: 5 }},
-        {{ d: 10, node: "sidemen", desc: "Sekumpul y Sidemen", legIdx: 6 }},
-        {{ d: 11, node: "sidemen", desc: "Sidemen y pecio del Liberty", legIdx: 6 }},
-        {{ d: 12, node: "penida", desc: "Nusa Penida", legIdx: 7 }},
-        {{ d: 13, node: "penida", desc: "Mantas en Manta Bay", legIdx: 7 }},
-        {{ d: 14, node: "dps", desc: "Gunung Kawi y vuelo de regreso", legIdx: 8 }},
-        {{ d: 15, node: "es", desc: "Llegada a Zaragoza", legIdx: 9 }}
+        {{ d: 1, node: "es", desc: "Tren a Barcelona y vuelo a Singapur", legIdx: 0 }},
+        {{ d: 2, node: "yia", desc: "Escala en Singapur y llegada a Java", legIdx: 2 }},
+        {{ d: 3, node: "yia", desc: "Borobudur y Prambanan", legIdx: 2 }},
+        {{ d: 4, node: "yia", desc: "Merapi y Yogyakarta", legIdx: 2 }},
+        {{ d: 5, node: "bromo", desc: "Tren al Bromo", legIdx: 3 }},
+        {{ d: 6, node: "ijen", desc: "Amanecer en el Bromo", legIdx: 4 }},
+        {{ d: 7, node: "pemuteran", desc: "Ijen y ferry a Bali", legIdx: 5 }},
+        {{ d: 8, node: "pemuteran", desc: "Snorkel en Menjangan", legIdx: 5 }},
+        {{ d: 9, node: "munduk", desc: "Munduk y Banyumala", legIdx: 6 }},
+        {{ d: 10, node: "sidemen", desc: "Sekumpul y Sidemen", legIdx: 7 }},
+        {{ d: 11, node: "sidemen", desc: "Sidemen y pecio del Liberty", legIdx: 7 }},
+        {{ d: 12, node: "penida", desc: "Nusa Penida", legIdx: 8 }},
+        {{ d: 13, node: "dps", desc: "Mantas y última noche en Sanur", legIdx: 9 }},
+        {{ d: 14, node: "sin", desc: "Escala en Singapur", legIdx: 10 }},
+        {{ d: 15, node: "es", desc: "Llegada a Zaragoza", legIdx: 11 }}
       ],
       legs: [
-        {{ id: "l-c-1", from: "es", to: "cgk", tipo: "avion", d: "M 165 60 Q 150 70 116 82" }},
+        {{ id: "l-c-0", from: "es", to: "sin", tipo: "avion", d: "M 165 42 Q 193 32 222 42" }},
+        {{ id: "l-c-1", from: "sin", to: "cgk", tipo: "avion", d: "M 240 72 Q 180 96 116 82" }},
         {{ id: "l-c-2", from: "cgk", to: "yia", tipo: "avion", d: "M 116 82 Q 220 170 339 267" }},
         {{ id: "l-c-3", from: "yia", to: "bromo", tipo: "tierra", d: "M 339 267 Q 420 262 503 282" }},
         {{ id: "l-c-3b", from: "bromo", to: "ijen", tipo: "tierra", d: "M 503 282 Q 545 280 585 293" }},
@@ -5434,7 +5493,8 @@ const MAP_CONFIG = {{
         {{ id: "l-c-5", from: "munduk", to: "sidemen", tipo: "tierra", d: "M 636 323 Q 652 330 661 348" }},
         {{ id: "l-c-6", from: "sidemen", to: "penida", tipo: "barco", d: "M 661 348 Q 674 360 668 373" }},
         {{ id: "l-c-7", from: "penida", to: "dps", tipo: "barco", d: "M 668 373 Q 655 382 643 378" }},
-        {{ id: "l-c-8", from: "dps", to: "es", tipo: "avion", d: "M 643 378 Q 400 120 165 55" }}
+        {{ id: "l-c-s", from: "dps", to: "sin", tipo: "avion", d: "M 643 378 Q 530 130 340 54" }},
+        {{ id: "l-c-v", from: "sin", to: "es", tipo: "avion", d: "M 222 56 Q 193 66 165 56" }}
       ]
     }}
   }}
@@ -5604,7 +5664,7 @@ function setMapDay(dayNum, scroll, customTitle) {{
   }});
 
   // Resaltar tarjeta activa en el texto
-  const prefix = (rutaActiva === 'opcion-a') ? 'dia-a-' : 'dia-b-';
+  const prefix = 'dia-' + rutaActiva.slice(-1) + '-';
   document.querySelectorAll('.day-card-single').forEach(c => c.classList.remove('active-reading'));
   const currentCard = document.getElementById(prefix + dayNum);
   if (currentCard) {{

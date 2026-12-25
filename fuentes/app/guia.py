@@ -48,7 +48,7 @@ GUIA = [
             'Protector solar mineral (óxido de zinc) para no dañar el coral.',
             'Ropa ligera de manga larga, sombrero con cinta y botella reutilizable.',
             'Gafas y tubo de snorkel propios; las aletas se alquilan.'],
-  'ojo': ['Nunca chanclas en los volcanes.', 'Borobudur exige cubrir hombros y rodillas; allí alquilan sarong por 10.000 a 20.000 IDR.']},
+  'ojo': ['Nada de cigarrillos electrónicos en la maleta: en Singapur están prohibidos y hay multa.', 'Nunca chanclas en los volcanes.', 'Borobudur exige cubrir hombros y rodillas; allí alquilan sarong por 10.000 a 20.000 IDR.']},
  {'id': 'embajada', 'ico': '🇪🇸', 't': 'Embajada y consulado',
   'res': 'Embajada en Yakarta para todo; en Bali hay un consulado honorario.',
   'contactos': [
@@ -60,4 +60,14 @@ GUIA = [
   'platos': [['Gudeg', 'Yogyakarta', 'Guiso dulce de yaca joven con leche de coco.'], ['Babi guling', 'Bali', 'Cerdo asado entero relleno de especias.'],
              ['Nasi campur', 'Bali', 'Arroz con varias guarniciones para probar de todo.'], ['Bebek betutu', 'Bali', 'Pato en hoja de plátano cocinado a fuego lento.'],
              ['Sate lilit', 'Bali', 'Pescado especiado enrollado en citronela.'], ['Kopi', 'Toda la ruta', 'Café indonesio de cultivo local.']]},
+ {'id': 'singapur', 'ico': '🌃', 't': 'Singapur en la escala',
+  'res': 'Una tarde en la ciudad el 9 de mayo, entre las 12:45 y las 23:35.',
+  'datos': [['Aterrizáis', '12:45'], ['De vuelta en Changi', '21:30 como tarde'], ['Consigna', '11 a 16 SGD por bulto'], ['Espectáculo gratis', '19:45 en los superárboles']],
+  'hacer': ['Rellenar la SG Arrival Card (tarjeta de entrada, gratis) en ica.gov.sg desde el 7 de mayo.',
+            'Comprar antes la entrada del Cloud Forest: abre de 9:00 a 21:00, última entrada a las 20:00.',
+            'Pagar con la tarjeta sin contacto, también en el metro. Para volver, parada Bayfront.',
+            'Llevar en la mochila ropa limpia y un chubasquero fino.'],
+  'ojo': ['Cigarrillos electrónicos prohibidos: hay multa solo por llevarlos.',
+          'Si no os apetece organizarlo, Changi tiene tours gratis para escalas: hay que quedarse en la zona de tránsito y presentarse antes de las 14:30 para el de Marina Bay.',
+          'Los dólares de Singapur (SGD) son otra moneda: las rupias no sirven.']},
 ]
