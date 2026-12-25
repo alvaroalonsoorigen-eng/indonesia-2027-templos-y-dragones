@@ -38,7 +38,7 @@ for h in soup.select('#seccion-hoteles .hotel-card-item'):
     if not visible(h): continue
     st=h.get('style',''); o=re.search(r'order:(\d+)',st)
     links=[{'t':T(a),'u':a['href']} for a in h.select('.hotel-action-links a')]
-    box=h.select_one('.sleep-comfort-box')
+    box=next((b for b in h.select('.sleep-comfort-box') if 'En el viaje' in T(b)),None)
     enviaje=T(box.select_one('p')) if box and 'En el viaje' in T(box) else ''
     hoteles.append({'orden':int(o.group(1)) if o else 9,'nombre':T(h.select_one('.hotel-name-title')),'lugar':T(h.select_one('.hotel-place')),
       'desc':T(h.select_one('.hotel-short-desc')),'foto':key(h.select_one('.hotel-photo-holder img')),'tags':[T(t) for t in h.select('.tag-label')],'noches':enviaje,'links':links})
@@ -73,8 +73,8 @@ sys.path.insert(0,H)
 from guia import GUIA
 for i,f in enumerate(GUIA): f['detalle']=guia[i]['html'] if i<len(guia) else ''
 V={'titulo':'Indonesia 2027','sub':'Java y Bali, entre templos y volcanes','inicio':'2027-04-26','fin':'2027-05-10',
-   'opciones':[{'id':'d','nombre':'Opción 1 · Dos volcanes y playa','desc':'Merapi y Bromo, y una noche en la playa de Lembongan','dias':dias('block-opcion-d')},
-               {'id':'c','nombre':'Opción 2 · Tres volcanes','desc':'Merapi, Bromo y el fuego azul del Ijen','dias':dias('block-opcion-c')}],
+   'opciones':[{'id':'d','nombre':'Opción 1 · Dos volcanes y playa','desc':'Merapi y Bromo, y dos noches en la playa de Lembongan','dias':dias('block-opcion-d')},
+               {'id':'c','nombre':'Opción 2 · Tres volcanes','desc':'Merapi, Bromo y el cráter del Ijen','dias':dias('block-opcion-c')}],
    'hoteles':hoteles,'alternativas':alts,'vuelos':vuelos,'elegido':elegido,'tareas':tareas,'jetlag':jet,'guia':GUIA}
 SAL=os.path.join(RAIZ,'app'); os.makedirs(os.path.join(SAL,'img'),exist_ok=True)
 json.dump(V,open(os.path.join(SAL,'viaje.json'),'w'),ensure_ascii=False,separators=(',',':'))

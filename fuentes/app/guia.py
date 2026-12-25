@@ -39,7 +39,7 @@ GUIA = [
  {'id': 'clima', 'ico': '☀️', 't': 'Clima en vuestras fechas',
   'res': 'Calor húmedo, algún chaparrón por la tarde y frío de madrugada en los volcanes.',
   'datos': [['Costa', '22 a 32 grados'], ['Bromo de madrugada', '5 a 10 grados'], ['Agua del mar', 'unos 28 grados'], ['Época', 'Fin de lluvias, entra la seca']],
-  'hacer': ['Llevar forro polar, gorro y guantes ligeros para el amanecer del Bromo.'],
+  'hacer': ['Llevar forro polar, gorro y guantes ligeros para el amanecer del Bromo.', 'Mirar el estado de los volcanes la semana antes en magma.esdm.go.id.'],
   'ojo': ['En Nusa Penida el agua es más fría y hay corrientes fuertes.', 'Munduk tiene noches frescas.']},
  {'id': 'equipaje', 'ico': '🎒', 't': 'Equipaje',
   'res': 'Calzado cerrado para los volcanes, protector que respete el coral y ropa para templos.',

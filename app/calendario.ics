@@ -43,7 +43,7 @@ UID:c-entradas-de-borobudur-con-subida-al-temp@indonesia2027
 DTSTAMP:20261220T000000Z
 DTSTART;VALUE=DATE:20270301
 SUMMARY:Indonesia: Entradas de Borobudur con subida al templo
-DESCRIPTION:La subida tiene cupo diario y se reserva en la web oficial de Borobudur. Incluye guía y sandalias upanat.
+DESCRIPTION:Para el 28 de abril\, primer turno (8:30). La subida tiene cupo diario y se reserva en la web oficial de Borobudur. Incluye guía y sandalias upanat.
 BEGIN:VALARM
 TRIGGER:-P2D
 ACTION:DISPLAY
@@ -67,7 +67,7 @@ UID:c-tren-sancaka-yogyakarta-a-surabaya@indonesia2027
 DTSTAMP:20261220T000000Z
 DTSTART;VALUE=DATE:20270316
 SUMMARY:Indonesia: Tren Sancaka Yogyakarta a Surabaya
-DESCRIPTION:30 de abril por la mañana. KAI abre la venta 45 días antes: el 16 de marzo\, por la app KAI Access.
+DESCRIPTION:30 de abril\, el de las 6:35\, que llega a las 10:35. KAI abre la venta 45 días antes: el 16 de marzo\, por la app KAI Access.
 BEGIN:VALARM
 TRIGGER:-P2D
 ACTION:DISPLAY
@@ -79,7 +79,7 @@ UID:c-ballet-ramayana-del-28-de-abril@indonesia2027
 DTSTAMP:20261220T000000Z
 DTSTART;VALUE=DATE:20270401
 SUMMARY:Indonesia: Ballet Ramayana del 28 de abril
-DESCRIPTION:En Purawisata (todas las noches a las 20:00). Reservar online.
+DESCRIPTION:En el teatro Purawisata de Yogyakarta. Reservar online y mirar la hora: unas webs dicen 19:30 y otras 20:00.
 BEGIN:VALARM
 TRIGGER:-P2D
 ACTION:DISPLAY
@@ -87,11 +87,23 @@ DESCRIPTION:Ballet Ramayana del 28 de abril
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:c-entradas-del-bromo@indonesia2027
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270401
+SUMMARY:Indonesia: Entradas del Bromo
+DESCRIPTION:Solo online y con cupo diario\, en bromotenggersemeru.id. Es para el 1 de mayo\, festivo. Suele comprarlas el operador: confirmadlo.
+BEGIN:VALARM
+TRIGGER:-P2D
+ACTION:DISPLAY
+DESCRIPTION:Entradas del Bromo
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:c-barcos-rapidos-de-nusa-penida-y-lembonga@indonesia2027
 DTSTAMP:20261220T000000Z
 DTSTART;VALUE=DATE:20270401
 SUMMARY:Indonesia: Barcos rápidos de las islas
-DESCRIPTION:Opción 1: Sanur a Penida el 6 de mayo\, a Lembongan el 7 y a Sanur el 8 hacia las 15:00. Opción 2: Sanur a Penida el 7 y vuelta el 8 hacia las 16:00.
+DESCRIPTION:Opción 1: Kusamba a Penida el 6 de mayo\, a Lembongan esa tarde y a Sanur el 8 hacia las 15:00. Opción 2: Kusamba a Penida el 7 y a Sanur el 8 hacia las 16:00. Reservad también conductor en Penida.
 BEGIN:VALARM
 TRIGGER:-P2D
 ACTION:DISPLAY
@@ -156,6 +168,18 @@ BEGIN:VALARM
 TRIGGER:-P2D
 ACTION:DISPLAY
 DESCRIPTION:eSIM y apps
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c-estado-de-los-volcanes@indonesia2027
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20270423
+SUMMARY:Indonesia: Mirar el estado de los volcanes
+DESCRIPTION:Hoy el Bromo no deja acercarse a menos de 1 km del cráter y el Merapi está en nivel 3 de 4. Comprobadlo en magma.esdm.go.id y con el operador.
+BEGIN:VALARM
+TRIGGER:-P2D
+ACTION:DISPLAY
+DESCRIPTION:Mirar el estado de los volcanes
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT

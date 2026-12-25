@@ -316,14 +316,16 @@
       { id: 'vuelo', t: 'Vuelo largo, ida y vuelta', g: 'Vuelos', d: 'Barcelona a Yakarta y Bali a Barcelona, por Singapur' },
       { id: 'vuelo-yogya', t: 'Vuelo Yakarta a Yogyakarta', g: 'Vuelos', d: '27 de abril, a partir de las 16:30' },
       { id: 'ave', t: 'Tren Zaragoza y Barcelona, ida y vuelta', g: 'Transporte', d: '26 de abril y 10 de mayo' },
-      { id: 'tren', t: 'Tren Sancaka Yogyakarta a Surabaya', g: 'Transporte', d: '30 de abril, app KAI Access' },
+      { id: 'tren', t: 'Tren Sancaka Yogyakarta a Surabaya', g: 'Transporte', d: '30 de abril, 6:35, app KAI Access' },
       { id: 'operador', t: 'Operador del Bromo y cruce a Bali', g: 'Transporte', d: o === 'c' ? 'Coche, jeep del amanecer, Ijen y ferry' : 'Coche, jeep del amanecer y ferry' },
-      { id: 'barcos', t: 'Barcos rápidos a Nusa Penida' + (o === 'd' ? ' y Lembongan' : ''), g: 'Transporte', d: 'Salida y vuelta en Sanur' },
+      { id: 'barcos', t: 'Barcos rápidos a Nusa Penida' + (o === 'd' ? ' y Lembongan' : ''), g: 'Transporte', d: o === 'd' ? 'Kusamba a Penida, a Lembongan y vuelta a Sanur' : 'Kusamba a Penida y vuelta a Sanur' },
+      { id: 'conductor-penida', t: 'Conductor en Nusa Penida', g: 'Transporte', d: (o === 'd' ? '6' : '7') + ' de mayo, con las maletas en el coche' },
       { id: 'coche-dps', t: 'Coche al aeropuerto de Bali', g: 'Transporte', d: '9 de mayo, 7:00, desde Sanur' }
     ];
     V.hoteles.filter(function (h) { return vale(h.noches); }).forEach(function (h) { L.push({ id: 'h-' + slugi(h.nombre), t: h.nombre, g: 'Hoteles', d: h.lugar, hotel: h }); });
-    L.push({ id: 'borobudur', t: 'Entradas de Borobudur con subida', g: 'Entradas y extras', d: 'Cupo diario' });
-    L.push({ id: 'ramayana', t: 'Ballet Ramayana', g: 'Entradas y extras', d: '28 de abril, 20:00' });
+    L.push({ id: 'borobudur', t: 'Entradas de Borobudur con subida', g: 'Entradas y extras', d: '28 de abril, turno de las 8:30' });
+    L.push({ id: 'bromo', t: 'Entradas del Bromo', g: 'Entradas y extras', d: '1 de mayo, solo online y con cupo' });
+    L.push({ id: 'ramayana', t: 'Ballet Ramayana', g: 'Entradas y extras', d: '28 de abril por la noche, en Purawisata' });
     L.push({ id: 'cloud-forest', t: 'Cloud Forest de Singapur', g: 'Entradas y extras', d: '9 de mayo, hacia las 17:15' });
     L.push({ id: 'seguro', t: 'Seguro de viaje', g: 'Entradas y extras', d: 'Asistencia médica y evacuación' });
     L.push({ id: 'esim', t: 'eSIM con red Telkomsel', g: 'Entradas y extras', d: 'Una por móvil' });
